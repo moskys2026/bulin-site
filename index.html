@@ -200,7 +200,7 @@ function toggleComposer(){const b=document.getElementById('cbody');b.style.displ
 const splashLines=['bro 正在赶早八，马上到…','被窝：再睡五分钟…','闹钟响了！bro 冲刺中…','正在给 bro 充电…'];
 let si=0;const sTimer=setInterval(()=>{si=(si+1)%splashLines.length;document.getElementById('splashText').textContent=splashLines[si]},1600);
 window.addEventListener('load',()=>setTimeout(()=>{clearInterval(sTimer);document.getElementById('splash').classList.add('hide')},650));
-setTimeout(()=>{clearInterval(sTimer);const sp=document.getElementById('splash');if(sp&&!sp.classList.contains('hide')){document.getElementById('splashText').textContent='bro 还在路上，网络有点慢，再等一下下…'}},6000);
+setTimeout(()=>{clearInterval(sTimer);document.getElementById('splash').classList.add('hide')},3500);
 window.addEventListener('offline',()=>toast('网络断了，bro 正在找信号 📡'));
 window.addEventListener('online',()=>toast('网络回来啦，bro 复活！🎉'));
 // stars
