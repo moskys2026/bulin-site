@@ -169,6 +169,59 @@ nav{grid-template-columns:repeat(5,1fr)}
 .head-acc{flex:none;background:linear-gradient(90deg,var(--cyan),var(--pink));border:none;border-radius:999px;padding:7px 16px;font:inherit;font-size:13px;font-weight:800;color:#0b1026;cursor:pointer;box-shadow:0 0 16px rgba(34,211,238,.6);max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .head-acc:active{transform:scale(.95)}
 @media (max-width:430px){header{padding:10px 12px}header b{font-size:16px}.clock{font-size:12px}}
+
+/* ===== tablet ===== */
+@media (min-width:768px){
+ .app{max-width:760px}
+ .grid{grid-template-columns:repeat(3,1fr)}
+ #p-series .grid{grid-template-columns:repeat(2,1fr)}
+ .list{display:grid;grid-template-columns:repeat(3,1fr);align-content:start}
+ .post{min-height:150px}
+ .sheet{width:min(680px,calc(100% - 48px))}
+}
+/* ===== PC desktop ===== */
+@media (min-width:1024px){
+ body:before{background-size:auto,auto,auto,56px 56px,56px 56px}
+ .app{max-width:1280px;display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"nav header" "nav main";gap:18px;padding:20px}
+ header{grid-area:header;padding:14px 22px}
+ header b{font-size:20px}
+ main{grid-area:main;margin-top:0;min-width:0}
+ .panel{padding:4px 6px 16px;scrollbar-width:thin;scrollbar-color:rgba(148,163,255,.45) transparent}
+ .panel::-webkit-scrollbar{display:block;width:8px}
+ .panel::-webkit-scrollbar-thumb{background:rgba(148,163,255,.4);border-radius:99px}
+ nav{grid-area:nav;display:flex;flex-direction:column;gap:4px;margin:0;padding:84px 14px 18px;border-radius:28px;align-self:stretch}
+ nav:before{content:"😴 bro 小站";position:absolute;top:24px;left:0;right:0;text-align:center;font-size:19px;font-weight:800;color:#fff;letter-spacing:1px}
+ nav:after{content:"夸张，但不恐怖";position:absolute;top:54px;left:0;right:0;text-align:center;font-size:12px;color:#a5b4fc}
+ nav .pill{top:84px;bottom:auto;left:14px;right:14px;width:auto;height:56px}
+ nav button{flex:none;height:56px;flex-direction:row;justify-content:flex-start;gap:14px;padding:0 20px;font-size:15.5px;border-radius:18px}
+ nav button .ic{font-size:23px}
+ nav button:hover{color:#fff}
+ nav button.on:hover{color:#0b1026}
+ .hero{padding:28px 24px}
+ .hero h1{font-size:40px}
+ .hero p{font-size:15.5px}
+ .holo{width:112px;height:112px}
+ .bro .eye{top:46px}.bro .l{left:32px}.bro .r{right:32px}
+ .bro .mouth{top:74px}.bro .blush{top:70px}.bro .bl{left:16px}.bro .br{right:16px}
+ .grid{gap:16px}
+ .card{min-height:138px;padding:20px}
+ .card .ic{font-size:36px}
+ .card h3,.card .t{font-size:19px}
+ .card p,.card .d{font-size:13.5px}
+ #p-series .grid{grid-template-columns:repeat(4,1fr)}
+ #p-series .card{min-height:190px;justify-content:flex-start}
+ .list{gap:16px}
+ .post{min-height:170px;padding:20px}
+ .search{max-width:640px}
+ .moment-wrap{width:min(780px,100%);margin:0 auto}
+ .moment .imgs img{max-height:340px}
+ #p-about .account,#p-about .about{width:min(780px,100%);margin-inline:auto}
+ #p-about .about{flex:none}
+ .sheet{width:min(760px,calc(100% - 64px))}
+ .viewer img{max-width:72%}
+ .toast{bottom:36px}
+}
+@media (min-width:1440px){.app{max-width:1400px}}
 </style></head><body>
 <div class="stars" id="stars"></div><div class="app">
 <header><b>bulin.loc.cc</b><span class="clock" id="clock">--:--:--</span><button type="button" class="head-acc" id="head-acc" onclick="headAcc()">👋 登录</button></header>
@@ -220,8 +273,10 @@ nav{grid-template-columns:repeat(5,1fr)}
 <div class="viewer" id="viewer"><button type="button" class="vbtn" id="vprev" onclick="stepImg(-1)">‹</button><img id="vimg" alt="动态图片" src="data:,"><button type="button" class="vbtn" id="vnext" onclick="stepImg(1)">›</button><div class="vcount" id="vcount"></div><button type="button" class="vclose" onclick="closeViewer()">✕</button></div><div class="toast" id="toast"></div><script>
 const A={a1:{t:'bro 赶早八是怎么做出来的',m:'2026-12-16 · 制作过程',b:'<p>起点是一条抖音视频《bro在学校犯困belike》：白色小人被木板状「眼皮」压垮，下课铃一响瞬间复活。</p><h3>配方</h3><p>一个角色 + 一个拟人化道具 + 一个声音触发。纯色背景、粗黑描边、标签常驻。</p><h3>迭代七版</h3><p>代码手绘差劲、夸张变恐怖、太可爱不像原片……最后 v7：闹钟贴脸、被窝压扁，手机弹「点名了」瞬间弹起狂奔。</p><h3>学到的</h3><p>提示词结构化，负面约束写死 no horror、no monster。夸张≠恐怖。</p>'},a2:{t:'我的提示词库使用指南',m:'2026-12-15 · 提示词',b:'<p>开源库 awesome-muse-prompts 做成可搜索空间「Muse 提示词库」，117 条中英双语。</p><h3>怎么用</h3><p>先搜同类结构，再套自己的主体：身份锁定 + 场景灯光 + 镜头参数 + 分秒动作 + 禁止项。新提示词都会直接加进库里。</p>'},a3:{t:'0 元拿下 bulin.loc.cc 全记录',m:'2026-12-16 · 建站',b:'<p>Yunamo 每月 16 号免费码，本月 FREEDEC2026。GitHub 登录，选了 bulin，结算实付 0，期限一年。</p><h3>顺手建站</h3><p>腾讯云 EdgeOne 免费托管 + DNS 指过去，就是你现在看的这个小站。免费二级域名别压重要业务，个人小站绰绰有余。</p>'}};
 const TABS=['home','posts','series','moments','about'];
-function go(t,push){if(!TABS.includes(t))t='home';document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));document.querySelectorAll('nav button').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});const i=TABS.indexOf(t);document.getElementById('navpill').style.transform='translateX(calc('+(i*100)+'% + '+(i*4)+'px))';if(push!==false&&location.hash!=='#'+t)history.pushState(null,'','#'+t);const p=document.getElementById('p-'+t);if(p)p.scrollTop=0}
+let curTab='home';
+function go(t,push){if(!TABS.includes(t))t='home';curTab=t;document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));document.querySelectorAll('nav button').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});const i=TABS.indexOf(t);document.getElementById('navpill').style.transform=window.matchMedia('(min-width:1024px)').matches?('translateY('+(i*60)+'px)'):('translateX(calc('+(i*100)+'% + '+(i*4)+'px))');if(push!==false&&location.hash!=='#'+t)history.pushState(null,'','#'+t);const p=document.getElementById('p-'+t);if(p)p.scrollTop=0}
 window.addEventListener('hashchange',()=>go(location.hash.slice(1),false));
+let rsz;window.addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>go(curTab,false),120)});
 if(location.hash)go(location.hash.slice(1),false);
 function read(k){const a=A[k];document.getElementById('rbody').innerHTML='<h2>'+a.t+'</h2><div class="meta">'+a.m+'</div>'+a.b;document.getElementById('reader').classList.add('on')}
 function closeR(){document.getElementById('reader').classList.remove('on')}
