@@ -200,7 +200,7 @@ function filterPosts(q){document.querySelectorAll('#plist .post').forEach(p=>p.s
 // moments (Supabase cloud, whole web)
 const SB='https://apbccntxefduchvnivsz.supabase.co',KEY='sb_publishable_HhUW1sFigSVcepsQ5z41Yw_dChsAIbE';
 const H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
-let picked=[],feedLimit=10,likedSet=new Set(JSON.parse(localStorage.getItem('liked')||'[]'));
+let picked=[],feedLimit=10,likedSet=new Set(JSON.parse(localStorage.getItem('liked')||'[]'));let visitorId=localStorage.getItem('visitorId');if(!visitorId){visitorId='v'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('visitorId',visitorId)}
 document.getElementById('mfile').addEventListener('change',async e=>{
  for(const f of [...e.target.files].slice(0,9-picked.length)){const d=await shrink(f);if(d)picked.push(d)}
  e.target.value='';showThumbs()});
@@ -208,8 +208,8 @@ function shrink(f){return new Promise(res=>{const url=URL.createObjectURL(f),img
 function showThumbs(){document.getElementById('thumbs').innerHTML=picked.map(s=>`<img src="${s}">`).join('')}
 async function publish(){const t=document.getElementById('mtext').value.trim();if(!t&&!picked.length){toast('写点什么或选张图吧');return}
  toast('发布中…');const token=Math.random().toString(36).slice(2)+Date.now().toString(36);const m={id:Date.now(),text:t,imgs:picked,likes:0,owner_token:token};myTokens[m.id]=token;localStorage.setItem('myTokens',JSON.stringify(myTokens));picked=[];showThumbs();document.getElementById('mtext').value='';
- const r=await fetch(SB+'/rest/v1/moments',{method:'POST',headers:H,body:JSON.stringify(m)});
- if(r.ok){renderFeed();toast('动态发布啦 🎉')}else toast('发布失败，再试一次')}
+ const r=await fetch(SB+'/rest/v1/rpc/publish_moment',{method:'POST',headers:H,body:JSON.stringify({mid:m.id,mtext:m.text,mimgs:m.imgs,mtoken:token,mvisitor:visitorId})});
+ const res=await r.json().catch(()=>null);if(res==='ok'){renderFeed();toast('动态发布啦 🎉')}else if(res==='rate')toast('发太快啦，1 分钟后再发');else toast('发布失败，再试一次')}
 async function renderFeed(){const feed=document.getElementById('feed');
  try{const r=await fetch(SB+'/rest/v1/moments?select=*&order=id.desc&limit='+feedLimit+'',{headers:H});const out=await r.json();
  feed.innerHTML=out.length?out.map(m=>`
@@ -220,7 +220,7 @@ async function renderFeed(){const feed=document.getElementById('feed');
 <div class="comments" id="c-${m.id}"><div id="cl-${m.id}"></div><div class="crow"><input id="cn-${m.id}" maxlength="12" placeholder="昵称"><input id="ct-${m.id}" maxlength="200" placeholder="说点什么…"><button class="btn" onclick="addComment(${m.id})">发送</button></div></div></div>`).join('')
  :'<div class="empty glass">还没有动态，发第一条吧 🌈</div>')+(out.length>=feedLimit?'<button class="btn ghost more" onclick="loadMore()">加载更多</button>':'')}catch(e){feed.innerHTML='<div class="empty glass">云端连不上，稍后再看</div>'}}
 async function like(id,n){const on=likedSet.has(id);on?likedSet.delete(id):likedSet.add(id);localStorage.setItem('liked',JSON.stringify([...likedSet]));
- await fetch(SB+'/rest/v1/rpc/like_moment',{method:'POST',headers:H,body:JSON.stringify({mid:id,delta:on?-1:1})});renderFeed()}
+ await fetch(SB+'/rest/v1/rpc/toggle_like',{method:'POST',headers:H,body:JSON.stringify({mid:id,mvisitor:visitorId})});renderFeed()}
 async function del(id){if(!confirm('删掉这条动态？'))return;await fetch(SB+'/rest/v1/moments?id=eq.'+id,{method:'DELETE',headers:H});renderFeed();toast('已删除')}
 function viewImg(src){document.getElementById('vimg').src=src;document.getElementById('viewer').classList.add('on')}
 
@@ -251,6 +251,6 @@ async function loadComments(id){const el=document.getElementById('cl-'+id);el.in
  el.innerHTML=cs.length?cs.map(c=>'<div class="comment"><b>'+c.name.replace(/</g,'&lt;')+'</b>：'+c.text.replace(/</g,'&lt;')+'</div>').join(''):'<div class="comment">还没有评论，抢沙发</div>'}catch(e){el.innerHTML='<div class="comment">评论加载失败</div>'}}
 async function addComment(id){const name=document.getElementById('cn-'+id).value.trim()||'访客';const text=document.getElementById('ct-'+id).value.trim();
  if(!text){toast('写点什么吧');return}
- const r=await fetch(SB+'/rest/v1/comments',{method:'POST',headers:H,body:JSON.stringify({id:Date.now(),moment_id:id,name:name,text:text})});
- if(r.ok){document.getElementById('ct-'+id).value='';loadComments(id);toast('评论成功')}else toast('评论失败，再试一次')}
+ const r=await fetch(SB+'/rest/v1/rpc/add_comment',{method:'POST',headers:H,body:JSON.stringify({cid:Date.now(),mid:id,cname:name,ctext:text,cvisitor:visitorId})});
+ const res=await r.json().catch(()=>null);if(res==='ok'){document.getElementById('ct-'+id).value='';loadComments(id);toast('评论成功')}else if(res==='rate')toast('评太快啦，30 秒后再评');else toast('评论失败，再试一次')}
 </script><div class="viewer" id="viewer"><button class="vbtn" id="vprev" onclick="stepImg(-1)">‹</button><img id="vimg"><button class="vbtn" id="vnext" onclick="stepImg(1)">›</button><div class="vcount" id="vcount"></div><button class="vclose" onclick="closeViewer()">✕</button></div><div class="toast" id="toast"></div></body></html>
