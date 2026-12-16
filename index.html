@@ -268,16 +268,23 @@ input,textarea{background:#fff9ef!important;color:#252525!important;border:1.5px
 .tl b{display:block;font-size:16px;margin:2px 0}
 .tl p{font-size:14px!important;line-height:1.65}
 @media (prefers-reduced-motion:reduce){.cover svg *{animation:none!important}}
+
+/* BRO 2.0 */
+.hero{background:linear-gradient(135deg,#ffd84d,#fff8e9 55%,#dbeafe)!important}
+.btn,.hero-btn{background:#ff795f!important}
+.pill{background:linear-gradient(90deg,#4285f4,#ff795f)!important}
+.ep{color:#4285f4}
 </style></head><body>
 <div class="stars" id="stars"></div><div class="app">
 <header><b>bulin.loc.cc</b><span class="clock" id="clock">--:--:--</span><button type="button" class="head-acc" id="head-acc" onclick="headAcc()">👋 登录</button></header>
 <main>
 <section class="panel on" id="p-home">
- <div class="hero glass"><div class="holo" id="bro" title="点我"><div class="bubble" id="bubble">bro 上线啦！</div><div class="ring"></div><div class="ring ring2"></div><div class="bro"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span><span class="blush bl"></span><span class="blush br"></span></div></div><h1>小林的 bro 小站</h1><p>bro 系列夸张动画小站：看动画、刷动态、抄提示词。<br>夸张，但不恐怖。</p><button type="button" class="btn hero-btn" onclick="go('series')">🎬 看最新一集</button></div>
+ <div class="hero glass"><div class="holo" id="bro" title="点我"><div class="bubble" id="bubble">bro 上线啦！</div><div class="ring"></div><div class="ring ring2"></div><div class="bro"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span><span class="blush bl"></span><span class="blush br"></span></div></div><h1>小林的 bro 小站</h1><p><b>BRO 今天又被什么压扁了？</b><br>生活已经够离谱了，BRO 再夸张一点！<br>夸张，但不恐怖。</p><button type="button" class="btn hero-btn" onclick="go('series')">🎬 看最新一集</button></div>
  <div class="grid">
   <button type="button" class="card glass wide" onclick="go('series')"><span class="ic">🎬</span><span class="t">bro 系列</span><span class="d">EP.01 赶早八已上线 · EP.02 赶作业制作中</span></button>
   <button type="button" class="card glass" onclick="go('moments')"><span class="ic">🌈</span><span class="t">动态</span><span class="d">朋友圈式图文，能点赞评论</span></button>
   <button type="button" class="card glass wide" onclick="go('posts')"><span class="ic">📝</span><span class="t">最新文章</span><span class="d">《bro 赶早八是怎么做出来的》·《提示词库使用指南》·《0 元拿下 bulin.loc.cc》——点开看全部</span></button>
+  <button type="button" class="card glass" onclick="go('posts')"><span class="ic">💡</span><span class="t">提示词库</span><span class="d">117 条中英双语提示词，抄作业专用</span></button>
   <button type="button" class="card glass" onclick="go('about')"><span class="ic">🙋</span><span class="t">关于小林</span><span class="d">喜欢夸张涂鸦动画的人</span></button>
  </div>
 </section>
