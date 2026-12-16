@@ -135,8 +135,17 @@ nav{grid-template-columns:repeat(5,1fr)}
 .vcount{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;background:rgba(23,27,58,.8);padding:3px 14px;border-radius:999px;font-size:13px}
 .viewer img{touch-action:pan-y}
 .card.wide{grid-column:span 2}
+
+.splash{position:fixed;inset:0;z-index:50;background:#0b1026;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .45s var(--out)}
+.splash.hide{opacity:0;pointer-events:none}
+.splash .face{font-size:64px;animation:bob2 1s ease-in-out infinite}
+@keyframes bob2{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.splash p{color:#c7d2fe;font-size:16px;font-weight:700}
+.splash .bar{width:160px;height:10px;border:2px solid rgba(255,255,255,.4);border-radius:999px;overflow:hidden}
+.splash .bar i{display:block;height:100%;width:40%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--pink));animation:slide 1.1s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(400%)}}
 </style></head><body>
-<div class="stars" id="stars"></div><div class="app">
+<div class="splash" id="splash"><div class="face">😴</div><p id="splashText">bro 正在赶早八，马上到…</p><div class="bar"><i></i></div></div><div class="stars" id="stars"></div><div class="app">
 <header><b>bulin.loc.cc</b><span class="clock" id="clock">--:--:--</span><span>小林的 bro 小站</span></header>
 <main>
 <section class="panel on" id="p-home">
@@ -186,6 +195,14 @@ const ang=Math.random()*Math.PI*2,dist=(egg?130:70)+Math.random()*(egg?190:110);
 c.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist+90}px) rotate(${Math.random()*540-270}deg)`,opacity:0}],{duration:750+Math.random()*350,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>c.remove();}});
 
 function toggleComposer(){const b=document.getElementById('cbody');b.style.display=b.style.display==='none'?'block':'none'}
+
+// splash + update notice
+const splashLines=['bro 正在赶早八，马上到…','被窝：再睡五分钟…','闹钟响了！bro 冲刺中…','正在给 bro 充电…'];
+let si=0;const sTimer=setInterval(()=>{si=(si+1)%splashLines.length;document.getElementById('splashText').textContent=splashLines[si]},1600);
+window.addEventListener('load',()=>setTimeout(()=>{clearInterval(sTimer);document.getElementById('splash').classList.add('hide')},650));
+setTimeout(()=>{clearInterval(sTimer);const sp=document.getElementById('splash');if(sp&&!sp.classList.contains('hide')){document.getElementById('splashText').textContent='bro 还在路上，网络有点慢，再等一下下…'}},6000);
+window.addEventListener('offline',()=>toast('网络断了，bro 正在找信号 📡'));
+window.addEventListener('online',()=>toast('网络回来啦，bro 复活！🎉'));
 // stars
 const st=document.getElementById('stars');for(let i=0;i<70;i++){const d=document.createElement('div');d.className='star';const z=Math.random()*2.4+1;d.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${z}px;height:${z}px;animation-delay:${Math.random()*2.6}s`;st.appendChild(d)}
 // clock
@@ -218,7 +235,7 @@ async function renderFeed(){const feed=document.getElementById('feed');
  ${m.imgs&&m.imgs.length?`<div class="imgs ${m.imgs.length===1?'one':''}">${m.imgs.map(s=>`<img src="${s}" loading="lazy" decoding="async" alt="动态图片" onclick="openGallery(this)">`).join('')}</div>`:''}
  <div class="ops"><button class="${likedSet.has(m.id)?'liked':''}" onclick="like(${m.id},${m.likes||0})">${likedSet.has(m.id)?'❤️':'🤍'} ${m.likes||''}</button><button onclick="toggleComments(${m.id})">💬 评论</button>${myTokens[m.id]?`<button onclick="delMoment(${m.id})">🗑️ 删除</button>`:``}</div>
 <div class="comments" id="c-${m.id}"><div id="cl-${m.id}"></div><div class="crow"><input id="cn-${m.id}" maxlength="12" placeholder="昵称"><input id="ct-${m.id}" maxlength="200" placeholder="说点什么…"><button class="btn" onclick="addComment(${m.id})">发送</button></div></div></div>`).join('')
- :'<div class="empty glass">还没有动态，发第一条吧 🌈</div>')+(out.length>=feedLimit?'<button class="btn ghost more" onclick="loadMore()">加载更多</button>':'')}catch(e){feed.innerHTML='<div class="empty glass">云端连不上，稍后再看</div>'}}
+ :'<div class="empty glass">还没有动态，发第一条吧 🌈</div>')+(out.length>=feedLimit?'<button class="btn ghost more" onclick="loadMore()">加载更多</button>':'')}catch(e){feed.innerHTML='<div class="empty glass">bro 正在优化中，马上回来 😴<br><button class="btn" style="margin-top:10px" onclick="renderFeed()">再试一次</button></div>'}}
 async function like(id,n){const on=likedSet.has(id);on?likedSet.delete(id):likedSet.add(id);localStorage.setItem('liked',JSON.stringify([...likedSet]));
  await fetch(SB+'/rest/v1/rpc/toggle_like',{method:'POST',headers:H,body:JSON.stringify({mid:id,mvisitor:visitorId})});renderFeed()}
 async function del(id){if(!confirm('删掉这条动态？'))return;await fetch(SB+'/rest/v1/moments?id=eq.'+id,{method:'DELETE',headers:H});renderFeed();toast('已删除')}
