@@ -147,6 +147,24 @@ nav{grid-template-columns:repeat(5,1fr)}
 .splash .bar{width:160px;height:10px;border:2px solid rgba(255,255,255,.4);border-radius:999px;overflow:hidden}
 .splash .bar i{display:block;height:100%;width:40%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--pink));animation:slide 1.1s ease-in-out infinite}
 @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(400%)}}
+
+.account{padding:16px 18px;flex:none;display:flex;align-items:center;gap:14px}
+.account .ava{width:52px;height:52px;flex:none;border-radius:50%;background:linear-gradient(145deg,#fff,#bff2ff);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 0 16px rgba(34,211,238,.6)}
+.account .who{flex:1;min-width:0}
+.account .who b{display:block;color:#fff;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.account .who span{display:block;color:#a5b4fc;font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auth-tabs{display:flex;gap:8px;margin-bottom:16px}
+.auth-tabs button{flex:1;padding:10px 0;border-radius:14px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#c7d2fe;font:inherit;font-weight:800;cursor:pointer}
+.auth-tabs button.on{background:linear-gradient(135deg,var(--cyan),var(--pink));color:#0b1026;border-color:transparent}
+.auth-form label{display:block;color:#c7d2fe;font-size:13px;font-weight:700;margin:12px 0 6px}
+.auth-form input{width:100%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);border-radius:14px;color:#fff;font:inherit;font-size:15px;padding:12px 14px;outline:none}
+.auth-form input:focus{border-color:var(--cyan)}
+.auth-form input::placeholder{color:#7c8cdb}
+.auth-submit{width:100%;margin-top:20px;padding:13px 0;font-size:16px}
+.auth-msg{min-height:20px;margin-top:12px;font-size:13.5px;line-height:1.6;color:#fda4af}
+.auth-msg.ok{color:#6ee7b7}
+.auth-links{display:flex;justify-content:space-between;margin-top:6px}
+.auth-links button{background:none;border:none;color:#a5b4fc;font:inherit;font-size:13px;cursor:pointer;padding:6px 0}
 </style></head><body>
 <div class="stars" id="stars"></div><div class="app">
 <header><b>bulin.loc.cc</b><span class="clock" id="clock">--:--:--</span><span>小林的 bro 小站</span></header>
@@ -168,7 +186,7 @@ nav{grid-template-columns:repeat(5,1fr)}
  <div class="card glass"><div class="ep">EP.03</div><h3>bro 抢课</h3><p>系统转圈，最后一秒放名额</p><span class="st soon">筹备中</span></div>
  <div class="card glass"><div class="ep">EP.04</div><h3>bro 体测</h3><p>1000 米灵魂出窍冲终点</p><span class="st soon">筹备中</span></div>
 </div></section>
-<section class="panel" id="p-about"><div class="about glass"><h2>关于小林</h2><p>喜欢夸张涂鸦动画，正在一条一条把 bro 系列做出来。</p><p>风格铁律：<b>夸张，但不恐怖</b>——明亮、可爱、滑稽，变形也要变出笑点。</p><p>这里会陆续放新作、提示词和制作过程。bro 今天又被什么压扁了？常来看看。</p></div></section>
+<section class="panel" id="p-about"><div class="account glass"><div class="ava" id="acc-ava">😴</div><div class="who"><b id="acc-name">还没登录</b><span id="acc-sub">登录后有自己的昵称，换手机也不丢</span></div><button type="button" class="btn" id="acc-btn" onclick="openAuth('login')">登录 / 注册</button></div><div class="about glass"><h2>关于小林</h2><p>喜欢夸张涂鸦动画，正在一条一条把 bro 系列做出来。</p><p>风格铁律：<b>夸张，但不恐怖</b>——明亮、可爱、滑稽，变形也要变出笑点。</p><p>这里会陆续放新作、提示词和制作过程。bro 今天又被什么压扁了？常来看看。</p></div></section>
 <section class="panel" id="p-moments"><div class="moment-wrap">
 <div class="composer glass"><button type="button" class="btn ghost" id="ctoggle" onclick="toggleComposer()">＋ 发动态</button><div id="cbody"><textarea id="mtext" rows="2" maxlength="500" placeholder="分享点什么…像发朋友圈一样"></textarea>
 <div class="thumbs" id="thumbs"></div>
@@ -185,6 +203,16 @@ nav{grid-template-columns:repeat(5,1fr)}
 </nav>
 </div>
 <div class="reader" id="reader" onclick="if(event.target===this)closeR()"><div class="sheet"><div class="bar"><b>📝 文章</b><button type="button" class="x" onclick="closeR()">✕</button></div><div class="body" id="rbody"></div></div></div>
+<div class="reader" id="auth" onclick="if(event.target===this)closeAuth()"><div class="sheet"><div class="bar"><b>👋 bro 账号</b><button type="button" class="x" onclick="closeAuth()">✕</button></div><div class="body">
+<div class="auth-tabs"><button type="button" id="tab-login" onclick="authTab('login')">登录</button><button type="button" id="tab-signup" onclick="authTab('signup')">注册</button></div>
+<form class="auth-form" id="auth-form" onsubmit="return submitAuth(event)">
+<div id="row-nick"><label for="au-nick">昵称</label><input type="text" id="au-nick" maxlength="12" autocomplete="nickname" placeholder="比如：赶早八的 bro"></div>
+<label for="au-email">邮箱</label><input id="au-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+<label for="au-pass">密码</label><input id="au-pass" type="password" autocomplete="current-password" placeholder="至少 6 位" required>
+<div class="auth-msg" id="au-msg" role="alert"></div>
+<button type="submit" class="btn auth-submit" id="au-submit">登录</button>
+<div class="auth-links"><button type="button" onclick="forgotPass()">忘记密码？</button><button type="button" id="au-switch" onclick="authTab(authMode==='login'?'signup':'login')">没有账号，去注册</button></div>
+</form></div></div></div>
 <div class="viewer" id="viewer"><button type="button" class="vbtn" id="vprev" onclick="stepImg(-1)">‹</button><img id="vimg" alt="动态图片" src="data:,"><button type="button" class="vbtn" id="vnext" onclick="stepImg(1)">›</button><div class="vcount" id="vcount"></div><button type="button" class="vclose" onclick="closeViewer()">✕</button></div><div class="toast" id="toast"></div><script>
 const A={a1:{t:'bro 赶早八是怎么做出来的',m:'2026-12-16 · 制作过程',b:'<p>起点是一条抖音视频《bro在学校犯困belike》：白色小人被木板状「眼皮」压垮，下课铃一响瞬间复活。</p><h3>配方</h3><p>一个角色 + 一个拟人化道具 + 一个声音触发。纯色背景、粗黑描边、标签常驻。</p><h3>迭代七版</h3><p>代码手绘差劲、夸张变恐怖、太可爱不像原片……最后 v7：闹钟贴脸、被窝压扁，手机弹「点名了」瞬间弹起狂奔。</p><h3>学到的</h3><p>提示词结构化，负面约束写死 no horror、no monster。夸张≠恐怖。</p>'},a2:{t:'我的提示词库使用指南',m:'2026-12-15 · 提示词',b:'<p>开源库 awesome-muse-prompts 做成可搜索空间「Muse 提示词库」，117 条中英双语。</p><h3>怎么用</h3><p>先搜同类结构，再套自己的主体：身份锁定 + 场景灯光 + 镜头参数 + 分秒动作 + 禁止项。新提示词都会直接加进库里。</p>'},a3:{t:'0 元拿下 bulin.loc.cc 全记录',m:'2026-12-16 · 建站',b:'<p>Yunamo 每月 16 号免费码，本月 FREEDEC2026。GitHub 登录，选了 bulin，结算实付 0，期限一年。</p><h3>顺手建站</h3><p>腾讯云 EdgeOne 免费托管 + DNS 指过去，就是你现在看的这个小站。免费二级域名别压重要业务，个人小站绰绰有余。</p>'}};
 const TABS=['home','posts','series','moments','about'];
@@ -234,7 +262,7 @@ async function renderFeed(){const feed=document.getElementById('feed');
  ${m.text?`<div class="txt">${m.text.replace(/</g,'&lt;')}</div>`:''}
  ${m.imgs&&m.imgs.length?`<div class="imgs ${m.imgs.length===1?'one':''}">${m.imgs.map(s=>`<img src="${s}" loading="lazy" decoding="async" alt="动态图片" onclick="openGallery(this)">`).join('')}</div>`:''}
  <div class="ops"><button type="button" class="${likedSet.has(m.id)?'liked':''}" onclick="like(${m.id},${m.likes||0})">${likedSet.has(m.id)?'❤️':'🤍'} ${m.likes||''}</button><button type="button" onclick="toggleComments(${m.id})">💬 评论</button>${myTokens[m.id]?`<button type="button" onclick="delMoment(${m.id})">🗑️ 删除</button>`:``}</div>
-<div class="comments" id="c-${m.id}"><div id="cl-${m.id}"></div><div class="crow"><input id="cn-${m.id}" maxlength="12" placeholder="昵称"><input id="ct-${m.id}" maxlength="200" placeholder="说点什么…"><button type="button" class="btn" onclick="addComment(${m.id})">发送</button></div></div></div>`).join('')
+<div class="comments" id="c-${m.id}"><div id="cl-${m.id}"></div><div class="crow"><input id="cn-${m.id}" maxlength="12" placeholder="昵称" value="${escAttr(accountName())}"><input id="ct-${m.id}" maxlength="200" placeholder="说点什么…"><button type="button" class="btn" onclick="addComment(${m.id})">发送</button></div></div></div>`).join('')
  :'<div class="empty glass">还没有动态，发第一条吧 🌈</div>')+(out.length>=feedLimit?'<button type="button" class="btn ghost more" onclick="loadMore()">加载更多</button>':'')}catch(e){feed.innerHTML='<div class="empty glass">bro 正在优化中，马上回来 😴<br><button type="button" class="btn" style="margin-top:10px" onclick="renderFeed()">再试一次</button></div>'}}
 async function like(id,n){const on=likedSet.has(id);on?likedSet.delete(id):likedSet.add(id);localStorage.setItem('liked',JSON.stringify([...likedSet]));
  await fetch(SB+'/rest/v1/rpc/toggle_like',{method:'POST',headers:H,body:JSON.stringify({mid:id,mvisitor:visitorId})});renderFeed()}
@@ -266,8 +294,70 @@ async function toggleComments(id){const box=document.getElementById('c-'+id);box
 async function loadComments(id){const el=document.getElementById('cl-'+id);el.innerHTML='<div class="comment">加载中…</div>';
  try{const r=await fetch(SB+'/rest/v1/comments?moment_id=eq.'+id+'&select=*&order=id.asc&limit=50',{headers:H});const cs=await r.json();
  el.innerHTML=cs.length?cs.map(c=>'<div class="comment"><b>'+c.name.replace(/</g,'&lt;')+'</b>：'+c.text.replace(/</g,'&lt;')+'</div>').join(''):'<div class="comment">还没有评论，抢沙发</div>'}catch(e){el.innerHTML='<div class="comment">评论加载失败</div>'}}
-async function addComment(id){const name=document.getElementById('cn-'+id).value.trim()||'访客';const text=document.getElementById('ct-'+id).value.trim();
+async function addComment(id){const name=document.getElementById('cn-'+id).value.trim()||'访客';localStorage.setItem('nick',name);const text=document.getElementById('ct-'+id).value.trim();
  if(!text){toast('写点什么吧');return}
  const r=await fetch(SB+'/rest/v1/rpc/add_comment',{method:'POST',headers:H,body:JSON.stringify({cid:Date.now(),mid:id,cname:name,ctext:text,cvisitor:visitorId})});
  const res=await r.json().catch(()=>null);if(res==='ok'){document.getElementById('ct-'+id).value='';loadComments(id);toast('评论成功')}else if(res==='rate')toast('评太快啦，30 秒后再评');else toast('评论失败，再试一次')}
+
+// ---- account (Supabase Auth, email + password) ----
+let session=null;try{session=JSON.parse(localStorage.getItem('bro_session')||'null')}catch(e){}
+let authMode='login';
+function escAttr(t){return (t||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function accountName(){if(session&&session.user){const u=session.user;return (u.user_metadata&&u.user_metadata.nickname)||(u.email||'').split('@')[0]}return localStorage.getItem('nick')||''}
+function saveSession(d){if(d&&d.access_token){session={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at||(Math.floor(Date.now()/1000)+(d.expires_in||3600)),user:d.user};localStorage.setItem('bro_session',JSON.stringify(session))}renderAccount()}
+function clearSession(){session=null;localStorage.removeItem('bro_session');renderAccount()}
+function renderAccount(){const n=document.getElementById('acc-name'),sub=document.getElementById('acc-sub'),btn=document.getElementById('acc-btn'),ava=document.getElementById('acc-ava');if(!n)return;
+ if(session&&session.user){n.textContent=accountName();sub.textContent=session.user.email||'';ava.textContent='🎉';btn.textContent='退出登录';btn.onclick=logout}
+ else{n.textContent='还没登录';sub.textContent='登录后有自己的昵称，换手机也不丢';ava.textContent='😴';btn.textContent='登录 / 注册';btn.onclick=()=>openAuth('login')}}
+async function authFetch(path,opts){const r=await fetch(SB+path,Object.assign({headers:{apikey:KEY,'Content-Type':'application/json'}},opts||{}));const d=await r.json().catch(()=>null);return{r,d}}
+function authErr(d){const m=((d&&(d.msg||d.message||d.error_description||d.error))||'').toLowerCase();
+ if(m.includes('already registered')||m.includes('already exists'))return '这个邮箱已经注册过啦，直接登录吧';
+ if(m.includes('invalid login')||m.includes('invalid credentials'))return '邮箱或密码不对，再检查一下';
+ if(m.includes('email not confirmed'))return '邮箱还没确认，去邮箱点一下确认链接再登录';
+ if(m.includes('password'))return '密码太弱，至少 6 位，换个长一点的';
+ if(m.includes('rate')||m.includes('too many'))return '操作太频繁啦，等一分钟再试';
+ if(m.includes('invalid email')||m.includes('unable to validate'))return '邮箱格式好像不对';
+ return '没成功，再试一次（'+((d&&(d.msg||d.message))||'网络问题')+'）'}
+function openAuth(mode){document.getElementById('auth').classList.add('on');authTab(mode||'login')}
+function closeAuth(){document.getElementById('auth').classList.remove('on')}
+function authTab(mode){authMode=mode;document.getElementById('tab-login').classList.toggle('on',mode==='login');document.getElementById('tab-signup').classList.toggle('on',mode==='signup');
+ document.getElementById('row-nick').style.display=mode==='signup'?'block':'none';
+ document.getElementById('au-submit').textContent=mode==='signup'?'注册并登录':'登录';
+ document.getElementById('au-switch').textContent=mode==='signup'?'已有账号，去登录':'没有账号，去注册';
+ document.getElementById('au-pass').autocomplete=mode==='signup'?'new-password':'current-password';
+ const msg=document.getElementById('au-msg');msg.textContent='';msg.className='auth-msg'}
+async function submitAuth(e){e.preventDefault();const email=document.getElementById('au-email').value.trim(),pass=document.getElementById('au-pass').value,nick=document.getElementById('au-nick').value.trim();
+ const msg=document.getElementById('au-msg'),btn=document.getElementById('au-submit');msg.className='auth-msg';
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='邮箱格式好像不对';return false}
+ if(pass.length<6){msg.textContent='密码至少 6 位';return false}
+ btn.disabled=true;btn.textContent='bro 努力中…';
+ try{
+  if(authMode==='signup'){const{r,d}=await authFetch('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:email,password:pass,data:{nickname:nick||email.split('@')[0]}})});
+   if(!r.ok){msg.textContent=authErr(d)}
+   else if(d&&d.access_token){saveSession(d);closeAuth();toast('注册成功，欢迎 '+(nick||'')+' 🎉');renderFeed()}
+   else{msg.className='auth-msg ok';msg.textContent='注册成功！去邮箱点确认链接，然后回来登录（没看到就翻翻垃圾邮件）';authTab('login')}}
+  else{const{r,d}=await authFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:email,password:pass})});
+   if(!r.ok){msg.textContent=authErr(d)}
+   else{saveSession(d);closeAuth();toast('登录成功，欢迎回来 '+accountName()+' 🎉');renderFeed()}}
+ }catch(err){msg.textContent='网络连不上云端，等会儿再试'}
+ btn.disabled=false;btn.textContent=authMode==='signup'?'注册并登录':'登录';return false}
+async function forgotPass(){const email=document.getElementById('au-email').value.trim();const msg=document.getElementById('au-msg');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.className='auth-msg';msg.textContent='先在上面填你的邮箱，再点忘记密码';return}
+ const{r,d}=await authFetch('/auth/v1/recover',{method:'POST',body:JSON.stringify({email:email})});
+ msg.className='auth-msg '+(r.ok?'ok':'');msg.textContent=r.ok?'重置邮件发啦，去邮箱点链接设新密码':'没发成功，'+authErr(d)}
+async function logout(){if(!confirm('退出登录？'))return;
+ try{await fetch(SB+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+(session?session.access_token:'')}})}catch(e){}
+ clearSession();toast('已退出，bro 等你回来');renderFeed()}
+async function refreshSession(){if(!session)return;
+ if(session.expires_at&&session.expires_at>Math.floor(Date.now()/1000)+60){renderAccount();return}
+ try{const{r,d}=await authFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:session.refresh_token})});
+  if(r.ok&&d&&d.access_token)saveSession(d);else clearSession()}catch(e){renderAccount()}}
+// email confirm / recovery links land with #access_token=...
+(function(){const h=location.hash;if(h.includes('access_token=')){const q=new URLSearchParams(h.slice(1));
+ const tok=q.get('access_token'),type=q.get('type');
+ fetch(SB+'/auth/v1/user',{headers:{apikey:KEY,Authorization:'Bearer '+tok}}).then(r=>r.json()).then(u=>{
+  saveSession({access_token:tok,refresh_token:q.get('refresh_token'),expires_in:+q.get('expires_in')||3600,user:u});
+  history.replaceState(null,'','#about');go('about',false);
+  toast(type==='recovery'?'已登录，记得在账号里改密码':'邮箱确认成功，已自动登录 🎉')}).catch(()=>{})}})();
+renderAccount();refreshSession();
 </script></body></html>
