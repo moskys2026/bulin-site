@@ -165,9 +165,13 @@ nav{grid-template-columns:repeat(5,1fr)}
 .auth-msg.ok{color:#6ee7b7}
 .auth-links{display:flex;justify-content:space-between;margin-top:6px}
 .auth-links button{background:none;border:none;color:#a5b4fc;font:inherit;font-size:13px;cursor:pointer;padding:6px 0}
+
+.head-acc{flex:none;background:linear-gradient(90deg,var(--cyan),var(--pink));border:none;border-radius:999px;padding:7px 16px;font:inherit;font-size:13px;font-weight:800;color:#0b1026;cursor:pointer;box-shadow:0 0 16px rgba(34,211,238,.6);max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.head-acc:active{transform:scale(.95)}
+@media (max-width:430px){header{padding:10px 12px}header b{font-size:16px}.clock{font-size:12px}}
 </style></head><body>
 <div class="stars" id="stars"></div><div class="app">
-<header><b>bulin.loc.cc</b><span class="clock" id="clock">--:--:--</span><span>小林的 bro 小站</span></header>
+<header><b>bulin.loc.cc</b><span class="clock" id="clock">--:--:--</span><button type="button" class="head-acc" id="head-acc" onclick="headAcc()">👋 登录</button></header>
 <main>
 <section class="panel on" id="p-home">
  <div class="hero glass"><div class="holo" id="bro" title="点我"><div class="bubble" id="bubble">bro 上线啦！</div><div class="ring"></div><div class="ring ring2"></div><div class="bro"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span><span class="blush bl"></span><span class="blush br"></span></div></div><h1>小林的 bro 小站</h1><p>bro 系列夸张动画小站：看动画、刷动态、抄提示词。<br>夸张，但不恐怖。</p><button type="button" class="btn hero-btn" onclick="go('series')">🎬 看最新一集</button></div>
@@ -306,7 +310,7 @@ function escAttr(t){return (t||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').
 function accountName(){if(session&&session.user){const u=session.user;return (u.user_metadata&&u.user_metadata.nickname)||(u.email||'').split('@')[0]}return localStorage.getItem('nick')||''}
 function saveSession(d){if(d&&d.access_token){session={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at||(Math.floor(Date.now()/1000)+(d.expires_in||3600)),user:d.user};localStorage.setItem('bro_session',JSON.stringify(session))}renderAccount()}
 function clearSession(){session=null;localStorage.removeItem('bro_session');renderAccount()}
-function renderAccount(){const n=document.getElementById('acc-name'),sub=document.getElementById('acc-sub'),btn=document.getElementById('acc-btn'),ava=document.getElementById('acc-ava');if(!n)return;
+function renderAccount(){const n=document.getElementById('acc-name'),sub=document.getElementById('acc-sub'),btn=document.getElementById('acc-btn'),ava=document.getElementById('acc-ava'),head=document.getElementById('head-acc');if(head)head.textContent=(session&&session.user)?('🎉 '+accountName()):'👋 登录';if(!n)return;
  if(session&&session.user){n.textContent=accountName();sub.textContent=session.user.email||'';ava.textContent='🎉';btn.textContent='退出登录';btn.onclick=logout}
  else{n.textContent='还没登录';sub.textContent='登录后有自己的昵称，换手机也不丢';ava.textContent='😴';btn.textContent='登录 / 注册';btn.onclick=()=>openAuth('login')}}
 async function authFetch(path,opts){const r=await fetch(SB+path,Object.assign({headers:{apikey:KEY,'Content-Type':'application/json'}},opts||{}));const d=await r.json().catch(()=>null);return{r,d}}
@@ -318,6 +322,7 @@ function authErr(d){const m=((d&&(d.msg||d.message||d.error_description||d.error
  if(m.includes('rate')||m.includes('too many'))return '操作太频繁啦，等一分钟再试';
  if(m.includes('invalid email')||m.includes('unable to validate'))return '邮箱格式好像不对';
  return '没成功，再试一次（'+((d&&(d.msg||d.message))||'网络问题')+'）'}
+function headAcc(){if(session&&session.user)go('about');else openAuth('login')}
 function openAuth(mode){document.getElementById('auth').classList.add('on');authTab(mode||'login')}
 function closeAuth(){document.getElementById('auth').classList.remove('on')}
 function authTab(mode){authMode=mode;document.getElementById('tab-login').classList.toggle('on',mode==='login');document.getElementById('tab-signup').classList.toggle('on',mode==='signup');
