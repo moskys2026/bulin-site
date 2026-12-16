@@ -134,6 +134,7 @@ nav{grid-template-columns:repeat(5,1fr)}
 .vclose{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(23,27,58,.8);color:#fff;font-size:17px;cursor:pointer;z-index:2}
 .vcount{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;background:rgba(23,27,58,.8);padding:3px 14px;border-radius:999px;font-size:13px}
 .viewer img{touch-action:pan-y}
+.card.wide{grid-column:span 2}
 </style></head><body>
 <div class="stars" id="stars"></div><div class="app">
 <header><b>bulin.loc.cc</b><span class="clock" id="clock">--:--:--</span><span>小林的 bro 小站</span></header>
@@ -141,9 +142,10 @@ nav{grid-template-columns:repeat(5,1fr)}
 <section class="panel on" id="p-home">
  <div class="hero glass"><div class="holo" id="bro" title="点我"><div class="bubble" id="bubble">bro 上线啦！</div><div class="ring"></div><div class="ring ring2"></div><div class="bro"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span><span class="blush bl"></span><span class="blush br"></span></div></div><h1>小林的 bro 小站</h1><p>bro 系列夸张动画小站：看动画、刷动态、抄提示词。<br>夸张，但不恐怖。</p><button class="btn" style="margin-top:12px" onclick="go('series')">🎬 看最新一集</button></div>
  <div class="grid">
+  <button class="card glass wide" onclick="go('series')"><span class="ic">🎬</span><h3>bro 系列</h3><p>EP.01 赶早八已上线 · EP.02 赶作业制作中</p></button>
+  <button class="card glass" onclick="go('moments')"><span class="ic">🌈</span><h3>动态</h3><p>朋友圈式图文，能点赞评论</p></button>
   <button class="card glass" onclick="go('posts')"><span class="ic">📝</span><h3>文章</h3><p>制作过程、提示词、建站记录</p></button>
-  <button class="card glass" onclick="go('series')"><span class="ic">🎬</span><h3>bro 系列</h3><p>赶早八已上线，下一集制作中</p></button>
-  <button class="card glass" onclick="read('a1')"><span class="ic">⏰</span><h3>最新</h3><p>bro 赶早八是怎么做出来的</p></button>
+  <button class="card glass" onclick="read('a1')"><span class="ic">⏰</span><h3>最新文章</h3><p>bro 赶早八是怎么做出来的</p></button>
   <button class="card glass" onclick="go('about')"><span class="ic">🙋</span><h3>关于小林</h3><p>喜欢夸张涂鸦动画的人</p></button>
  </div>
 </section>
