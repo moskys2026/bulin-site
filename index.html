@@ -23,28 +23,32 @@ setInterval(()=>{li=(li+1)%lines.length;document.getElementById('bubble').textCo
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
 async function shareSite(){const u='https://bulin.loc.cc';if(navigator.share){try{await navigator.share({title:'小林的 bro 小站',url:u})}catch(e){}}else{await navigator.clipboard.writeText(u);toast('网址已复制，去分享吧')}}
 function filterPosts(q){document.querySelectorAll('#plist .post').forEach(p=>p.style.display=p.textContent.includes(q)?'':'none')}
-// moments (IndexedDB, this device)
-let db,picked=[];
-const req=indexedDB.open('bulin',1);req.onupgradeneeded=e=>e.target.result.createObjectStore('moments',{keyPath:'id'});
-req.onsuccess=e=>{db=e.target.result;renderFeed()};
+// moments (Supabase cloud, whole web)
+const SB='https://apbccntxefduchvnivsz.supabase.co',KEY='sb_publishable_HhUW1sFigSVcepsQ5z41Yw_dChsAIbE';
+const H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
+let picked=[],likedSet=new Set(JSON.parse(localStorage.getItem('liked')||'[]'));
 document.getElementById('mfile').addEventListener('change',async e=>{
  for(const f of [...e.target.files].slice(0,9-picked.length)){picked.push(await shrink(f))}
  e.target.value='';showThumbs()});
-function shrink(f){return new Promise(res=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const k=Math.min(1,1080/Math.max(img.width,img.height));c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};img.src=URL.createObjectURL(f)})}
+function shrink(f){return new Promise(res=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const k=Math.min(1,900/Math.max(img.width,img.height));c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.78))};img.src=URL.createObjectURL(f)})}
 function showThumbs(){document.getElementById('thumbs').innerHTML=picked.map(s=>`<img src="${s}">`).join('')}
-function publish(){const t=document.getElementById('mtext').value.trim();if(!t&&!picked.length){toast('写点什么或选张图吧');return}
- const m={id:Date.now(),text:t,imgs:picked,likes:0,liked:false};picked=[];showThumbs();document.getElementById('mtext').value='';
- db.transaction('moments','readwrite').objectStore('moments').put(m).onsuccess=()=>{renderFeed();toast('动态发布啦 🎉')}}
-function renderFeed(){if(!db)return;const out=[];db.transaction('moments').objectStore('moments').openCursor(null,'prev').onsuccess=e=>{const c=e.target.result;
- if(c){out.push(c.value);c.continue()}else{document.getElementById('feed').innerHTML=out.length?out.map(m=>`
+async function publish(){const t=document.getElementById('mtext').value.trim();if(!t&&!picked.length){toast('写点什么或选张图吧');return}
+ toast('发布中…');const m={id:Date.now(),text:t,imgs:picked,likes:0};picked=[];showThumbs();document.getElementById('mtext').value='';
+ const r=await fetch(SB+'/rest/v1/moments',{method:'POST',headers:H,body:JSON.stringify(m)});
+ if(r.ok){renderFeed();toast('动态发布啦 🎉')}else toast('发布失败，再试一次')}
+async function renderFeed(){const feed=document.getElementById('feed');
+ try{const r=await fetch(SB+'/rest/v1/moments?select=*&order=id.desc&limit=50',{headers:H});const out=await r.json();
+ feed.innerHTML=out.length?out.map(m=>`
  <div class="moment glass"><div class="who"><div class="ava">😴</div><div><b>小林</b><div class="time">${new Date(m.id).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</div></div></div>
  ${m.text?`<div class="txt">${m.text.replace(/</g,'&lt;')}</div>`:''}
- ${m.imgs.length?`<div class="imgs ${m.imgs.length===1?'one':''}">${m.imgs.map(s=>`<img src="${s}" onclick="viewImg(this.src)">`).join('')}</div>`:''}
- <div class="ops"><button class="${m.liked?'liked':''}" onclick="like(${m.id})">${m.liked?'❤️':'🤍'} ${m.likes||''}</button><button onclick="del(${m.id})">删除</button></div></div>`).join('')
- :'<div class="empty glass">还没有动态，发第一条吧 🌈</div>'}}}
-function like(id){const tx=db.transaction('moments','readwrite'),os=tx.objectStore('moments');os.get(id).onsuccess=e=>{const m=e.target.result;m.liked=!m.liked;m.likes=(m.likes||0)+(m.liked?1:-1);os.put(m).onsuccess=renderFeed}}
-function del(id){db.transaction('moments','readwrite').objectStore('moments').delete(id).onsuccess=()=>{renderFeed();toast('已删除')}}
+ ${m.imgs&&m.imgs.length?`<div class="imgs ${m.imgs.length===1?'one':''}">${m.imgs.map(s=>`<img src="${s}" loading="lazy" onclick="viewImg(this.src)">`).join('')}</div>`:''}
+ <div class="ops"><button class="${likedSet.has(m.id)?'liked':''}" onclick="like(${m.id},${m.likes||0})">${likedSet.has(m.id)?'❤️':'🤍'} ${m.likes||''}</button><button onclick="del(${m.id})">删除</button></div></div>`).join('')
+ :'<div class="empty glass">还没有动态，发第一条吧 🌈</div>'}catch(e){feed.innerHTML='<div class="empty glass">云端连不上，稍后再看</div>'}}
+async function like(id,n){const on=likedSet.has(id);on?likedSet.delete(id):likedSet.add(id);localStorage.setItem('liked',JSON.stringify([...likedSet]));
+ await fetch(SB+'/rest/v1/moments?id=eq.'+id,{method:'PATCH',headers:H,body:JSON.stringify({likes:Math.max(0,n+(on?-1:1))})});renderFeed()}
+async function del(id){if(!confirm('删掉这条动态？'))return;await fetch(SB+'/rest/v1/moments?id=eq.'+id,{method:'DELETE',headers:H});renderFeed();toast('已删除')}
 function viewImg(src){document.getElementById('vimg').src=src;document.getElementById('viewer').classList.add('on')}
+renderFeed();
 </script><style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--spring:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.16,1,.3,1);--cyan:#22d3ee;--pink:#f472b6;--violet:#a78bfa}
@@ -220,26 +224,30 @@ setInterval(()=>{li=(li+1)%lines.length;document.getElementById('bubble').textCo
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
 async function shareSite(){const u='https://bulin.loc.cc';if(navigator.share){try{await navigator.share({title:'小林的 bro 小站',url:u})}catch(e){}}else{await navigator.clipboard.writeText(u);toast('网址已复制，去分享吧')}}
 function filterPosts(q){document.querySelectorAll('#plist .post').forEach(p=>p.style.display=p.textContent.includes(q)?'':'none')}
-// moments (IndexedDB, this device)
-let db,picked=[];
-const req=indexedDB.open('bulin',1);req.onupgradeneeded=e=>e.target.result.createObjectStore('moments',{keyPath:'id'});
-req.onsuccess=e=>{db=e.target.result;renderFeed()};
+// moments (Supabase cloud, whole web)
+const SB='https://apbccntxefduchvnivsz.supabase.co',KEY='sb_publishable_HhUW1sFigSVcepsQ5z41Yw_dChsAIbE';
+const H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
+let picked=[],likedSet=new Set(JSON.parse(localStorage.getItem('liked')||'[]'));
 document.getElementById('mfile').addEventListener('change',async e=>{
  for(const f of [...e.target.files].slice(0,9-picked.length)){picked.push(await shrink(f))}
  e.target.value='';showThumbs()});
-function shrink(f){return new Promise(res=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const k=Math.min(1,1080/Math.max(img.width,img.height));c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};img.src=URL.createObjectURL(f)})}
+function shrink(f){return new Promise(res=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const k=Math.min(1,900/Math.max(img.width,img.height));c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.78))};img.src=URL.createObjectURL(f)})}
 function showThumbs(){document.getElementById('thumbs').innerHTML=picked.map(s=>`<img src="${s}">`).join('')}
-function publish(){const t=document.getElementById('mtext').value.trim();if(!t&&!picked.length){toast('写点什么或选张图吧');return}
- const m={id:Date.now(),text:t,imgs:picked,likes:0,liked:false};picked=[];showThumbs();document.getElementById('mtext').value='';
- db.transaction('moments','readwrite').objectStore('moments').put(m).onsuccess=()=>{renderFeed();toast('动态发布啦 🎉')}}
-function renderFeed(){if(!db)return;const out=[];db.transaction('moments').objectStore('moments').openCursor(null,'prev').onsuccess=e=>{const c=e.target.result;
- if(c){out.push(c.value);c.continue()}else{document.getElementById('feed').innerHTML=out.length?out.map(m=>`
+async function publish(){const t=document.getElementById('mtext').value.trim();if(!t&&!picked.length){toast('写点什么或选张图吧');return}
+ toast('发布中…');const m={id:Date.now(),text:t,imgs:picked,likes:0};picked=[];showThumbs();document.getElementById('mtext').value='';
+ const r=await fetch(SB+'/rest/v1/moments',{method:'POST',headers:H,body:JSON.stringify(m)});
+ if(r.ok){renderFeed();toast('动态发布啦 🎉')}else toast('发布失败，再试一次')}
+async function renderFeed(){const feed=document.getElementById('feed');
+ try{const r=await fetch(SB+'/rest/v1/moments?select=*&order=id.desc&limit=50',{headers:H});const out=await r.json();
+ feed.innerHTML=out.length?out.map(m=>`
  <div class="moment glass"><div class="who"><div class="ava">😴</div><div><b>小林</b><div class="time">${new Date(m.id).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</div></div></div>
  ${m.text?`<div class="txt">${m.text.replace(/</g,'&lt;')}</div>`:''}
- ${m.imgs.length?`<div class="imgs ${m.imgs.length===1?'one':''}">${m.imgs.map(s=>`<img src="${s}" onclick="viewImg(this.src)">`).join('')}</div>`:''}
- <div class="ops"><button class="${m.liked?'liked':''}" onclick="like(${m.id})">${m.liked?'❤️':'🤍'} ${m.likes||''}</button><button onclick="del(${m.id})">删除</button></div></div>`).join('')
- :'<div class="empty glass">还没有动态，发第一条吧 🌈</div>'}}}
-function like(id){const tx=db.transaction('moments','readwrite'),os=tx.objectStore('moments');os.get(id).onsuccess=e=>{const m=e.target.result;m.liked=!m.liked;m.likes=(m.likes||0)+(m.liked?1:-1);os.put(m).onsuccess=renderFeed}}
-function del(id){db.transaction('moments','readwrite').objectStore('moments').delete(id).onsuccess=()=>{renderFeed();toast('已删除')}}
+ ${m.imgs&&m.imgs.length?`<div class="imgs ${m.imgs.length===1?'one':''}">${m.imgs.map(s=>`<img src="${s}" loading="lazy" onclick="viewImg(this.src)">`).join('')}</div>`:''}
+ <div class="ops"><button class="${likedSet.has(m.id)?'liked':''}" onclick="like(${m.id},${m.likes||0})">${likedSet.has(m.id)?'❤️':'🤍'} ${m.likes||''}</button><button onclick="del(${m.id})">删除</button></div></div>`).join('')
+ :'<div class="empty glass">还没有动态，发第一条吧 🌈</div>'}catch(e){feed.innerHTML='<div class="empty glass">云端连不上，稍后再看</div>'}}
+async function like(id,n){const on=likedSet.has(id);on?likedSet.delete(id):likedSet.add(id);localStorage.setItem('liked',JSON.stringify([...likedSet]));
+ await fetch(SB+'/rest/v1/moments?id=eq.'+id,{method:'PATCH',headers:H,body:JSON.stringify({likes:Math.max(0,n+(on?-1:1))})});renderFeed()}
+async function del(id){if(!confirm('删掉这条动态？'))return;await fetch(SB+'/rest/v1/moments?id=eq.'+id,{method:'DELETE',headers:H});renderFeed();toast('已删除')}
 function viewImg(src){document.getElementById('vimg').src=src;document.getElementById('viewer').classList.add('on')}
+renderFeed();
 </script><div class="viewer" id="viewer" onclick="this.classList.remove('on')"><img id="vimg"></div><div class="toast" id="toast"></div></body></html>
