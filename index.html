@@ -128,6 +128,12 @@ nav{grid-template-columns:repeat(5,1fr)}
 .crow input{flex:1;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);border-radius:12px;color:#fff;font:inherit;font-size:13px;padding:8px 10px;outline:none;min-width:0}
 .crow input::placeholder{color:#a5b4fc}
 .more{margin:4px auto 10px;display:block}
+
+.vbtn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(23,27,58,.8);color:#fff;font-size:28px;cursor:pointer;z-index:2}
+#vprev{left:12px}#vnext{right:12px}
+.vclose{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(23,27,58,.8);color:#fff;font-size:17px;cursor:pointer;z-index:2}
+.vcount{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;background:rgba(23,27,58,.8);padding:3px 14px;border-radius:999px;font-size:13px}
+.viewer img{touch-action:pan-y}
 </style></head><body>
 <div class="stars" id="stars"></div><div class="app">
 <header><b>bulin.loc.cc</b><span class="clock" id="clock">--:--:--</span><span>小林的 bro 小站</span></header>
@@ -199,7 +205,7 @@ document.getElementById('mfile').addEventListener('change',async e=>{
 function shrink(f){return new Promise(res=>{const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{const c=document.createElement('canvas');const k=Math.min(1,900/Math.max(img.width,img.height));c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);const webp=c.toDataURL('image/webp',.82);res(webp.startsWith('data:image/webp')?webp:c.toDataURL('image/jpeg',.78))};img.onerror=()=>{URL.revokeObjectURL(url);res('')};img.src=url})}
 function showThumbs(){document.getElementById('thumbs').innerHTML=picked.map(s=>`<img src="${s}">`).join('')}
 async function publish(){const t=document.getElementById('mtext').value.trim();if(!t&&!picked.length){toast('写点什么或选张图吧');return}
- toast('发布中…');const m={id:Date.now(),text:t,imgs:picked,likes:0};picked=[];showThumbs();document.getElementById('mtext').value='';
+ toast('发布中…');const token=Math.random().toString(36).slice(2)+Date.now().toString(36);const m={id:Date.now(),text:t,imgs:picked,likes:0,owner_token:token};myTokens[m.id]=token;localStorage.setItem('myTokens',JSON.stringify(myTokens));picked=[];showThumbs();document.getElementById('mtext').value='';
  const r=await fetch(SB+'/rest/v1/moments',{method:'POST',headers:H,body:JSON.stringify(m)});
  if(r.ok){renderFeed();toast('动态发布啦 🎉')}else toast('发布失败，再试一次')}
 async function renderFeed(){const feed=document.getElementById('feed');
@@ -207,14 +213,35 @@ async function renderFeed(){const feed=document.getElementById('feed');
  feed.innerHTML=out.length?out.map(m=>`
  <div class="moment glass"><div class="who"><div class="ava">😴</div><div><b>小林</b><div class="time">${new Date(m.id).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</div></div></div>
  ${m.text?`<div class="txt">${m.text.replace(/</g,'&lt;')}</div>`:''}
- ${m.imgs&&m.imgs.length?`<div class="imgs ${m.imgs.length===1?'one':''}">${m.imgs.map(s=>`<img src="${s}" loading="lazy" decoding="async" alt="动态图片" onclick="viewImg(this.src)">`).join('')}</div>`:''}
- <div class="ops"><button class="${likedSet.has(m.id)?'liked':''}" onclick="like(${m.id},${m.likes||0})">${likedSet.has(m.id)?'❤️':'🤍'} ${m.likes||''}</button><button onclick="toggleComments(${m.id})">💬 评论</button></div>
+ ${m.imgs&&m.imgs.length?`<div class="imgs ${m.imgs.length===1?'one':''}">${m.imgs.map(s=>`<img src="${s}" loading="lazy" decoding="async" alt="动态图片" onclick="openGallery(this)">`).join('')}</div>`:''}
+ <div class="ops"><button class="${likedSet.has(m.id)?'liked':''}" onclick="like(${m.id},${m.likes||0})">${likedSet.has(m.id)?'❤️':'🤍'} ${m.likes||''}</button><button onclick="toggleComments(${m.id})">💬 评论</button>${myTokens[m.id]?`<button onclick="delMoment(${m.id})">🗑️ 删除</button>`:``}</div>
 <div class="comments" id="c-${m.id}"><div id="cl-${m.id}"></div><div class="crow"><input id="cn-${m.id}" maxlength="12" placeholder="昵称"><input id="ct-${m.id}" maxlength="200" placeholder="说点什么…"><button class="btn" onclick="addComment(${m.id})">发送</button></div></div></div>`).join('')
- :'<div class="empty glass">还没有动态，发第一条吧 🌈</div>'}catch(e){feed.innerHTML='<div class="empty glass">云端连不上，稍后再看</div>'}}
+ :'<div class="empty glass">还没有动态，发第一条吧 🌈</div>')+(out.length>=feedLimit?'<button class="btn ghost more" onclick="loadMore()">加载更多</button>':'')}catch(e){feed.innerHTML='<div class="empty glass">云端连不上，稍后再看</div>'}}
 async function like(id,n){const on=likedSet.has(id);on?likedSet.delete(id):likedSet.add(id);localStorage.setItem('liked',JSON.stringify([...likedSet]));
  await fetch(SB+'/rest/v1/rpc/like_moment',{method:'POST',headers:H,body:JSON.stringify({mid:id,delta:on?-1:1})});renderFeed()}
 async function del(id){if(!confirm('删掉这条动态？'))return;await fetch(SB+'/rest/v1/moments?id=eq.'+id,{method:'DELETE',headers:H});renderFeed();toast('已删除')}
 function viewImg(src){document.getElementById('vimg').src=src;document.getElementById('viewer').classList.add('on')}
+
+let gallery=[],gIdx=0;
+function openGallery(el){const box=el.closest('.imgs');gallery=[...box.querySelectorAll('img')].map(i=>i.src);gIdx=gallery.indexOf(el.src);showImg();document.getElementById('viewer').classList.add('on')}
+function showImg(){document.getElementById('vimg').src=gallery[gIdx];document.getElementById('vcount').textContent=(gIdx+1)+' / '+gallery.length;
+ document.getElementById('vprev').style.display=gallery.length>1?'':'none';document.getElementById('vnext').style.display=gallery.length>1?'':'none'}
+function stepImg(d){gIdx=(gIdx+d+gallery.length)%gallery.length;showImg()}
+function closeViewer(){document.getElementById('viewer').classList.remove('on')}
+let touchX=null;
+document.getElementById('viewer').addEventListener('touchstart',e=>{touchX=e.touches[0].clientX},{passive:true});
+document.getElementById('viewer').addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;
+ if(Math.abs(dx)>45)stepImg(dx<0?1:-1);touchX=null},{passive:true});
+document.addEventListener('keydown',e=>{if(!document.getElementById('viewer').classList.contains('on'))return;
+ if(e.key==='ArrowRight')stepImg(1);if(e.key==='ArrowLeft')stepImg(-1);if(e.key==='Escape')closeViewer()});
+// own-moment delete via owner token
+let myTokens=JSON.parse(localStorage.getItem('myTokens')||'{}');
+async function delMoment(id){if(!confirm('删掉这条动态？'))return;
+ const r=await fetch(SB+'/rest/v1/rpc/delete_moment',{method:'POST',headers:H,body:JSON.stringify({mid:id,token:myTokens[id]||''})});
+ const ok=await r.json().catch(()=>false);
+ if(ok){delete myTokens[id];localStorage.setItem('myTokens',JSON.stringify(myTokens));renderFeed();toast('已删除')}else toast('删除失败')}
+// load more
+async function loadMore(){feedLimit+=10;await renderFeed()}
 renderFeed();
 async function toggleComments(id){const box=document.getElementById('c-'+id);box.classList.toggle('on');if(box.classList.contains('on'))loadComments(id)}
 async function loadComments(id){const el=document.getElementById('cl-'+id);el.innerHTML='<div class="comment">加载中…</div>';
@@ -224,4 +251,4 @@ async function addComment(id){const name=document.getElementById('cn-'+id).value
  if(!text){toast('写点什么吧');return}
  const r=await fetch(SB+'/rest/v1/comments',{method:'POST',headers:H,body:JSON.stringify({id:Date.now(),moment_id:id,name:name,text:text})});
  if(r.ok){document.getElementById('ct-'+id).value='';loadComments(id);toast('评论成功')}else toast('评论失败，再试一次')}
-</script><div class="viewer" id="viewer" onclick="this.classList.remove('on')"><img id="vimg"></div><div class="toast" id="toast"></div></body></html>
+</script><div class="viewer" id="viewer"><button class="vbtn" id="vprev" onclick="stepImg(-1)">‹</button><img id="vimg"><button class="vbtn" id="vnext" onclick="stepImg(1)">›</button><div class="vcount" id="vcount"></div><button class="vclose" onclick="closeViewer()">✕</button></div><div class="toast" id="toast"></div></body></html>
