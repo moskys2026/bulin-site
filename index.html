@@ -274,6 +274,12 @@ input,textarea{background:#fff9ef!important;color:#252525!important;border:1.5px
 .btn,.hero-btn{background:#ff795f!important}
 .pill{background:linear-gradient(90deg,#4285f4,#ff795f)!important}
 .ep{color:#4285f4}
+
+/* BRO2.0 motion */
+.card,.post{transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+.card:hover,.post:hover{transform:translateY(-4px) rotate(-.5deg);box-shadow:6px 6px 0 #252525!important}
+.btn:active{transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){.card,.post,.btn{transition:none}}
 </style></head><body>
 <div class="stars" id="stars"></div><div class="app">
 <header><b>bulin.loc.cc</b><span class="clock" id="clock">--:--:--</span><button type="button" class="head-acc" id="head-acc" onclick="headAcc()">👋 登录</button></header>
