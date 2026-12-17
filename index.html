@@ -402,7 +402,6 @@ async function renderFeed(){const feed=document.getElementById('feed');
  :'<div class="empty glass">还没有动态，发第一条吧 🌈</div>')+(out.length>=feedLimit?'<button type="button" class="btn ghost more" onclick="loadMore()">加载更多</button>':'')}catch(e){feed.innerHTML='<div class="empty glass">bro 正在优化中，马上回来 😴<br><button type="button" class="btn" style="margin-top:10px" onclick="renderFeed()">再试一次</button></div>'}}
 async function like(id,n){if(needLogin())return;const on=likedSet.has(id);on?likedSet.delete(id):likedSet.add(id);localStorage.setItem('liked',JSON.stringify([...likedSet]));
  await fetch(SB+'/rest/v1/rpc/toggle_like',{method:'POST',headers:H,body:JSON.stringify({mid:id,mvisitor:visitorId})});renderFeed()}
-async function del(id){if(!confirm('删掉这条动态？'))return;await fetch(SB+'/rest/v1/moments?id=eq.'+id,{method:'DELETE',headers:H});renderFeed();toast('已删除')}
 function viewImg(src){document.getElementById('vimg').src=src;document.getElementById('viewer').classList.add('on')}
 
 let gallery=[],gIdx=0;
