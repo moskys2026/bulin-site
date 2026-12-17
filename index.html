@@ -392,7 +392,7 @@ async function publish(){if(needLogin())return;if(window._publishing)return;wind
  const r=await fetch(SB+'/rest/v1/rpc/publish_moment',{method:'POST',headers:H,body:JSON.stringify({mid:m.id,mtext:m.text,mimgs:m.imgs,mtoken:token,mvisitor:visitorId})});
  const res=await r.json().catch(()=>null);if(res==='ok'){renderFeed();toast('动态发布啦 🎉')}else if(res==='rate')toast('发太快啦，1 分钟后再发');else toast('发布失败，再试一次')}
 async function renderFeed(){const feed=document.getElementById('feed');
- try{const r=await fetch(SB+'/rest/v1/moments?select=*&order=id.desc&limit='+feedLimit+'',{headers:H});const out=await r.json();
+ try{const r=await fetch(SB+'/rest/v1/moments?select=id,text,imgs,likes,created_at&order=id.desc&limit='+feedLimit+'',{headers:H});const out=await r.json();
  feed.innerHTML=(out.length?out.map(m=>`
  <div class="moment glass"><div class="who"><div class="ava">😴</div><div><b>小林</b><div class="time">${new Date(m.id).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</div></div></div>
  ${m.text?`<div class="txt">${m.text.replace(/</g,'&lt;')}</div>`:''}
@@ -428,7 +428,7 @@ async function loadMore(){feedLimit+=10;await renderFeed()}
 renderFeed();
 async function toggleComments(id){const box=document.getElementById('c-'+id);box.classList.toggle('on');if(box.classList.contains('on'))loadComments(id)}
 async function loadComments(id){const el=document.getElementById('cl-'+id);el.innerHTML='<div class="comment">加载中…</div>';
- try{const r=await fetch(SB+'/rest/v1/comments?moment_id=eq.'+id+'&select=*&order=id.asc&limit=50',{headers:H});const cs=await r.json();
+ try{const r=await fetch(SB+'/rest/v1/comments?moment_id=eq.'+id+'&select=id,moment_id,name,text,created_at&order=id.asc&limit=50',{headers:H});const cs=await r.json();
  el.innerHTML=cs.length?cs.map(c=>'<div class="comment"><b>'+c.name.replace(/</g,'&lt;')+'</b>：'+c.text.replace(/</g,'&lt;')+'</div>').join(''):'<div class="comment">还没有评论，抢沙发</div>'}catch(e){el.innerHTML='<div class="comment">评论加载失败</div>'}}
 async function addComment(id){if(needLogin())return;if(window['_c'+id])return;window['_c'+id]=true;setTimeout(()=>window['_c'+id]=false,2000);const name=document.getElementById('cn-'+id).value.trim()||'访客';localStorage.setItem('nick',name);const text=document.getElementById('ct-'+id).value.trim();
  if(!text){toast('写点什么吧');return}
