@@ -363,7 +363,8 @@ nav .pill{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 2px rgba(3
 /* AI团子悬浮聊天(新增模块,不动原站) */
 #bro-pet{position:fixed;right:16px;bottom:104px;z-index:70;width:64px;height:64px;border:none;background:none;cursor:grab;touch-action:none;padding:0;filter:drop-shadow(0 8px 16px rgba(90,64,32,.28));animation:pet-bob 2.6s ease-in-out infinite}
 #bro-pet:active{cursor:grabbing}
-@keyframes pet-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#bro-pet.dragging{animation:none;scale:1.08}
+@keyframes pet-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
 #bro-pet .ears{display:none}
 #bro-pet.cat .ears{display:block}
 #bro-pet.sleep{animation:none;opacity:.85}
@@ -700,13 +701,16 @@ renderAccount();refreshSession();
  pet.addEventListener('dblclick',()=>{pet.classList.toggle('cat');add('pet',pet.classList.contains('cat')?'喵！猫耳彩蛋被你发现啦 🐱':'耳朵收起来啦，还是团子 bro')});
  /* 拖动(区分点击) */
  let drag=null,moved=false;
- pet.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,r:pet.getBoundingClientRect()};moved=false;pet.setPointerCapture(e.pointerId);wake()});
- pet.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(Math.abs(dx)+Math.abs(dy)>6)moved=true;if(!moved)return;
+ pet.addEventListener('pointerdown',e=>{e.preventDefault();drag={x:e.clientX,y:e.clientY,r:pet.getBoundingClientRect()};moved=false;wake()});
+ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.abs(dx)+Math.abs(dy)>5)moved=true;if(!moved)return;
+  pet.classList.add('dragging');
   pet.style.left=Math.max(4,Math.min(innerWidth-68,drag.r.left+dx))+'px';
   pet.style.top=Math.max(4,Math.min(innerHeight-68,drag.r.top+dy))+'px';
-  pet.style.right='auto';pet.style.bottom='auto'});
- pet.addEventListener('pointerup',()=>{if(drag&&!moved)toggle(!panel.classList.contains('open'));drag=null});
+  pet.style.right='auto';pet.style.bottom='auto'},{passive:false});
+ addEventListener('pointerup',()=>{if(!drag)return;pet.classList.remove('dragging');
+  if(!moved)toggle(!panel.classList.contains('open'));drag=null});
+ addEventListener('pointercancel',()=>{drag=null;pet.classList.remove('dragging')});
  const ERR={login_required:'先登录一下 bro 才跟你聊，点顶栏「登录」就行 👋',
   rate_limited:'说太快啦，bro 喘口气，一分钟后再来 😮‍💨',daily_limit:'今天聊满啦，bro 要睡了，明天见 🌙',
   ai_not_configured:'bro 的大脑还没接上，等小林填好 AI 接口就能聊啦 🔌',
