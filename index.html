@@ -351,6 +351,14 @@ header{height:var(--hh,auto);overflow:hidden;transition:height .28s ease,padding
 #bro-top.show{opacity:1;pointer-events:auto;transform:none}
 @media (min-width:1024px){#bro-top{bottom:28px}}
 @media (prefers-reduced-motion:reduce){#bro-top{transition:none}}
+
+/* Liquid Glass 滚动微调:只改导航玻璃过渡,不动布局/内容 */
+:root{--glass-blur:14px;--glass-alpha:.80}
+header{-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.6);backdrop-filter:blur(var(--glass-blur)) saturate(1.6);background:rgba(255,255,255,var(--glass-alpha));box-shadow:0 8px 28px rgba(90,64,32,.14),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(37,37,37,.05);transition:height .28s ease,padding .28s ease,opacity .22s ease,transform .28s ease,background .25s ease}
+nav{background:rgba(255,255,255,var(--glass-alpha))!important;-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.6);backdrop-filter:blur(var(--glass-blur)) saturate(1.6);border:1.5px solid rgba(37,37,37,.16)!important;box-shadow:0 12px 32px rgba(90,64,32,.18),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(37,37,37,.05)!important;transition:background .25s ease,box-shadow .25s ease}
+nav .pill{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 2px rgba(37,37,37,.10),0 4px 14px rgba(255,121,95,.28)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header,nav{background:rgba(255,255,255,.96)!important}}
+@media (prefers-reduced-motion:reduce){header,nav{transition:none}}
 </style></head><body>
 <div class="stars" id="stars"></div><div class="app">
 <header><b>bulin.loc.cc</b><button type="button" class="head-acc" id="head-acc" onclick="headAcc()">👋 登录</button></header>
@@ -618,5 +626,24 @@ renderAccount();refreshSession();
    btn.classList.toggle('show',y>350);});
  },{passive:true,capture:true});
  btn.addEventListener('click',()=>{const el=cur||document.querySelector('.panel.on');if(el)el.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+})();
+
+/* Liquid Glass:随滚动深度轻微调整导航模糊/透明度(passive+rAF,不拦截触摸) */
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let ticking=false,pending=null,cur=0,target=0,raf=0;
+ const apply=()=>{const r=document.documentElement.style;
+  r.setProperty('--glass-blur',(14+cur*8).toFixed(1)+'px');
+  r.setProperty('--glass-alpha',(.80-cur*.18).toFixed(3));};
+ const tick=()=>{cur+=(target-cur)*.12;apply();
+  if(Math.abs(target-cur)>.01){raf=requestAnimationFrame(tick)}else{cur=target;apply();raf=0}};
+ document.addEventListener('scroll',e=>{
+  const t=e.target;if(!t||typeof t.scrollTop!=='number')return;
+  if(t.closest&&t.closest('.reader,.viewer,.auth'))return;
+  pending=t;if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{ticking=false;if(!pending)return;
+   target=Math.min(1,pending.scrollTop/300);
+   if(!raf)raf=requestAnimationFrame(tick);});
+ },{passive:true,capture:true});
 })();
 </script></body></html>
