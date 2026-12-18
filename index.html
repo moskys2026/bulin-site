@@ -615,7 +615,7 @@ renderAccount();refreshSession();
   requestAnimationFrame(()=>{ticking=false;const el=pending;if(!el)return;cur=el;
    const max=el.scrollHeight-el.clientHeight,y=el.scrollTop;
    bar.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
-   btn.classList.toggle('show',y>600);});
+   btn.classList.toggle('show',y>350);});
  },{passive:true,capture:true});
  btn.addEventListener('click',()=>{const el=cur||document.querySelector('.panel.on');if(el)el.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
 })();
