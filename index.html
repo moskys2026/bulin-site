@@ -344,6 +344,13 @@ nav .pill{transition:transform .1s ease!important}
 header{height:var(--hh,auto);overflow:hidden;transition:height .28s ease,padding .28s ease,opacity .22s ease,transform .28s ease}
 .app.head-hide header{height:0;padding-top:0;padding-bottom:0;border-width:0;opacity:0;transform:translateY(-10px);pointer-events:none}
 @media (prefers-reduced-motion:reduce){header{transition:none}}
+
+/* 滚动进度条+回到顶部(c151 patch适配面板滚动) */
+#bro-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#ff754c,#ffb59d);pointer-events:none}
+#bro-top{position:fixed;right:18px;bottom:96px;z-index:60;width:44px;height:44px;border-radius:50%;border:2px solid #252525;background:#fff9ef;color:#252525;font-size:20px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 #252525;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .22s ease,transform .22s ease}
+#bro-top.show{opacity:1;pointer-events:auto;transform:none}
+@media (min-width:1024px){#bro-top{bottom:28px}}
+@media (prefers-reduced-motion:reduce){#bro-top{transition:none}}
 </style></head><body>
 <div class="stars" id="stars"></div><div class="app">
 <header><b>bulin.loc.cc</b><button type="button" class="head-acc" id="head-acc" onclick="headAcc()">👋 登录</button></header>
@@ -592,5 +599,24 @@ renderAccount();refreshSession();
    else if(dy<-6)app.classList.remove('head-hide');
   });
  },{passive:true,capture:true});
+})();
+
+/* 滚动进度+回到顶部:监听面板/动态流滚动(capture),passive+rAF */
+(function(){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const bar=document.createElement('div');bar.id='bro-progress';bar.setAttribute('aria-hidden','true');
+ const btn=document.createElement('button');btn.id='bro-top';btn.type='button';btn.textContent='↑';btn.setAttribute('aria-label','回到顶部');
+ document.body.append(bar,btn);
+ let cur=null,ticking=false,pending=null;
+ document.addEventListener('scroll',e=>{
+  const t=e.target;if(!t||typeof t.scrollTop!=='number')return;
+  if(t.closest&&t.closest('.reader,.viewer,.auth'))return;
+  pending=t;if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{ticking=false;const el=pending;if(!el)return;cur=el;
+   const max=el.scrollHeight-el.clientHeight,y=el.scrollTop;
+   bar.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
+   btn.classList.toggle('show',y>600);});
+ },{passive:true,capture:true});
+ btn.addEventListener('click',()=>{const el=cur||document.querySelector('.panel.on');if(el)el.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
 })();
 </script></body></html>
