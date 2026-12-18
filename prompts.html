@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>提示词库 · 小林的 bro 小站</title>
-<meta name="description" content="117 条 AI 图片/视频提示词（106 条中英双语 + 11 条 bro 夸张动画），能搜、能复制，来自小林的 bro 小站。">
+<meta name="description" content="117 条 AI 图片/视频提示词（106 条精选 + 11 条 bro 夸张动画），能搜、能复制，来自小林的 bro 小站。">
 <link rel="canonical" href="https://bulin.loc.cc/prompts.html">
 <meta property="og:title" content="提示词库 · 小林的 bro 小站"><meta property="og:description" content="117 条提示词，能搜能复制。"><meta property="og:type" content="website"><meta property="og:url" content="https://bulin.loc.cc/prompts.html">
 <style>
@@ -24,10 +24,11 @@ h1{font-size:30px;margin:14px 0 4px}.sub{color:#5c5340;margin:0 0 16px;line-heig
 .row button.en{background:#c9f2e2}
 .empty{text-align:center;color:#5c5340;padding:40px 0}
 footer{text-align:center;color:#5c5340;font-size:12.5px;margin-top:36px}
+.bar{transition:transform .28s ease,opacity .22s ease}.bar.hide{transform:translateY(-150%);opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){.bar{transition:none}}
 </style></head><body><div class="wrap">
 <a class="back" href="https://bulin.loc.cc/">← 回小站首页</a>
 <h1>💡 提示词库</h1>
-<p class="sub">117 条 AI 图片 / 视频提示词（106 条中英双语 + 11 条 bro 夸张动画），搜一下、复制、把里面的词换成你的就能用。用法看<a href="post-prompts.html">《我的提示词库使用指南》</a>。</p>
+<p class="sub">117 条 AI 图片 / 视频提示词（106 条精选 + 11 条 bro 夸张动画），搜一下、复制、把里面的词换成你的就能用。用法看<a href="post-prompts.html">《我的提示词库使用指南》</a>。</p>
 <div class="bar"><input id="q" type="search" placeholder="🔍 搜提示词，比如：自拍 / vlog / 奶油" aria-label="搜提示词">
 <button type="button" data-k="" class="on">全部</button><button type="button" data-k="bro">😴 bro 夸张动画</button><button type="button" data-k="video">视频</button><button type="button" data-k="image">图片</button></div>
 <p class="count" id="count"></p><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>没找到这条，换个关键词试试 😴</p>
@@ -53,4 +54,8 @@ async function copyP(i,lang,btn){
 document.getElementById('q').addEventListener('input',render);
 document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>{kind=b.dataset.k;document.querySelectorAll('.bar button').forEach(x=>x.classList.toggle('on',x===b));render()});
 render();
+
+(function(){const bar=document.querySelector('.bar');let lastY=0,ticking=false;
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;const y=scrollY,dy=y-lastY;lastY=y;
+if(y<60)bar.classList.remove('hide');else if(dy>6&&y>140)bar.classList.add('hide');else if(dy<-6)bar.classList.remove('hide')})},{passive:true})})();
 </script></body></html>

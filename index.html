@@ -339,6 +339,11 @@ nav .pill{transition:transform .1s ease!important}
  .rail-extra p{font-size:12.5px;color:#5c5340;line-height:1.7;text-align:center}
  #p-posts .list,#p-posts .search{width:min(980px,100%);margin-inline:auto}
 }
+
+/* 顶部滑动:下滑收起顶栏,上滑/回顶显示 */
+header{height:var(--hh,auto);overflow:hidden;transition:height .28s ease,padding .28s ease,opacity .22s ease,transform .28s ease}
+.app.head-hide header{height:0;padding-top:0;padding-bottom:0;border-width:0;opacity:0;transform:translateY(-10px);pointer-events:none}
+@media (prefers-reduced-motion:reduce){header{transition:none}}
 </style></head><body>
 <div class="stars" id="stars"></div><div class="app">
 <header><b>bulin.loc.cc</b><button type="button" class="head-acc" id="head-acc" onclick="headAcc()">👋 登录</button></header>
@@ -565,4 +570,27 @@ async function refreshSession(){if(!session)return;
   history.replaceState(null,'','#about');go('about',false);
   toast(type==='recovery'?'已登录，记得在账号里改密码':'邮箱确认成功，已自动登录 🎉')}).catch(()=>{})}})();
 renderAccount();refreshSession();
+
+/* 顶部滑动显隐:面板/动态流滚动驱动,passive+rAF合并 */
+(function(){
+ const app=document.querySelector('.app'),head=document.querySelector('header');
+ if(!app||!head)return;
+ function measure(){if(!app.classList.contains('head-hide'))app.style.setProperty('--hh',head.offsetHeight+'px')}
+ measure();addEventListener('resize',measure);
+ const last=new WeakMap();let ticking=false,pending=null;
+ document.addEventListener('scroll',e=>{
+  const t=e.target;if(!t||typeof t.scrollTop!=='number')return;
+  if(t.closest&&t.closest('.reader,.viewer,.auth'))return;
+  pending=t;
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{
+   ticking=false;const el=pending;if(!el)return;
+   const y=el.scrollTop,prev=last.get(el)||0,dy=y-prev;
+   last.set(el,y);
+   if(y<40)app.classList.remove('head-hide');
+   else if(dy>6&&y>90)app.classList.add('head-hide');
+   else if(dy<-6)app.classList.remove('head-hide');
+  });
+ },{passive:true,capture:true});
+})();
 </script></body></html>
