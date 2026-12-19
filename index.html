@@ -387,6 +387,11 @@ nav .pill{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 2px rgba(3
 #bro-chat .bc-row button{flex:none;border:none;border-radius:999px;padding:10px 18px;font:inherit;font-weight:900;background:linear-gradient(135deg,#ff9e6d,#ff754c);color:#fff;cursor:pointer;min-height:44px}
 #bro-chat .bc-row button:disabled{opacity:.55}
 @media (prefers-reduced-motion:reduce){#bro-pet{animation:none}}
+
+#bro-pet .mark{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:18px;font-weight:900;color:#7a6aa8;display:none}
+#bro-pet.think .mark{display:block;animation:pet-bob 1s ease-in-out infinite}
+#bro-pet.happy{animation:pet-jump .55s ease}
+@keyframes pet-jump{0%,100%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-16px) scale(.94,1.06)}65%{transform:translateY(0) scale(1.08,.9)}}
 </style></head><body>
 <div class="stars" id="stars"></div><div class="app">
 <header><b>bulin.loc.cc</b><button type="button" class="head-acc" id="head-acc" onclick="headAcc()">👋 登录</button></header>
@@ -678,7 +683,7 @@ renderAccount();refreshSession();
 /* AI团子:悬浮可拖/聊天面板/状态;后端 Supabase Edge Function bro-chat,零密钥 */
 (function(){
  const pet=document.createElement('button');pet.id='bro-pet';pet.type='button';pet.setAttribute('aria-label','和 bro 团子聊天');
- pet.innerHTML='<span class="zzz">Zzz</span><svg viewBox="0 0 120 100" width="72" height="60" aria-hidden="true">'
+ pet.innerHTML='<span class="zzz">Zzz</span><span class="mark">?</span><svg viewBox="0 0 120 100" width="72" height="60" aria-hidden="true">'
  +'<g class="ears"><path d="M30 34 L22 8 L48 20 Z" fill="#2b2440" stroke="#252525" stroke-width="3" stroke-linejoin="round"/><path d="M90 34 L98 8 L72 20 Z" fill="#2b2440" stroke="#252525" stroke-width="3" stroke-linejoin="round"/><path d="M32 27 L28 16 L42 22 Z" fill="#ffd6e7"/><path d="M88 27 L92 16 L78 22 Z" fill="#ffd6e7"/><path d="M14 52 Q10 86 24 92 L30 60 Z" fill="#cfc4ec"/><path d="M106 52 Q110 86 96 92 L90 60 Z" fill="#cfc4ec"/></g>'
  +'<path d="M60 26 Q60 14 66 10" fill="none" stroke="#7a6aa8" stroke-width="3" stroke-linecap="round"/>'
  +'<path d="M66 4 C62 -2 52 2 56 9 C58 13 66 17 66 17 C66 17 74 13 76 9 C80 2 70 -2 66 4Z" fill="#ffb6c9" stroke="#e58bb0" stroke-width="2" transform="translate(0,2)"/>'
@@ -719,18 +724,32 @@ renderAccount();refreshSession();
   ai_not_configured:'bro 的大脑还没接上，等小林填好 AI 接口就能聊啦 🔌',
   ai_busy:'bro 脑子忙不过来了，等一下再试 🌀',ai_timeout:'bro 想太久睡着了，再发一次试试 😴'};
  async function send(){const text=input.value.trim();if(!text||sendBtn.disabled)return;wake();
-  if(!(window.session&&session.user)&&!(typeof session!=='undefined'&&session&&session.user)){
+  if(!(typeof session!=='undefined'&&session&&session.user)){
     add('me',text);input.value='';add('pet',ERR.login_required);if(typeof openAuth==='function')openAuth('login');return}
   add('me',text);input.value='';history.push({role:'user',content:text});
-  sendBtn.disabled=true;const thinking=add('pet','bro 思考中…');
+  sendBtn.disabled=true;pet.classList.add('think');
+  const bubble=add('pet','bro 思考中…');let reply='';
+  const fail=code=>{bubble.textContent=ERR[code]||'bro 出错啦，等下再试 🥲';
+    pet.classList.add('err');setTimeout(()=>pet.classList.remove('err'),450)};
   try{const r=await fetch(SB+'/functions/v1/bro-chat',{method:'POST',
     headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},
-    body:JSON.stringify({messages:history.slice(-12)})});
-   const d=await r.json().catch(()=>({}));
-   if(r.ok&&d.reply){thinking.textContent=d.reply;history.push({role:'assistant',content:d.reply})}
-   else{thinking.textContent=ERR[d.error]||'bro 出错啦，等下再试 🥲';pet.classList.add('err');setTimeout(()=>pet.classList.remove('err'),450)}
-  }catch(e){thinking.textContent='网络断了，bro 找不到信号 📡';pet.classList.add('err');setTimeout(()=>pet.classList.remove('err'),450)}
-  sendBtn.disabled=false;msgs.scrollTop=msgs.scrollHeight;input.focus()}
+    body:JSON.stringify({messages:history.slice(-12),stream:true})});
+   const ct=r.headers.get('content-type')||'';
+   if(r.ok&&ct.includes('text/event-stream')&&r.body&&r.body.getReader){
+     bubble.textContent='';const reader=r.body.getReader(),dec=new TextDecoder();let buf='';
+     for(;;){const{done,value}=await reader.read();if(done)break;
+       buf+=dec.decode(value,{stream:true});const lines=buf.split('\n');buf=lines.pop();
+       for(const line of lines){const m=line.trim();if(!m.startsWith('data:'))continue;
+         const data=m.slice(5).trim();if(data==='[DONE]')continue;
+         try{const d=JSON.parse(data);const delta=d.choices&&d.choices[0]&&d.choices[0].delta&&d.choices[0].delta.content;
+           if(delta){reply+=delta;bubble.textContent=reply;msgs.scrollTop=msgs.scrollHeight}}catch(e){}}}
+     if(!reply)fail('ai_empty');
+   }else{const d=await r.json().catch(()=>({}));
+     if(r.ok&&d.reply){reply=d.reply;bubble.textContent=reply}else fail(d.error)}
+   if(reply){history.push({role:'assistant',content:reply});
+     pet.classList.add('happy');setTimeout(()=>pet.classList.remove('happy'),600)}
+  }catch(e){fail('ai_error')}
+  pet.classList.remove('think');sendBtn.disabled=false;msgs.scrollTop=msgs.scrollHeight;input.focus()}
  sendBtn.addEventListener('click',send);
  input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 })();
