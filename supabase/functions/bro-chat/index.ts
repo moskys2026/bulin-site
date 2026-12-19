@@ -34,15 +34,20 @@ Deno.serve(async (req) => {
     "你是小林 bro 小站的团子吉祥物 bro,明亮可爱滑稽,说话简短带玩笑感,夸张但不恐怖。用中文回答。";
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), +(Deno.env.get("AI_TIMEOUT_MS") || 30000));
+  req.signal?.addEventListener("abort", () => ctrl.abort(), { once: true });
   try {
     const r = await fetch(apiUrl.replace(/\/$/, "") + "/chat/completions", {
       method: "POST", signal: ctrl.signal,
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + apiKey },
-      body: JSON.stringify({ model, messages: [{ role: "system", content: system }, ...msgs], max_tokens: 400, temperature: 0.8 }),
+      body: JSON.stringify({ model, messages: [{ role: "system", content: system }, ...msgs], max_tokens: 400, temperature: 0.8, stream: !!body.stream }),
     });
     clearTimeout(timer);
     if (r.status === 429) return json({ error: "ai_busy" }, 502);
     if (!r.ok) return json({ error: "ai_error" }, 502);
+    if (body.stream && r.body && (r.headers.get("content-type") || "").includes("text/event-stream")) {
+      return new Response(r.body, { headers: { ...cors, "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no", "Connection": "keep-alive" } });
+    }
     const d = await r.json();
     const reply = d?.choices?.[0]?.message?.content?.trim();
     if (!reply) return json({ error: "ai_empty" }, 502);
