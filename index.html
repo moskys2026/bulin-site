@@ -443,7 +443,7 @@ nav .pill{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 2px rgba(3
 <form class="auth-form" id="auth-form" onsubmit="return submitAuth(event)">
 <div id="row-nick"><label for="au-nick">昵称</label><input type="text" id="au-nick" maxlength="12" autocomplete="nickname" placeholder="比如：赶早八的 bro"></div>
 <label for="au-email">邮箱</label><input id="au-email" type="email" autocomplete="email" placeholder="you@example.com" required>
-<label for="au-pass">密码</label><input id="au-pass" type="password" autocomplete="current-password" placeholder="至少 6 位" required>
+<label for="au-pass">密码</label><span style="position:relative;display:block"><input id="au-pass" type="password" autocomplete="current-password" placeholder="至少 6 位" required><button type="button" id="au-eye" aria-label="显示或隐藏密码" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:18px;cursor:pointer;padding:6px">👁️</button></span>
 <div class="auth-msg" id="au-msg" role="alert"></div>
 <button type="submit" class="btn auth-submit" id="au-submit">登录</button>
 <div class="auth-links"><button type="button" onclick="forgotPass()">忘记密码？</button><button type="button" id="au-switch" onclick="authTab(authMode==='login'?'signup':'login')">没有账号，去注册</button></div>
@@ -753,4 +753,27 @@ renderAccount();refreshSession();
  sendBtn.addEventListener('click',send);
  input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 })();
-</script></body></html>
+</script>
+<script>
+(function(){var eye=document.getElementById('au-eye'),pass=document.getElementById('au-pass');
+ if(eye&&pass)eye.addEventListener('click',function(){pass.type=pass.type==='password'?'text':'password';eye.textContent=pass.type==='password'?'👁️':'🙈';pass.focus()});
+ function inject(){var out=[].slice.call(document.querySelectorAll('button')).filter(function(b){return b.textContent.trim()==='退出登录'})[0];
+  if(!out||document.getElementById('au-chgpw'))return;
+  var wrap=document.createElement('div');wrap.id='au-chgpw';wrap.style.cssText='margin-top:10px;display:flex;gap:8px;flex-wrap:wrap';
+  wrap.innerHTML='<input id="au-newpass" type="password" placeholder="新密码（至少 6 位）" autocomplete="new-password" style="flex:1;min-width:160px;padding:10px 12px;border-radius:12px;border:2px solid #ead9ae;font:inherit">'
+   +'<button type="button" id="au-chgpw-btn" style="padding:10px 16px;border-radius:12px;border:0;background:#ffb020;font:inherit;font-weight:700;cursor:pointer">修改密码</button>'
+   +'<span id="au-chgpw-msg" style="width:100%;font-size:14px"></span>';
+  out.parentNode.insertBefore(wrap,out);
+  document.getElementById('au-chgpw-btn').addEventListener('click',async function(){
+   var np=document.getElementById('au-newpass').value,msg=document.getElementById('au-chgpw-msg');
+   if(!np||np.length<6){msg.textContent='新密码至少 6 位呀 bro 🥲';return}
+   if(!(typeof session!=='undefined'&&session&&session.access_token)){msg.textContent='先登录再改密码 👋';return}
+   msg.textContent='改着呢…';
+   try{var r=await fetch(SB+'/auth/v1/user',{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({password:np})});
+    msg.textContent=r.ok?'✅ 密码改好啦，下次用新密码登录':'没改成，再试一次 🥲';
+    if(r.ok)document.getElementById('au-newpass').value='';
+   }catch(e){msg.textContent='网络开小差了，再试一次 🥲'}})}
+ new MutationObserver(inject).observe(document.body,{childList:true,subtree:true});inject();
+})();
+</script>
+</body></html>
