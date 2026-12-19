@@ -18,11 +18,11 @@ window.BroExtras = (() => {
       return {id:d.id,t:d.t.trim(),k:d.k,r:d.r,tags:d.tags.slice(),zh:d.zh,en:d.en};
     }).sort((a,b)=>a.id-b.id);
   }
-  async function read(){
+  async function read(path='prompts/extra.json'){
     if(location.protocol==='file:')throw new Error('请选择解压目录中最新的 prompts/extra.json。');
     const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
     try{
-      const result=await fetch('prompts/extra.json',{cache:'no-cache',signal:controller.signal});
+      const result=await fetch(path,{cache:'no-cache',signal:controller.signal});
       if(!result.ok)throw new Error('没有读取到增补文件。');
       return checked(await result.json());
     }finally{clearTimeout(timeout)}

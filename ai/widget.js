@@ -32,7 +32,7 @@
   const local=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem('bro.'+k);sessionStorage.setItem('bro.'+k,v)}catch{}};
   let owner=account(),mode=local('mode')==='cat'?'cat':'bro',unlocked=local('egg')==='1'||mode==='cat';
   let request=null,records=[],cid,drag,manual=false,taps=[],timer,sleepTimer,restoreAfterLogin=false;
-  const labels={wall:'打开留言墙',saved:'我的收藏',episodePrompts:'赶早八提示词',play:'播放《赶早八》',making:'赶早八幕后',posts:'全部文章',series:'动画系列',domain:'建站记录',manual:'词库指南',prompts:'全部提示词',broPrompts:'夸张动画',about:'关于与留言',moments:'看动态'};
+  const labels={wall:'打开留言墙',saved:'我的收藏',episodePrompts:'赶早八提示词',play:'播放最新一集',first:'播放《赶早八》',making:'赶早八幕后',posts:'全部文章',series:'动画系列',domain:'建站记录',manual:'词库指南',prompts:'全部提示词',broPrompts:'夸张动画',about:'关于与留言',moments:'看动态'};
   const errors={login_required:'登录后就能继续跟我聊啦。找动画和提示词，直接点下面就行。',rate_limited:'聊得有点快，等一分钟再试吧。',daily_limit:'今天的对话次数用完啦，明天再来。',ai_not_configured:'AI 还没接通，站内指引照常可用。',ai_busy:'AI 有点忙，请稍后再试。',ai_timeout:'等得有点久，稍后再试吧。',interrupted:'连接中断，回复可能不完整。'};
   function announce(state='idle',ms=0){
     clearTimeout(timer);
@@ -71,6 +71,7 @@
   function jump(key){
     toggle(false);
     if(key==='play')return openPlayer(pet);
+    if(key==='first')return openPlayer(pet,true,1);
     if(key==='wall')return showGuestbook();
     if(key==='saved'){location.href='prompts.html?kind=saved';return}
     if(key==='episodePrompts'){location.href='prompts.html?kind=bro&q=赶早八';return}

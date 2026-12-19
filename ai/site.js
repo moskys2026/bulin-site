@@ -1,7 +1,7 @@
 'use strict';
 const byId=id=>document.getElementById(id);
 const tabs={home:'首页',posts:'文章',series:'bro 系列',moments:'动态',about:'关于'};
-const title='小林的 bro 小站';
+let title='小林的 bro 小站';
 const layers=['reader','player','auth','viewer'];
 let curTab='home',layer='',trigger=null,curPost=null,toastTimer;
 const app=document.querySelector('.app');
@@ -84,14 +84,18 @@ function closeOverlay(){
 }
 function read(k,push=true){
   const template=byId('story-'+k);
-  if(!template)return;
+  if(!template){if(!push)go('posts',false);toast('该文章暂时无法查看');return}
   if(push)openOverlay('#post-'+k,'reader');else displayLayer('reader');
   curPost=k;document.title=template.dataset.title+' · '+title;
   const body=byId('rbody');body.replaceChildren(template.content.cloneNode(true));body.scrollTop=0;
 }
-function openPlayer(el,push=true){
-  if(push)openOverlay('#ep-01','player',el);else displayLayer('player',el);
-  document.title='EP.01 · bro 赶早八 · '+title;
+let currentEpisode='#ep-01';
+function openPlayer(el,push=true,n=el?.dataset?.episode){
+  const ep=BulinContent.player(n);
+  if(!ep){if(!push)go('series',false);toast('这集暂时无法观看');return}
+  currentEpisode=ep.hash;
+  if(push)openOverlay(ep.hash,'player',el);else displayLayer('player');
+  document.title=ep.hdr+' · '+title;
   byId('player-err').hidden=true;
   if(video.error)video.load();
   video.currentTime=0;
@@ -105,10 +109,11 @@ function closeViewer(){closeOverlay()}
 function closeAuth(){closeOverlay()}
 function route(){
   const key=location.hash.slice(1), state=history.state;
-  const article=/^post-a[123]$/.test(key);
-  if(article||key==='ep-01'){
+  const article=/^post-a[0-9]+$/.test(key);
+  if(article||/^ep-\d+$/.test(key)){
     setTab(state?.base||(article?'posts':'series'));
-    if(article)read(key.slice(5),false);else openPlayer(null,false);
+    if(!BulinContent.ready)return;
+    if(article)read(key.slice(5),false);else openPlayer(null,false,Number(key.slice(3)));
     return;
   }
   if(state?.broLayer==='auth'){setTab(state.base);displayLayer('auth');return}
@@ -148,14 +153,14 @@ async function sharePage(label,path){
   catch{prompt('请复制链接',url)}
 }
 function shareArticle(){if(curPost)sharePage(document.title,byId('story-'+curPost).dataset.path)}
-function shareEpisode(){sharePage(document.title,'index.html#ep-01')}
+function shareEpisode(){sharePage(document.title,'index.html'+currentEpisode)}
 function shareSite(){sharePage(document.title,'index.html#'+curTab)}
 function filterPosts(input){
   const terms=input.toLowerCase().trim().split(/\s+/);
   let found=0;
-  const ids=['a1','a3','a2'];
+
   document.querySelectorAll('#plist .post').forEach((p,i)=>{
-    const content=(p.innerText+' '+byId('story-'+ids[i]).content.textContent).toLowerCase();
+    const content=(p.textContent+' '+byId('story-'+p.dataset.post).content.textContent).toLowerCase();
     p.hidden=!terms.every(q=>content.includes(q));if(!p.hidden)found++;
   });
   let empty=byId('noResult');
@@ -189,6 +194,7 @@ async function postGuest(){if(needLogin())return;const name=document.getElementB
  try{const r=await fetch(SB2+'/rest/v1/rpc/add_guest',{method:'POST',headers:H2,body:JSON.stringify({p_name:name,p_text:text,p_visitor:vid()})});
  const d=await r.json().catch(()=>null);if(!r.ok){toast('留言失败，请稍后再试');return}if(d==='rate'){toast('留太快啦，等一会儿');return}document.getElementById('g-text').value='';toast('留言成功 🎉');loadGuest()}catch{toast('网络异常，留言还在输入框里')}}
 async function visitCount(){try{const r=await fetch(SB2+'/rest/v1/rpc/bump_visit',{method:'POST',headers:H2,body:JSON.stringify({p_visitor:vid()})});const n=await r.json();
+ try{if(Number.isFinite(n))localStorage.setItem('bro.lastVisits',JSON.stringify({n,at:Date.now()}))}catch{}
  document.getElementById('visit-count').textContent='👀 已有 '+n+' 位朋友来过小站'}catch(e){}}
 // Only fetch large community data when its panel is opened.
 let loadedGuest=false, loadedFeed=false;
@@ -331,6 +337,18 @@ async function refreshSession(){if(!session)return;
   saveSession({access_token:tok,refresh_token:q.get('refresh_token'),expires_in:+q.get('expires_in')||3600,user:u});
   history.replaceState(null,'','#about');go('about',false);
   toast(type==='recovery'?'已登录，记得在账号里改密码':'邮箱确认成功，已自动登录 🎉')}).catch(()=>{})}})();
+let adminCheck=0;
+async function showManage(){
+ const ticket=++adminCheck, link=byId('manage-link');
+ link.hidden=true;
+ if(BulinCloud.demo){link.hidden=false;return}
+ if(!session?.access_token||session.expires_at<Date.now()/1000+60)return;
+ try{
+  const r=await fetch(SB+'/rest/v1/rpc/bulin_is_admin',{method:'POST',headers:{...H,Authorization:'Bearer '+session.access_token},body:'{}'});
+  const ok=r.ok&&await r.json();if(ticket===adminCheck)link.hidden=ok!==true;
+ }catch{}
+}
+window.addEventListener('bro:account',showManage);
 renderAccount();refreshSession();
 
 (function(){var eye=document.getElementById('au-eye'),pass=document.getElementById('au-pass');

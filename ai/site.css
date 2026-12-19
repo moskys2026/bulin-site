@@ -262,3 +262,8 @@ body.has-layer :is(#bro-top,#bro-progress,#bro-widget){display:none}
  .app nav [data-t]{min-height:37px;gap:6px}.app>nav{padding:3px 5px}
 }
 @media(max-width:360px) and (max-height:500px){nav .ic{display:none}}
+
+.site-note{background:#fff1b4;border:var(--line);border-radius:16px;padding:12px 16px;font-weight:650;white-space:pre-wrap;overflow-wrap:anywhere}
+#p-home .hero :is(h1,p),.card .t,.card .d,.post .t,.post .sum,.rail-ep span{overflow-wrap:anywhere}
+#player .bar b{overflow-wrap:anywhere;min-width:0}
+#p-about #manage-link{align-self:flex-start}

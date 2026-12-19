@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fff9ee">
+<title>创作后台 · 小林的 bro 小站</title>
+<link rel="stylesheet" href="../ai/base.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="icon" href="../ai/note.svg">
+<script defer src="../cms/env.js"></script>
+<script defer src="../cms/cloud.js"></script>
+<script defer src="../cms/base.js"></script>
+<script defer src="../prompts/catalog.js"></script>
+<script defer src="../prompts/extras.js"></script>
+<script defer src="visual.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<section id="gate">
+  <div class="gate-card paper">
+    <span class="bro-sprite"></span>
+    <h1>小林的创作后台</h1>
+    <p id="notice" role="status">正在确认管理员权限…</p>
+    <form id="signin" hidden>
+      <label>小站邮箱<input type="email" id="mail" required autocomplete="username"></label>
+      <label>密码<input type="password" id="pass" required autocomplete="current-password"></label>
+      <button class="button sun" type="submit">登录后台</button>
+    </form>
+    <button class="button" id="again" hidden>重新检查权限</button>
+    <button class="link" id="switch" hidden>退出并切换账号</button>
+    <a href="../index.html" class="link">返回小站</a>
+  </div>
+</section>
+<div id="shell" hidden>
+  <aside id="sidebar">
+    <a class="brand" href="#desk"><span class="bro-sprite"></span><span>bro 小站<small>创作后台</small></span></a>
+    <nav id="rail" aria-label="管理菜单"></nav>
+    <div id="identity"><span class="badge" id="account-type">管理员</span><b id="name"></b><button class="exit" id="exit"></button></div>
+  </aside>
+  <main>
+    <header class="top">
+      <a class="brand" href="#desk"><span class="bro-sprite"></span>bro</a>
+      <h1 id="heading" tabindex="-1"></h1>
+      <span id="mode" hidden>本机演示</span>
+      <button id="refresh" aria-label="刷新数据" title="刷新数据"></button>
+      <a id="visit" class="button" target="_blank" rel="noopener" href="../index.html">查看小站</a>
+    </header>
+    <div id="screen"></div>
+    <footer id="footnote"></footer>
+  </main>
+  <nav id="dock" aria-label="快捷菜单"></nav>
+</div>
+<dialog id="more" aria-label="更多菜单"><div id="shortcuts"></div></dialog>
+<dialog id="editor" aria-labelledby="editorTitle">
+ <form id="editForm">
+  <div class="modal-top"><h2 id="editorTitle">编辑</h2><button type="button" class="icon" id="cancel" aria-label="关闭编辑"></button></div>
+  <div id="fields"></div>
+  <div class="modal-bottom">
+   <div id="alert" role="alert" hidden></div>
+   <div id="actions"></div>
+  </div>
+ </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+</body></html>

@@ -19,17 +19,21 @@ Deno.serve(async (req) => {
     .filter((m: any) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
     .map((m: any) => ({ role: m.role, content: m.content.slice(0, 1000) }));
   if (!msgs.length || msgs[msgs.length - 1].role !== "user") return json({ error: "bad_request" }, 400);
-  // 限流:chat_usage 表(service_role 写);表不存在或失败时放行
+  // 限流:chat_usage 表(service_role 写);全站每天总上限默认50次,成功回复后才计数;表不存在或失败时放行
+  const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const now = new Date(), day = now.toISOString().slice(0, 10), minute = now.toISOString().slice(0, 16);
+  let cMin = 0, cDay = 0;
   try {
-    const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
     const perMin = +(Deno.env.get("RATE_LIMIT_PER_MIN") || 10), perDay = +(Deno.env.get("RATE_LIMIT_PER_DAY") || 100);
-    const now = new Date(), day = now.toISOString().slice(0, 10), minute = now.toISOString().slice(0, 16);
+    const globalDay = +(Deno.env.get("GLOBAL_DAILY_LIMIT") || 50);
+    const { data: all } = await admin.from("chat_usage").select("count_day").eq("day", day);
+    const total = (all || []).reduce((s: number, r: any) => s + (r.count_day || 0), 0);
+    if (total >= globalDay) return json({ error: "daily_limit" }, 429);
     const { data: rows } = await admin.from("chat_usage").select("minute,count_day,count_min")
       .eq("user_id", user.id).eq("day", day).maybeSingle();
-    const cMin = rows && rows.minute === minute ? rows.count_min : 0, cDay = rows ? rows.count_day : 0;
+    cMin = rows && rows.minute === minute ? rows.count_min : 0; cDay = rows ? rows.count_day : 0;
     if (cMin >= perMin) return json({ error: "rate_limited" }, 429);
     if (cDay >= perDay) return json({ error: "daily_limit" }, 429);
-    await admin.from("chat_usage").upsert({ user_id: user.id, day, minute, count_day: cDay + 1, count_min: cMin + 1 });
   } catch (_) { /* 放行 */ }
   const character = body.character === "cat"
     ? "你是银紫发猫娘紫喵,俏皮,偶尔用喵作语气词。"
@@ -46,8 +50,12 @@ Deno.serve(async (req) => {
         "User-Agent": "codex_cli_rs/0.177.4", originator: "codex_cli_rs" },
       body: JSON.stringify({ model, instructions: system, input: msgs, stream: true, max_output_tokens: 600 }),
     });
-    if (r.status === 429) { clearTimeout(timer); return json({ error: "ai_busy" }, 502); }
-    if (!r.ok || !r.body) { clearTimeout(timer); return json({ error: "ai_error" }, 502); }
+    if (!r.ok || !r.body) {
+      const detail = r.body ? (await r.text().catch(() => "")).slice(0, 300) : "";
+      console.error("upstream", r.status, detail);
+      clearTimeout(timer);
+      return json({ error: r.status === 429 ? "ai_busy" : "ai_error_" + r.status }, 502);
+    }
     const reader = r.body.getReader(), decoder = new TextDecoder();
     let buffer = "", reply = "";
     for (;;) {
@@ -69,8 +77,12 @@ Deno.serve(async (req) => {
     clearTimeout(timer);
     reply = reply.trim();
     if (!reply) return json({ error: "ai_empty" }, 502);
+    try {
+      await admin.from("chat_usage").upsert({ user_id: user.id, day, minute, count_day: cDay + 1, count_min: cMin + 1 });
+    } catch (_) { /* 计数失败不影响回复 */ }
     return json({ reply });
   } catch (e) {
+    console.error("upstream exception", (e as Error).name, (e as Error).message);
     clearTimeout(timer);
     return json({ error: (e as Error).name === "AbortError" ? "ai_timeout" : "ai_error" }, 502);
   }

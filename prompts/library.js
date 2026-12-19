@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const $=id=>document.getElementById(id), full=window.broPrompts={};
+  const $=id=>document.getElementById(id), full={}, originals=window.broPrompts={};
   let list=window.broCatalog;
   const parts=new Map(),index=new Map(),savedKey='bro.library.favorites',pageSize=12;
   const dialog=$('details'),input=$('q'),ratio=$('ratio'),kinds=[...document.querySelectorAll('[data-kind]')];
@@ -13,11 +13,21 @@
   }
   function load(group){
     if(group===0)return Promise.resolve();
+    if(typeof group==='string'){
+      if(!parts.has(group))parts.set(group,BulinCloud.feed('prompt',Number(group.slice(1))).then(rows=>{
+        for(const row of rows)if(row.state==='live')full[row.id]=row.data;
+        if(list.some(d=>d.g===group&&!full[d.id]))throw Error('missing');
+      }).catch(e=>{parts.delete(group);throw e}));
+      return parts.get(group);
+    }
     if(!parts.has(group))parts.set(group,new Promise((resolve,reject)=>{
       const file=document.createElement('script');
       file.src='prompts/parts/p'+group+'.js';
       const fail=()=>{parts.delete(group);file.remove();reject(Error('load'))};
-      file.onload=()=>list.some(d=>d.g===group&&!full[d.id])?fail():resolve();
+      file.onload=()=>{
+        for(const d of list)if(d.g===group)full[d.id]=originals[d.id];
+        if(list.some(d=>d.g===group&&!full[d.id]))fail();else resolve();
+      };
       file.onerror=fail;document.head.append(file);
     }));
     return parts.get(group);
@@ -27,7 +37,7 @@
   function match(d){
     if(ratio.value&&ratio.value!==d.r)return false;
     if(!kind)return true;
-    if(kind==='saved')return saved.has(d.t);
+    if(kind==='saved')return saved.has("id:"+d.id);
     if(kind==='bro')return isBro(d);
     return kind===d.k;
   }
@@ -41,14 +51,14 @@
   }
   function updateURL(){if(!dialog.open)history.replaceState(null,'',encodeFilters())}
   function mark(button,d){
-    const savedHere=saved.has(d.t);
+    const savedHere=saved.has("id:"+d.id);
     button.setAttribute('aria-pressed',String(savedHere));
     button.title=savedHere?'取消收藏':'收藏到本机';
     button.setAttribute('aria-label',button.title+' · '+d.t);
     button.onclick=()=>{
-      if(saved.has(d.t))saved.delete(d.t);else saved.add(d.t);
+      if(saved.has("id:"+d.id))saved.delete("id:"+d.id);else saved.add("id:"+d.id);
       let ok=true;try{localStorage.setItem(savedKey,JSON.stringify([...saved]))}catch{ok=false}
-      toast(ok?(saved.has(d.t)?'已收藏到此浏览器':'已取消收藏'):'仅在本次打开期间有效');
+      toast(ok?(saved.has("id:"+d.id)?'已收藏到此浏览器':'已取消收藏'):'仅在本次打开期间有效');
       mark(button,d);
       if(kind==='saved'&&!dialog.open)render();
     };
@@ -192,23 +202,26 @@
   });
   addEventListener('popstate',restore);
   async function start(){
-    const direct=location.hash.match(/^#prompt-(\d+)$/);
-    const params=new URLSearchParams(location.search);
-    const pending=!!direct||params.has('page')||params.has('ratio');
-    if(!pending)restore();
-    try{
-      const rows=await BroExtras.read();
-      if(!rows.length){if(pending)restore();return}
-      list=BroExtras.integrate(rows,full);
-      $('stats').textContent=list.filter(d=>d.k==='video').length+' 条视频 · '+list.filter(d=>d.k==='image').length+' 条图片 · 含 '+list.filter(isBro).length+' 条 bro 动画';
-      const current=new Set([...ratio.options].map(el=>el.value));
-      for(const d of rows)if(!current.has(d.r)){ratio.add(new Option(d.r,d.r));current.add(d.r)}
-      if(pending&&!dialog.open){restore();return}
-      if(!dialog.open)render();
-    }catch{
-      if(pending)restore();
-      if(location.protocol!=='file:')toast('增补内容暂时无法读取，已显示基础词库。');
-    }
+    $('count').textContent='正在读取词库…';
+    const [extras,changes]=await Promise.allSettled([BroExtras.read(),BulinCloud.feed('prompt')]);
+    if(extras.status==='fulfilled')list=BroExtras.integrate(extras.value,full);
+    else if(location.protocol!=='file:')toast('本地增补词库暂时无法加载。');
+    for(const d of list)if(saved.delete(d.t))saved.add('id:'+d.id);
+    if(changes.status==='fulfilled'){
+      const ids=new Set(changes.value.map(r=>r.id));
+      const fresh=changes.value.filter(r=>r.state==='live').map(r=>{
+        delete full[r.id];
+        const d=r.data;
+        return {id:r.id,g:'c'+Math.floor(r.id/12),t:d.t,k:d.k,tags:d.tags,r:d.r,en:!!d.en,intro:d.intro||d.zh?.slice(0,88)};
+      });
+      list=fresh.concat(list.filter(d=>!ids.has(d.id)));
+    }else if(location.protocol!=='file:')toast('暂时无法读取云端更新，正在显示本地词库。');
+    $('stats').textContent=list.filter(d=>d.k==='video').length+' 条视频 · '+list.filter(d=>d.k==='image').length+' 条图片 · 含 '+list.filter(isBro).length+' 条 bro 动画';
+    const current=new Set([...ratio.options].map(el=>el.value));
+    for(const d of list)if(!current.has(d.r)){ratio.add(new Option(d.r,d.r));current.add(d.r)}
+    const preInput=input.value;
+    restore();
+    if(preInput&&preInput!==input.value){input.value=preInput;jump()}
   }
   start();
 })();

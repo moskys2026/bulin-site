@@ -13,9 +13,15 @@ window.BroChat = (() => {
       .replace(/^切换(?:成|到|为)/,'切换').trim();
     if(/^(?:打开|看|去|看看)?(?:我的)?收藏(?:的提示词|夹)?$/.test(q))return {text:'这里是你用这台设备收藏的提示词。',links:['saved']};
     if(/^(?:打开|写|发|去|给小林|看看)?(?:留言|留言板|留言墙)$/.test(q))return {text:'可以先看看大家写了什么，登录后就能留言。',links:['wall']};
-    if(/^(?:看|打开|了解)?(?:bro\s*)?(?:赶早八|早八)(?:是)?(?:怎么做(?:出来)?的|制作过程|幕后|制作手记)$/i.test(q))return {text:'从闹钟贴脸到听见点名，试了七版才找到合适的节奏。',links:['making','episodePrompts','play']};
+    if(/^(?:看|打开|了解)?(?:bro\s*)?(?:赶早八|早八)(?:是)?(?:怎么做(?:出来)?的|制作过程|幕后|制作手记)$/i.test(q))return {text:'从闹钟贴脸到听见点名，试了七版才找到合适的节奏。',links:['making','episodePrompts','first']};
     if(/^(?:打开|看|看看)?(?:提示词库使用指南|提示词怎么用|如何使用提示词|怎么用提示词|词库指南)$/.test(q))return {text:'先从一个相似的镜头入手，再试着改角色和节奏。',links:['manual','prompts']};
     q=q.replace(/^(?:打开|看|看看|去|找)(?=提示词库$|动态$|留言墙$|文章$|关于小林$|最新一集$|系列$)/,'');
+    if(window.BulinContent&&/^(?:打开|播放|看看|看)?(?:第[1一]集|赶早八|早八|bro\s*赶早八|ep\.?0?1)$/i.test(q))return {text:'一起看第一集《赶早八》。',links:['first','making','episodePrompts']};
+    if(window.BulinContent&&/^(?:打开|播放|看看|看)?(?:最新一集|最新动画|动画)$/i.test(q)){
+      const ep=window.BulinContent.latest;
+      if(!ep)return {text:'暂时还没有上线的剧集，先看看计划吧。',links:['series']};
+      if(ep.no!==1)return {text:'最新一集是《'+ep.t+'》。',links:['play','series','broPrompts']};
+    }
     if(/^(?:打开|播放|看看|看)?(?:第[1一]集|最新一集|最新动画|赶早八|动画|bro\s*赶早八|ep\.?0?1)$/i.test(q))q='看最新一集';
     if (/^(猫娘|喵喵|切换猫娘|猫耳|变猫|喵喵喵)$/.test(q)) return {mode:'cat'};
     if (/^(团子|变回团子|切换团子|团子回来|切回团子)$/.test(q)) return {mode:'bro'};
@@ -31,7 +37,7 @@ window.BroChat = (() => {
     const match = q.match(/^(?:帮我)?(?:找|搜|搜索|查找)?提示词[：: ]+(.{1,80})$/) || q.match(/^(?:帮我)?(?:找|搜|搜索|查找)?(.{1,24}?)的?提示词$/);
     if (match) return {text:'点下面的按钮，就能查看匹配的提示词。',query:match[1].trim()};
     if (/^(全部系列|系列|动画系列|有哪些动画|还有哪几集|bro 系列|第二集|赶作业|抢课|体测)$/i.test(q))
-      return {text:'《赶早八》已经上线，《赶作业》制作中，《抢课》和《体测》还在筹备。',links:['series','play']};
+      return {text:window.BulinContent?.episodes?.slice(0,5).map(d=>'《'+d.t+'》'+d.stage).join('，')||'来看看 bro 的系列动画。',links:['series','play']};
     if (/^(文章|看文章|最新文章|制作过程|制作手记|幕后故事|创作手记|怎么做的|早八是怎么做的)$/.test(q))
       return {text:'从七版「赶早八」到免费建站，小林把过程写下来了。',links:['making','domain','manual']};
     if (/^(动态|看动态|留言|留言墙|关于|关于小林|小林是谁)$/.test(q))
