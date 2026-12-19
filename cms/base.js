@@ -93,5 +93,18 @@ window.BulinBase=[
    "bio": "喜欢夸张涂鸦动画，正在一条一条把 bro 系列做出来。",
    "note": ""
   }
+ },
+ {
+  "kind": "episode",
+  "id": 5,
+  "data": {
+   "t": "紫喵原神大冒险",
+   "no": 5,
+   "summary": "紫喵追风史莱姆、开宝箱爆金、风之翼滑翔",
+   "stage": "已上线",
+   "cover": "media/cover-zimiao.jpg",
+   "src": "media/zimiao.mp4",
+   "duration": "15 秒"
+  }
  }
 ];
