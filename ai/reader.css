@@ -1,0 +1,22 @@
+/* Also used by direct links to articles */
+.prose{font-size:1.04rem;line-height:1.92;overflow-wrap:anywhere;text-align:left}
+.prose h1,.prose .article-title{font-weight:900;font-size:clamp(1.5rem,3vw,2.125rem);line-height:1.32;letter-spacing:-.025em}
+.prose h2,.prose h3{font-size:1.225rem;line-height:1.5;margin:1.3em 0 .35em}
+.prose p{margin:.7em 0 1em;color:#493e39}
+.meta,.tl .when{color:#a03f20;font-weight:750;font-size:.875rem;line-height:1.5}
+.prose .meta{margin-bottom:.55rem}
+.related{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:25px;padding-top:20px;border-top:1px dashed #c1b9aa}
+.related :is(a,button){font-size:.9375rem}
+.story-page .wrap{width:min(100%,870px);padding:20px 18px 54px;margin:auto}
+.story-page nav{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;padding:14px 24px;border:1px solid #e8ddcf;box-shadow:0 4px 15px #3026100d;border-radius:20px;flex-wrap:wrap}
+.story-page .links{display:flex;gap:20px;align-items:center}
+.story-page .links a{display:inline-flex;align-items:center;min-height:42px;font-size:.9375rem;font-weight:750;text-decoration:none}
+.story-page .links a:hover{text-decoration:underline}
+.story-page .article{padding:clamp(20px,4vw,44px);margin-top:24px}
+.story-page .back{display:inline-block;font-weight:800;margin:20px 0;padding:8px 0}
+.story-page footer{color:var(--muted);text-align:center;font-size:.875rem;margin:24px 0}
+.story-page .post{display:block;padding:22px 24px;margin:16px 0;text-decoration:none}
+.story-page .wrap>h2{margin:26px 0 16px}
+.story-page .post h3{font-size:1.25rem;margin:6px 0}.story-page .post p{color:var(--muted)}
+.story-page .tl{padding-left:20px}.story-page .tl b{margin-left:12px}
+@media(max-width:580px){.story-page .wrap{padding:12px 12px 46px}.story-page nav{padding:12px 16px 4px;gap:3px}.story-page .links{width:100%;justify-content:space-between;gap:4px}.story-page .links a{font-size:.875rem}.story-page .article{margin-top:14px;padding:20px 16px}.prose{font-size:1rem;line-height:1.85}.related{gap:9px}.related .btn{font-size:.875rem}}

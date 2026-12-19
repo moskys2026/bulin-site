@@ -1,446 +1,63 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="theme-color" content="#fff9ef"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="light"><title>小林的 bro 小站</title><meta name="description" content="小林的夸张涂鸦动画小站：bro 赶早八、赶作业、抢课、体测系列，提示词库与建站记录，明亮滑稽夸张到变形。"><link rel="canonical" href="https://bulin.loc.cc/">
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="theme-color" content="#fff9ef"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="color-scheme" content="light"><title>小林的 bro 小站</title><meta name="description" content="小林的夸张涂鸦动画小站：bro 赶早八、赶作业、抢课、体测系列，提示词库与建站记录，明亮滑稽夸张到变形。"><link rel="canonical" href="https://bulin.loc.cc/">
 <meta property="og:type" content="website"><meta property="og:title" content="小林的 bro 小站"><meta property="og:description" content="小林的夸张涂鸦动画小站：bro 赶早八、赶作业、抢课、体测系列，提示词库与建站记录，明亮滑稽夸张到变形。"><meta property="og:url" content="https://bulin.loc.cc/"><meta property="og:site_name" content="小林的 bro 小站"><meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://bulin.loc.cc/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bulin.loc.cc/og.png"><meta name="twitter:title" content="小林的 bro 小站"><meta name="twitter:description" content="小林的夸张涂鸦动画小站：bro 赶早八、赶作业、抢课、体测系列，提示词库与建站记录，明亮滑稽夸张到变形。">
 <link rel="alternate" type="application/rss+xml" title="小林的 bro 小站" href="https://bulin.loc.cc/feed.xml">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='55' r='42' fill='white' stroke='%231d2410' stroke-width='6'/><circle cx='35' cy='50' r='5' fill='%231d2410'/><circle cx='65' cy='50' r='5' fill='%231d2410'/><path d='M32 68 Q50 84 68 68' stroke='%231d2410' stroke-width='6' fill='none' stroke-linecap='round'/></svg>">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","headline":"小林的 bro 小站","description":"小林的夸张涂鸦动画小站：bro 赶早八、赶作业、抢课、体测系列，提示词库与建站记录，明亮滑稽夸张到变形。","url":"https://bulin.loc.cc/","inLanguage":"zh-CN","author":{"@type":"Person","name":"小林"}}</script><style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{color-scheme:light;--spring:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.16,1,.3,1);--cyan:#22d3ee;--pink:#f472b6;--violet:#a78bfa}
-html,body{height:100%}
-body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#eef2ff;overflow:hidden;background:#0b1026}
-body:before{content:"";position:fixed;inset:0;background:
- radial-gradient(420px 320px at 15% 10%,rgba(34,211,238,.35),transparent 60%),
- radial-gradient(460px 360px at 85% 85%,rgba(244,114,182,.32),transparent 60%),
- radial-gradient(380px 300px at 80% 15%,rgba(167,139,250,.30),transparent 60%),
- linear-gradient(rgba(148,163,255,.14) 1px,transparent 1px),
- linear-gradient(90deg,rgba(148,163,255,.14) 1px,transparent 1px);
- background-size:auto,auto,auto,44px 44px,44px 44px;animation:drift 14s ease-in-out infinite alternate}
-@keyframes drift{from{transform:scale(1)}to{transform:scale(1.06) translateY(-10px)}}
-.app{position:relative;max-width:520px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:14px 14px 0}
-header{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.10);backdrop-filter:blur(14px);border:2px solid rgba(255,255,255,.35);border-radius:20px;padding:12px 18px;box-shadow:0 8px 32px rgba(34,211,238,.25),inset 0 1px 0 rgba(255,255,255,.4);flex:none;animation:drop .5s var(--spring) both}
-header b{font-size:18px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-header span{background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;color:#0b1026;box-shadow:0 0 16px rgba(34,211,238,.6)}
-@keyframes drop{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
-main{flex:1;position:relative;margin-top:14px;min-height:0}
-.panel{position:absolute;inset:0;display:none;flex-direction:column;gap:12px;overflow-y:auto;overflow-x:hidden;padding-bottom:6px;scrollbar-width:none}.panel::-webkit-scrollbar{display:none}
-.panel.on{display:flex}
-.glass{background:rgba(255,255,255,.10);backdrop-filter:blur(16px);border:2px solid rgba(255,255,255,.32);border-radius:26px;box-shadow:0 10px 36px rgba(11,16,38,.45),inset 0 1px 0 rgba(255,255,255,.35)}
-.hero{padding:16px 20px;text-align:center;flex:none;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.05) 3px 4px);pointer-events:none}
-.holo{width:88px;height:88px;margin:4px auto 8px;position:relative;animation:float 3.2s ease-in-out infinite;cursor:pointer}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.holo .ring{position:absolute;inset:-8px;border:3px dashed rgba(34,211,238,.8);border-radius:50%;animation:spin 9s linear infinite}
-.holo .ring2{inset:-18px;border-color:rgba(244,114,182,.55);animation-duration:14s;animation-direction:reverse}
-@keyframes spin{to{transform:rotate(360deg)}}
-.bro{forced-color-adjust:none;position:absolute;inset:6px;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(191,242,255,.85));border-radius:50%;box-shadow:0 0 34px rgba(34,211,238,.75),inset 0 -10px 22px rgba(167,139,250,.45)}
-.bro:before{content:"";position:absolute;top:-14px;left:50%;width:6px;height:18px;background:var(--pink);border-radius:99px;transform:rotate(18deg);box-shadow:0 0 10px var(--pink)}
-.bro .eye{position:absolute;top:36px;width:12px;height:16px;background:#1e1b4b;border-radius:50%}.bro .l{left:24px}.bro .r{right:24px}
-.bro .eye:after{content:"";position:absolute;top:3px;left:3px;width:4px;height:4px;background:#fff;border-radius:50%}
-.bro .mouth{position:absolute;left:50%;top:58px;width:34px;height:17px;border:5px solid #1e1b4b;border-top:none;border-radius:0 0 50px 50px;transform:translateX(-50%)}
-.bro .blush{position:absolute;top:54px;width:16px;height:9px;background:rgba(244,114,182,.75);border-radius:50%;filter:blur(1px)}.bro .bl{left:12px}.bro .br{right:12px}
-.holo.squash{animation:squash .5s var(--spring)}
-@keyframes squash{0%{transform:scale(1,1)}30%{transform:scale(1.22,.72)}60%{transform:scale(.86,1.18)}100%{transform:scale(1,1)}}
-.hero h1{font-size:30px;background:linear-gradient(90deg,#fff,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-btn{margin-top:12px}.hero p{color:#c7d2fe;font-size:14px;line-height:1.65;margin-top:4px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:none}
-.card{min-height:108px;padding:16px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;text-align:left;font:inherit;color:#eef2ff;transition:transform .18s var(--out),box-shadow .18s}
-.card:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(34,211,238,.35)}
-.card:active{transform:scale(.97)}
-.card .ic{font-size:30px;filter:drop-shadow(0 0 8px rgba(34,211,238,.8))}
-.card h3,.card .t{display:block;font-size:17px;font-weight:700;margin:6px 0 3px}.card p,.card .d{display:block;font-size:12.5px;color:#c7d2fe;line-height:1.55}
-.list{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
-.post{padding:16px 18px;cursor:pointer;flex:1;display:flex;flex-direction:column;justify-content:center;text-align:left;font:inherit;color:#eef2ff;transition:transform .18s var(--out)}
-.post:active{transform:scale(.97)}
-.post .meta{display:block;font-size:12px;color:var(--cyan);font-weight:700}.post h3,.post .t{display:block;font-size:18px;font-weight:700;margin:4px 0}.post p{font-size:13px;color:#c7d2fe}
-.ep{font-size:11px;font-weight:700;color:var(--pink);letter-spacing:2px}
-.st{align-self:flex-start;margin-top:8px;background:linear-gradient(90deg,var(--cyan),#34d399);border-radius:999px;padding:2px 11px;font-size:11px;font-weight:700;color:#0b1026;box-shadow:0 0 14px rgba(52,211,153,.55)}
-.st.soon{background:rgba(255,255,255,.18);color:#c7d2fe;box-shadow:none}
-.about{padding:22px;flex:1;line-height:1.85;font-size:15px;color:#e0e7ff}
-.about h2{font-size:24px;margin-bottom:8px;color:#fff}
-.panel.on .hero,.panel.on .about{animation:rise .45s var(--spring) both}
-.panel.on .card,.panel.on .post{animation:rise .45s var(--spring) both}
-.panel.on .grid .card:nth-child(1),.panel.on .list .post:nth-child(1){animation-delay:.05s}
-.panel.on .grid .card:nth-child(2),.panel.on .list .post:nth-child(2){animation-delay:.11s}
-.panel.on .grid .card:nth-child(3),.panel.on .list .post:nth-child(3){animation-delay:.17s}
-.panel.on .grid .card:nth-child(4){animation-delay:.23s}
-@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
-nav{position:relative;flex:none;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 2px calc(10px + env(safe-area-inset-bottom));padding:6px;background:rgba(17,22,52,.74);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1.5px solid rgba(255,255,255,.30);border-radius:26px;box-shadow:0 16px 38px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.35)}
-nav .pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 28px)/5);border-radius:20px;background:linear-gradient(135deg,rgba(34,211,238,.92),rgba(244,114,182,.92));box-shadow:0 6px 20px rgba(34,211,238,.50);transition:transform .48s var(--spring);z-index:0;pointer-events:none}
-nav button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;background:none;border:none;border-radius:20px;padding:7px 0 5px;font:inherit;font-weight:700;font-size:12px;color:#a5b4fc;cursor:pointer;transition:color .25s}
-nav button .ic{font-size:21px;line-height:1.2;filter:grayscale(.4);opacity:.85;transition:transform .3s var(--spring),filter .25s,opacity .25s}
-nav button.on{color:#0b1026}
-nav button.on .ic{animation:hop .45s var(--spring);filter:none;opacity:1;transform:scale(1.14)}
-nav button:active .ic{transform:scale(.86)}
-nav button:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
-@keyframes hop{0%{transform:none}40%{transform:translateY(-7px) scale(1.2)}100%{transform:none}}
-.reader{position:fixed;inset:0;background:rgba(5,8,24,.6);backdrop-filter:blur(6px);display:none;z-index:9;opacity:0;transition:opacity .25s var(--out)}
-.reader.on{display:block;opacity:1}
-.sheet{position:absolute;left:50%;top:50%;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 40px);background:rgba(23,27,58,.92);backdrop-filter:blur(20px);border:2px solid rgba(255,255,255,.35);border-radius:26px;box-shadow:0 18px 60px rgba(34,211,238,.35);display:flex;flex-direction:column;overflow:hidden;transform:translate(-50%,-46%) scale(.94);opacity:0;transition:transform .35s var(--spring),opacity .25s}
-.reader.on .sheet{transform:translate(-50%,-50%) scale(1);opacity:1}
-.sheet .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.2);flex:none;color:#fff}
-.sheet .x{background:linear-gradient(135deg,var(--cyan),var(--pink));border:none;border-radius:12px;width:36px;height:36px;font-size:16px;font-weight:800;color:#0b1026;cursor:pointer}
-.sheet .body{padding:18px 20px 24px;overflow-y:auto;line-height:1.9;font-size:15.5px;color:#e0e7ff}
-.sheet h2{font-size:22px;color:#fff}.sheet .meta{color:var(--cyan);font-weight:700;font-size:13px;margin-bottom:10px}
-.sheet p{margin:10px 0}.sheet h3{margin:18px 0 4px;font-size:17px;color:#fff}
-.confetti{position:fixed;width:9px;height:13px;z-index:20;pointer-events:none;border-radius:2px;box-shadow:0 0 8px currentColor}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-
-nav{grid-template-columns:repeat(5,1fr)}
-.bubble{position:absolute;top:-6px;right:-64px;background:rgba(255,255,255,.92);color:#1e1b4b;font-size:12px;font-weight:700;padding:6px 10px;border-radius:14px;border-bottom-left-radius:3px;box-shadow:0 0 18px rgba(34,211,238,.55);white-space:nowrap;animation:float 3.2s ease-in-out infinite}
-.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
-.star{position:absolute;background:#fff;border-radius:50%;animation:tw 2.6s ease-in-out infinite}
-@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
-.clock{font-variant-numeric:tabular-nums;color:var(--cyan);font-weight:700;font-size:13px}
-.moment-wrap{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
-.composer{padding:14px;flex:none}#cbody{display:none;margin-top:10px}
-.composer textarea{width:100%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);border-radius:14px;color:#fff;font:inherit;font-size:14px;padding:10px;resize:none;outline:none}
-.composer textarea::placeholder{color:#a5b4fc}
-.composer .row{display:flex;gap:10px;margin-top:10px;align-items:center}
-.btn{background:linear-gradient(135deg,var(--cyan),var(--pink));border:none;border-radius:14px;padding:9px 18px;font:inherit;font-weight:800;color:#0b1026;cursor:pointer;box-shadow:0 0 16px rgba(34,211,238,.45)}
-.btn.ghost{background:rgba(255,255,255,.14);color:#e0e7ff;box-shadow:none;border:2px solid rgba(255,255,255,.3)}
-.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.thumbs img{width:62px;height:62px;object-fit:cover;border-radius:12px;border:2px solid rgba(255,255,255,.4)}
-.feed{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-bottom:4px;scrollbar-width:none}
-.feed::-webkit-scrollbar{display:none}
-.moment{padding:16px;flex:none;animation:rise .45s var(--spring) both}
-.moment .who{display:flex;align-items:center;gap:10px}
-.moment .ava{width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#fff,#bff2ff);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 14px rgba(34,211,238,.6)}
-.moment .who b{color:#fff}.moment .time{font-size:12px;color:#a5b4fc}
-.moment .txt{margin:10px 0;color:#e0e7ff;line-height:1.7;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
-.moment .imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.moment .imgs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:pointer}
-.moment .imgs.one{grid-template-columns:1fr}.moment .imgs.one img{aspect-ratio:16/10}
-.moment .ops{display:flex;gap:16px;margin-top:12px}
-.moment .ops button{background:none;border:none;color:#c7d2fe;font:inherit;font-size:13px;cursor:pointer}
-.moment .ops button.liked{color:var(--pink)}
-.empty{text-align:center;color:#a5b4fc;padding:26px 10px;font-size:14px}
-.viewer{position:fixed;inset:0;background:rgba(5,8,24,.92);z-index:30;display:none;align-items:center;justify-content:center}
-.viewer.on{display:flex}.viewer img{max-width:94%;max-height:90dvh;border-radius:16px;box-shadow:0 0 40px rgba(34,211,238,.5)}
-.search{flex:none;display:flex;gap:10px}
-.search input{flex:1;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border:2px solid rgba(255,255,255,.32);border-radius:16px;color:#fff;font:inherit;padding:11px 14px;outline:none}
-.search input::placeholder{color:#a5b4fc}
-.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:rgba(23,27,58,.95);border:2px solid rgba(34,211,238,.6);color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.3s var(--spring);z-index:40}
-.toast.on{opacity:1;transform:translateX(-50%)}
-
-.comments{margin-top:10px;border-top:1px solid rgba(255,255,255,.18);padding-top:10px;display:none}
-.comments.on{display:block}
-.comment{font-size:13.5px;color:#e0e7ff;line-height:1.6;margin:6px 0}
-.comment b{color:var(--cyan)}
-.crow{display:flex;gap:8px;margin-top:8px}
-.crow input{flex:1;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);border-radius:12px;color:#fff;font:inherit;font-size:13px;padding:8px 10px;outline:none;min-width:0}
-.crow input::placeholder{color:#a5b4fc}
-.more{margin:4px auto 10px;display:block}
-
-.vbtn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(23,27,58,.8);color:#fff;font-size:28px;cursor:pointer;z-index:2}
-#vprev{left:12px}#vnext{right:12px}
-.vclose{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(23,27,58,.8);color:#fff;font-size:17px;cursor:pointer;z-index:2}
-.vcount{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;background:rgba(23,27,58,.8);padding:3px 14px;border-radius:999px;font-size:13px}
-.viewer img{touch-action:pan-y}
-.card.wide{grid-column:span 2}
-
-.splash{position:fixed;inset:0;z-index:50;background:#0b1026;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .45s var(--out)}
-.splash.hide{opacity:0;pointer-events:none}
-.splash .face{font-size:64px;animation:bob2 1s ease-in-out infinite}
-@keyframes bob2{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
-.splash p{color:#c7d2fe;font-size:16px;font-weight:700}
-.splash .bar{width:160px;height:10px;border:2px solid rgba(255,255,255,.4);border-radius:999px;overflow:hidden}
-.splash .bar i{display:block;height:100%;width:40%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--pink));animation:slide 1.1s ease-in-out infinite}
-@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(400%)}}
-
-.account{padding:16px 18px;flex:none;display:flex;align-items:center;gap:14px}
-.account .ava{width:52px;height:52px;flex:none;border-radius:50%;background:linear-gradient(145deg,#fff,#bff2ff);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 0 16px rgba(34,211,238,.6)}
-.account .who{flex:1;min-width:0}
-.account .who b{display:block;color:#fff;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.account .who span{display:block;color:#a5b4fc;font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.auth-tabs{display:flex;gap:8px;margin-bottom:16px}
-.auth-tabs button{flex:1;padding:10px 0;border-radius:14px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#c7d2fe;font:inherit;font-weight:800;cursor:pointer}
-.auth-tabs button.on{background:linear-gradient(135deg,var(--cyan),var(--pink));color:#0b1026;border-color:transparent}
-.auth-form label{display:block;color:#c7d2fe;font-size:13px;font-weight:700;margin:12px 0 6px}
-.auth-form input{width:100%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);border-radius:14px;color:#fff;font:inherit;font-size:15px;padding:12px 14px;outline:none}
-.auth-form input:focus{border-color:var(--cyan)}
-.auth-form input::placeholder{color:#7c8cdb}
-.auth-submit{width:100%;margin-top:20px;padding:13px 0;font-size:16px}
-.auth-msg{min-height:20px;margin-top:12px;font-size:13.5px;line-height:1.6;color:#fda4af}
-.auth-msg.ok{color:#6ee7b7}
-.auth-links{display:flex;justify-content:space-between;margin-top:6px}
-.auth-links button{background:none;border:none;color:#a5b4fc;font:inherit;font-size:13px;cursor:pointer;padding:6px 0}
-
-.head-acc{flex:none;background:linear-gradient(90deg,var(--cyan),var(--pink));border:none;border-radius:999px;padding:7px 16px;font:inherit;font-size:13px;font-weight:800;color:#0b1026;cursor:pointer;box-shadow:0 0 16px rgba(34,211,238,.6);max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.head-acc:active{transform:scale(.95)}
-@media (max-width:430px){header{padding:10px 12px}header b{font-size:16px}.clock{font-size:12px}}
-
-/* ===== tablet ===== */
-@media (min-width:768px){
- .app{max-width:760px}
- .grid{grid-template-columns:repeat(3,1fr)}
- #p-series .grid{grid-template-columns:repeat(2,1fr)}
- .list{display:grid;grid-template-columns:repeat(3,1fr);align-content:start}
- .post{min-height:150px}
- .sheet{width:min(680px,calc(100% - 48px))}
-}
-/* ===== PC desktop ===== */
-@media (min-width:1024px){
- body:before{background-size:auto,auto,auto,56px 56px,56px 56px}
- .app{max-width:1280px;display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"nav header" "nav main";gap:18px;padding:20px}
- header{grid-area:header;padding:14px 22px}
- header b{font-size:20px}
- main{grid-area:main;margin-top:0;min-width:0}
- .panel{padding:4px 6px 16px;scrollbar-width:thin;scrollbar-color:rgba(148,163,255,.45) transparent}
- .panel::-webkit-scrollbar{display:block;width:8px}
- .panel::-webkit-scrollbar-thumb{background:rgba(148,163,255,.4);border-radius:99px}
- nav{grid-area:nav;display:flex;flex-direction:column;gap:4px;margin:0;padding:84px 14px 18px;border-radius:28px;align-self:stretch}
- nav:before{content:"😴 bro 小站";position:absolute;top:24px;left:0;right:0;text-align:center;font-size:19px;font-weight:800;color:#fff;letter-spacing:1px}
- nav:after{content:"夸张，但不恐怖";position:absolute;top:54px;left:0;right:0;text-align:center;font-size:12px;color:#a5b4fc}
- nav .pill{top:84px;bottom:auto;left:14px;right:14px;width:auto;height:56px}
- nav button{flex:none;height:56px;flex-direction:row;justify-content:flex-start;gap:14px;padding:0 20px;font-size:15.5px;border-radius:18px}
- nav button .ic{font-size:23px}
- nav button:hover{color:#fff}
- nav button.on:hover{color:#0b1026}
- .hero{padding:28px 24px}
- .hero h1{font-size:40px}
- .hero p{font-size:15.5px}
- .holo{width:112px;height:112px}
- .bro .eye{top:46px}.bro .l{left:32px}.bro .r{right:32px}
- .bro .mouth{top:74px}.bro .blush{top:70px}.bro .bl{left:16px}.bro .br{right:16px}
- .grid{gap:16px}
- .card{min-height:138px;padding:20px}
- .card .ic{font-size:36px}
- .card h3,.card .t{font-size:19px}
- .card p,.card .d{font-size:13.5px}
- #p-series .grid{grid-template-columns:repeat(4,1fr)}
- #p-series .card{min-height:190px;justify-content:flex-start}
- .list{gap:16px}
- .post{min-height:170px;padding:20px}
- .search{max-width:640px}
- .moment-wrap{width:min(780px,100%);margin:0 auto}
- .moment .imgs img{max-height:340px}
- #p-about .account,#p-about .about{width:min(780px,100%);margin-inline:auto}
- #p-about .about{flex:none}
- .sheet{width:min(700px,calc(100% - 64px))}
- .viewer img{max-width:72%}
- .toast{bottom:36px}
-}
-@media (min-width:1440px){.app{max-width:1400px}}
-
-/* A+B graffiti creamy redesign */
-:root{--cyan:#ff754c;--pink:#ff9d5c;--violet:#c7b5ff;--text:#252525}
-body{background:#fff9ef!important;color:#252525}
-body::before{opacity:.25}
-.stars{display:none}
-header{color:#252525}header b{color:#252525}
-.clock{color:#8a7a5c}
-.glass{background:#fff!important;border:1.5px solid #252525!important;box-shadow:4px 4px 0 #252525!important;backdrop-filter:none!important}
-.hero{background:linear-gradient(135deg,#ffe36e,#fff3d6 55%,#e6ddff)!important}
-.hero h1{font-size:clamp(34px,8vw,56px);letter-spacing:.02em;color:#252525;text-shadow:3px 3px 0 #ffb59d}
-.hero p{color:#5c5340}
-.btn,.hero-btn{background:#ff754c!important;color:#fff!important;border:1.5px solid #252525;box-shadow:3px 3px 0 #252525}
-.card .t,.post .t,h3{color:#252525}
-.card .d,.meta,.about p{color:#7a6f57}
-.ep{color:#ff754c;font-weight:900}
-.st{background:#a7e8c5;color:#14532d;border:1.5px solid #252525}
-.st.soon{background:#c7b5ff;color:#3b2a6b}
-nav{background:#fff!important;border:1.5px solid #252525!important;box-shadow:4px 4px 0 #252525!important}
-nav button{color:#8a7a5c}
-nav button.on{color:#fff}
-.pill{background:linear-gradient(90deg,#ff754c,#ff9d5c)!important}
-input,textarea{background:#fff9ef!important;color:#252525!important;border:1.5px solid #e3d5b8!important}
-.sheet,.viewer{background:#fff9ef!important;color:#252525}
-.sheet h2{color:#252525}.sheet .body{color:#4a4232}
-.moment .txt{color:#252525}
-.toast{background:#252525;color:#ffe36e}
-.bubble{background:#fff;color:#252525;border:1.5px solid #252525}
-.ring{border-color:#ff754c}
-.bro{background:#fff;border:2px solid #252525}
-
-/* EP covers + timeline (proactive 2026-12-16) */
-.cover{width:100%;aspect-ratio:16/10;border:1.5px solid #252525;border-radius:16px;overflow:hidden;margin-bottom:14px;background:#fff9ef}
-.cover svg{display:block;width:100%;height:100%}
-#p-series .card{padding:16px}
-.timeline{margin-top:18px;text-align:left}
-.timeline h3{font-size:19px;margin-bottom:12px}
-.tl{list-style:none;position:relative;margin-left:8px;padding-left:24px;border-left:3px dashed #ffb59d}
-.tl li{position:relative;padding:0 0 16px}
-.tl li:last-child{padding-bottom:2px}
-.tl li::before{content:"";position:absolute;left:-34px;top:3px;width:15px;height:15px;border-radius:50%;background:#ff754c;border:2.5px solid #252525}
-.tl li:nth-child(2)::before{background:#ffe36e}.tl li:nth-child(3)::before{background:#a7e8c5}.tl li:nth-child(4)::before{background:#c7b5ff}
-.tl .when{display:inline-block;font-size:12px;font-weight:900;color:#e85a33;letter-spacing:.06em}
-.tl b{display:block;font-size:16px;margin:2px 0}
-.tl p{font-size:14px!important;line-height:1.65}
-@media (prefers-reduced-motion:reduce){.cover svg *{animation:none!important}}
-
-/* BRO 2.0 */
-.hero{background:linear-gradient(135deg,#ffd84d,#fff8e9 55%,#dbeafe)!important}
-.btn,.hero-btn{background:#ff795f!important}
-.pill{background:linear-gradient(90deg,#4285f4,#ff795f)!important}
-.ep{color:#4285f4}
-
-/* BRO2.0 motion */
-.card,.post{transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
-.card:hover,.post:hover{transform:translateY(-4px) rotate(-.5deg);box-shadow:6px 6px 0 #252525!important}
-.btn:active{transform:scale(.94)}
-@media (prefers-reduced-motion:reduce){.card,.post,.btn{transition:none}}
-
-/* P0 2026-12-18: EP.01 player + readable text colors */
-:root{--ink:#252525;--muted:#5c5340;--indigo-dark:#4338ca;--meta-orange:#c2410c;--placeholder:#6b5e4a;--on-orange:#0b1026}
-.about h2,#acc-name,.moment .who b,.sheet .bar,.sheet h3,#rbody h3,.tl b,.timeline h3,h2{color:var(--ink)!important}
-#acc-sub,.moment .time,#p-series .card p,.empty{color:var(--muted)!important}
-.ops button{color:var(--indigo-dark)!important}
-.meta,#rbody .meta,.sheet .meta,.tl .when{color:var(--meta-orange)!important}
-.ep{color:#1d4ed8!important}
-.comment{color:#4a4232!important}.comment b{color:var(--ink)!important}
-input::placeholder,textarea::placeholder{color:var(--placeholder)!important;opacity:1}
-nav button{color:var(--muted)!important}nav button.on{color:var(--on-orange)!important}
-header,header b{color:var(--ink)!important}.clock{color:var(--muted)!important}
-.ep-card{width:100%;text-align:left;font:inherit;cursor:pointer}.ep-card .cover,.ep-card .ep{display:block}
-.cover{position:relative}
-.play-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(11,16,38,.72);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;pointer-events:none}
-.play-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(11,16,38,.72);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 11px;white-space:nowrap;pointer-events:none}
-.ep-card:focus-visible{outline:3px solid var(--indigo-dark);outline-offset:2px}
-.player-sheet{width:min(430px,calc(100% - 24px))}
-.player-body{padding:14px;background:#fff9ef}
-#ep-video{display:block;width:100%;max-height:calc(100dvh - 160px);aspect-ratio:9/16;object-fit:contain;background:#0b1026;border-radius:16px}
-.player-err{color:var(--ink);text-align:center;padding:10px 4px 2px;font-size:14px}
-
-/* P1 2026-12-18: no-flicker tab switch */
-nav .pill{transition:transform .12s ease!important}
-nav button{transition:color .12s ease!important}
-.panel.on .card,.panel.on .post,.panel.on .hero,.panel.on .about{animation-duration:.18s!important;animation-delay:0s!important}
-@media (prefers-reduced-motion:reduce){.panel.on .card,.panel.on .post,.panel.on .hero,.panel.on .about,nav button.on .ic{animation:none!important}nav .pill,nav button{transition:none!important}}
-.sheet .body{max-width:720px;margin:0 auto;width:100%}
-
-/* P2: page heads, footer, summaries, a11y, moment img contain, 375 fixes */
-.page-head{flex:none;padding:2px 4px 0}.page-head h2{font-size:26px;color:var(--ink)}.page-head p{color:var(--muted);font-size:13.5px;margin-top:2px}
-footer{flex:none;text-align:center;color:var(--muted);font-size:12.5px;padding:8px 10px 0}
-.post .sum{display:block;font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:2px}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-button.holo{background:none;border:none;padding:0;font:inherit;display:block}
-.holo .ring,.holo .bro{display:block}
-.guest-row{display:flex;gap:8px;margin:10px 0;align-items:flex-end;flex-wrap:wrap}
-.guest-row label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--ink);text-align:left}
-.guest-row label.grow{flex:1 1 160px;min-width:0}
-.guest-row input{min-width:0;width:100%;box-sizing:border-box}
-#g-name{width:110px}
-.moment .imgs img{object-fit:contain;background:#fff3d6}
-.moment .ops button{min-height:44px;padding:6px 10px;margin:-6px 0}
-@media (min-width:1024px){.app{grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"nav header" "nav main" "nav footer"}footer{grid-area:footer;padding:0 10px 4px}}
-
-/* residual fixes */
-.rail-extra{display:none}
-nav button{color:var(--muted)!important}
-nav button.on{color:#0b1026!important;font-weight:800}
-nav .pill{transition:transform .1s ease!important}
-@media (min-width:1024px){
- nav:before{color:#252525!important}
- nav:after{color:#5c5340!important;font-weight:700}
- .rail-extra{display:flex;flex-direction:column;gap:14px;margin-top:auto;padding:16px 6px 4px}
- .rail-ep{display:block;width:100%;height:auto;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;white-space:normal;word-break:break-word;background:#ffe36e;border:2px solid #252525;border-radius:18px;box-shadow:3px 3px 0 #252525;padding:14px;font:inherit;cursor:pointer;color:#252525;line-height:1.5}
- .rail-ep span{display:block;font-size:12.5px;color:#5c5340}
- .rail-extra p{font-size:12.5px;color:#5c5340;line-height:1.7;text-align:center}
- #p-posts .list,#p-posts .search{width:min(980px,100%);margin-inline:auto}
-}
-
-/* 顶部滑动:下滑收起顶栏,上滑/回顶显示 */
-header{height:var(--hh,auto);overflow:hidden;transition:height .28s ease,padding .28s ease,opacity .22s ease,transform .28s ease}
-.app.head-hide header{height:0;padding-top:0;padding-bottom:0;border-width:0;opacity:0;transform:translateY(-10px);pointer-events:none}
-@media (prefers-reduced-motion:reduce){header{transition:none}}
-
-/* 滚动进度条+回到顶部(c151 patch适配面板滚动) */
-#bro-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#ff754c,#ffb59d);pointer-events:none}
-#bro-top{position:fixed;right:18px;bottom:96px;z-index:60;width:44px;height:44px;border-radius:50%;border:2px solid #252525;background:#fff9ef;color:#252525;font-size:20px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 #252525;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .22s ease,transform .22s ease}
-#bro-top.show{opacity:1;pointer-events:auto;transform:none}
-@media (min-width:1024px){#bro-top{bottom:28px}}
-@media (prefers-reduced-motion:reduce){#bro-top{transition:none}}
-
-/* Liquid Glass 滚动微调:只改导航玻璃过渡,不动布局/内容 */
-:root{--glass-blur:14px;--glass-alpha:.80}
-header{-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.6);backdrop-filter:blur(var(--glass-blur)) saturate(1.6);background:rgba(255,255,255,var(--glass-alpha));box-shadow:0 8px 28px rgba(90,64,32,.14),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(37,37,37,.05);transition:height .28s ease,padding .28s ease,opacity .22s ease,transform .28s ease,background .25s ease}
-nav{background:rgba(255,255,255,var(--glass-alpha))!important;-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.6);backdrop-filter:blur(var(--glass-blur)) saturate(1.6);border:1.5px solid rgba(37,37,37,.16)!important;box-shadow:0 12px 32px rgba(90,64,32,.18),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(37,37,37,.05)!important;transition:background .25s ease,box-shadow .25s ease}
-nav .pill{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 2px rgba(37,37,37,.10),0 4px 14px rgba(255,121,95,.28)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header,nav{background:rgba(255,255,255,.96)!important}}
-@media (prefers-reduced-motion:reduce){header,nav{transition:none}}
-
-/* AI团子悬浮聊天(新增模块,不动原站) */
-#bro-pet{position:fixed;right:12px;bottom:104px;z-index:70;width:76px;height:64px;border:none;background:none;cursor:grab;touch-action:none;padding:0;filter:drop-shadow(0 8px 16px rgba(90,64,32,.28));animation:pet-bob 2.6s ease-in-out infinite}
-#bro-pet:active{cursor:grabbing}
-#bro-pet.dragging{animation:none;scale:1.08}
-@keyframes pet-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
-#bro-pet .ears{display:none}
-#bro-pet.cat .ears{display:block}
-#bro-pet.sleep{animation:none;opacity:.85}
-#bro-pet.err{animation:pet-shake .4s ease}
-@keyframes pet-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-#bro-pet .zzz{position:absolute;top:-8px;right:-2px;font-size:14px;font-weight:900;color:#5c5340;display:none}
-#bro-pet.sleep .zzz{display:block}
-@media (min-width:1024px){#bro-pet{bottom:28px;right:28px}}
-#bro-chat{position:fixed;right:16px;bottom:178px;z-index:71;width:min(340px,calc(100vw - 32px));max-height:min(480px,62vh);display:none;flex-direction:column;border-radius:22px;border:1.5px solid rgba(37,37,37,.16);background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 18px 44px rgba(90,64,32,.24),inset 0 1px 0 rgba(255,255,255,.9);overflow:hidden}
-#bro-chat.open{display:flex}
-@media (min-width:1024px){#bro-chat{bottom:102px;right:28px}}
-#bro-chat .bc-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:900;color:#252525;border-bottom:1px solid rgba(37,37,37,.08)}
-#bro-chat .bc-head button{border:none;background:none;font-size:18px;cursor:pointer;color:#5c5340;min-width:36px;min-height:36px}
-#bro-chat .bc-msgs{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
-#bro-chat .bc-m{max-width:85%;padding:9px 13px;border-radius:16px;font-size:14px;line-height:1.55;color:#252525;white-space:pre-wrap;word-break:break-word}
-#bro-chat .bc-m.me{align-self:flex-end;background:linear-gradient(135deg,#ffd166,#ff9e6d);border-bottom-right-radius:6px}
-#bro-chat .bc-m.pet{align-self:flex-start;background:#fff9ef;border:1.5px solid rgba(37,37,37,.12);border-bottom-left-radius:6px}
-#bro-chat .bc-row{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(37,37,37,.08)}
-#bro-chat .bc-row input{flex:1;min-width:0;border:1.5px solid rgba(37,37,37,.18);border-radius:999px;padding:10px 14px;font:inherit;font-size:14px;color:#252525;background:#fff}
-#bro-chat .bc-row button{flex:none;border:none;border-radius:999px;padding:10px 18px;font:inherit;font-weight:900;background:linear-gradient(135deg,#ff9e6d,#ff754c);color:#fff;cursor:pointer;min-height:44px}
-#bro-chat .bc-row button:disabled{opacity:.55}
-@media (prefers-reduced-motion:reduce){#bro-pet{animation:none}}
-
-#bro-pet .mark{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:18px;font-weight:900;color:#7a6aa8;display:none}
-#bro-pet.think .mark{display:block;animation:pet-bob 1s ease-in-out infinite}
-#bro-pet.happy{animation:pet-jump .55s ease}
-@keyframes pet-jump{0%,100%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-16px) scale(.94,1.06)}65%{transform:translateY(0) scale(1.08,.9)}}
-
-@media(max-width:640px){input,textarea,select{font-size:16px}img{max-width:100%}button{-webkit-tap-highlight-color:transparent}}
-</style></head><body>
-<div class="stars" id="stars"></div><div class="app">
-<header><b>bulin.loc.cc</b><button type="button" class="head-acc" id="head-acc" onclick="headAcc()">👋 登录</button></header>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","headline":"小林的 bro 小站","description":"小林的夸张涂鸦动画小站：bro 赶早八、赶作业、抢课、体测系列，提示词库与建站记录，明亮滑稽夸张到变形。","url":"https://bulin.loc.cc/","inLanguage":"zh-CN","author":{"@type":"Person","name":"小林"}}</script><link rel="stylesheet" href="ai/base.css">
+<link rel="stylesheet" href="ai/reader.css">
+<link rel="stylesheet" href="ai/site.css">
+<link rel="stylesheet" href="ai/widget.css">
+<script defer src="ai/config.js"></script>
+<script defer src="ai/chat.js"></script>
+<script defer src="ai/widget.js"></script>
+</head><body>
+<div class="app">
+<header><a class="wordmark" href="#home" onclick="go('home');return false" aria-label="小林的 bro 小站首页"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 4Q9 12 2 13q7 1 8 9 1-8 8-9-7-1-8-9Z" fill="#ffcf5c"/><path d="M19 2v6m-3-3h6"/></svg>bulin.loc.cc</a><a class="quick-lib" href="prompts.html"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 17C9 14 5 13 5 9a7 7 0 0 1 14 0c0 4-4 5-4 8Zm1 4h4m-2-4v-6L9.8 9m2.2 2 2.2-2"/></svg>提示词库</a><button type="button" class="head-acc btn yellow" id="head-acc" onclick="headAcc()">登录</button></header>
 <main>
 <section class="panel on" id="p-home">
- <div class="hero glass"><button type="button" class="holo" id="bro" title="点我" aria-label="点我，逗 bro 玩"><span class="bubble" id="bubble">bro 上线啦！</span><span class="ring"></span><span class="ring ring2"></span><span class="bro"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span><span class="blush bl"></span><span class="blush br"></span></span></button><h1>小林的 bro 小站</h1><p><b>BRO 今天又被什么压扁了？</b><br>生活已经够离谱了，BRO 再夸张一点！<br>夸张，但不恐怖。</p><button type="button" class="btn hero-btn" onclick="openPlayer(this)">🎬 看最新一集</button></div>
+ <div class="hero glass"><i class="doodle clock-art" aria-hidden="true"></i><i class="doodle note-art" aria-hidden="true"></i><button type="button" class="holo" id="bro" title="点我" aria-label="点我，逗 bro 玩"><span class="bubble" id="bubble">bro 上线啦！</span><span class="bro-figure" aria-hidden="true"></span></button><h1>小林的 <em>bro</em> 小站</h1><p>生活已经够离谱了，bro 再夸张一点！</p><button type="button" class="btn hero-btn" onclick="openPlayer(this)"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 4c0-1 .8-1.4 1.8-.9l12.5 7.8q1.4 1.1 0 2.2L7.8 20.9C6.8 21.4 6 21 6 20Z" fill="currentColor" stroke-width="1"/></svg>看最新一集<span class="duration">17 秒</span></button></div>
  <div class="grid">
-  <button type="button" class="card glass wide" onclick="go('series')"><span class="ic">🎬</span><span class="t">bro 系列</span><span class="d">EP.01 赶早八已上线 · EP.02 赶作业制作中</span></button>
-  <button type="button" class="card glass" onclick="go('moments')"><span class="ic">🌈</span><span class="t">动态</span><span class="d">朋友圈式图文，能点赞评论</span></button>
-  <button type="button" class="card glass wide" onclick="go('posts')"><span class="ic">📝</span><span class="t">最新文章</span><span class="d">《bro 赶早八是怎么做出来的》·《0 元拿下 bulin.loc.cc》·《提示词库使用指南》——点开看全部</span></button>
-  <button type="button" class="card glass" onclick="location.href='prompts.html'"><span class="ic">💡</span><span class="t">提示词库</span><span class="d">117 条提示词，点开就能搜、能复制</span></button>
-  <button type="button" class="card glass" onclick="go('about')"><span class="ic">🙋</span><span class="t">关于小林</span><span class="d">喜欢夸张涂鸦动画的人</span></button>
+  <button type="button" class="card glass wide" onclick="go('series')"><span class="ic"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M2 7 1.5 4 20 1l.5 3M6 7l3-4m4 3 3-4M10 11l5 3-5 3Z"/></svg></span><span class="t">bro 系列</span><span class="d"><span>EP.01 赶早八已上线</span><span class="next">EP.02 赶作业制作中</span></span></button>
+  <button type="button" class="card glass" onclick="go('moments')"><span class="ic"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 16c-4-11 11-17 16-8 5.5 9-5.2 15-12 12l-5 1Z"/><path d="M7 12h.1m4.7 0h.1m4.7 0h.1" stroke-width="3"/></svg></span><span class="t">动态</span><span class="d">看看大家的新鲜事</span></button>
+  <button type="button" class="card glass wide" onclick="go('posts')"><span class="ic"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h9l5 5v11q0 2-2 2H6q-2 0-2-2V5q0-2 2-2Z"/><path d="M14 3v6h6M8 12h8m-8 4h5"/></svg></span><span class="t">最新文章</span><span class="d">动画幕后和建站记录</span></button>
+  <button type="button" class="card glass" onclick="location.href='prompts.html'"><span class="ic"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 17C9 14 5 13 5 9a7 7 0 0 1 14 0c0 4-4 5-4 8Zm1 4h4m-2-4v-6L9.8 9m2.2 2 2.2-2"/></svg></span><span class="t">提示词库</span><span class="d">图片与视频灵感</span></button>
+  <button type="button" class="card glass" onclick="go('about')"><span class="ic"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4.4"/><path d="M4 21c0-8.5 16-8.5 16 0"/></svg></span><span class="t">关于小林</span><span class="d">创作日记和留言墙</span></button>
  </div>
 </section>
-<section class="panel" id="p-posts"><div class="page-head"><h2>📝 bro 的文章</h2><p>制作过程、提示词、建站记录，都在这儿。</p></div><div class="search"><label class="sr-only" for="q">搜文章</label><input type="search" id="q" placeholder="🔍 搜文章…" oninput="filterPosts(this.value)"><button type="button" class="btn" onclick="shareSite()">分享</button></div><div class="list" id="plist"><button type="button" class="post glass" onclick="read('a1')"><span class="meta">2026-12-16 · 制作过程</span><span class="t">bro 赶早八是怎么做出来的</span><span class="sum">闹钟叫不醒，「点名了」瞬间弹起——17 秒竖屏动画从灵感到成片的过程。</span></button><button type="button" class="post glass" onclick="read('a3')"><span class="meta">2026-12-16 · 建站</span><span class="t">0 元拿下 bulin.loc.cc 全记录</span><span class="sum">每月 16 号的免费码，0 元拿下 bulin，顺手把小站建了起来。</span></button><button type="button" class="post glass" onclick="read('a2')"><span class="meta">2026-12-15 · 提示词</span><span class="t">我的提示词库使用指南</span><span class="sum">提示词散在备忘录、聊天记录和收藏夹里，用时找不到——记录我按用途分类整理、复用时改两个词的方法。</span></button></div></section>
-<section class="panel" id="p-series"><div class="page-head"><h2>🎬 bro 系列</h2><p>夸张，但不恐怖——一集一集被生活压扁。</p></div><div class="grid">
- <button type="button" class="card glass ep-card" onclick="openPlayer(this)" aria-label="播放 bro 赶早八，17 秒"><span class="cover" role="img" aria-label="bro 赶早八：闹钟贴脸，被窝压扁封面"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#ffe36e"/><circle cx="18" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="18" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="60" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="60" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="102" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="102" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="144" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="144" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="186" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="186" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="228" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="228" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="270" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="270" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="312" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="312" cy="182" r="3" fill="#252525" opacity=".14"/><rect x="18" y="128" width="190" height="52" rx="24" fill="#7ed6c5" stroke="#252525" stroke-width="5"/><path d="M30 150 q28 -16 56 0 t56 0 t56 0" fill="none" stroke="#252525" stroke-width="4" stroke-linecap="round"/><path d="M112 50 q6 -20 22 -26" fill="none" stroke="#252525" stroke-width="6" stroke-linecap="round"/><circle cx="112" cy="96" r="46" fill="#fff" stroke="#252525" stroke-width="5"/><circle cx="85.32" cy="107.03999999999999" r="7.82" fill="#ffb59d"/><circle cx="138.68" cy="107.03999999999999" r="7.82" fill="#ffb59d"/><path d="M89.0 93.7 q9.200000000000001 6.44 18.400000000000002 0 M117.52 93.7 q9.200000000000001 6.44 18.400000000000002 0" fill="none" stroke="#252525" stroke-width="5" stroke-linecap="round"/><ellipse cx="112" cy="112.56" rx="9.200000000000001" ry="11.96" fill="#fff" stroke="#252525" stroke-width="4.5"/><g transform="rotate(-10 248 74)"><circle cx="248" cy="78" r="38" fill="#ff754c" stroke="#252525" stroke-width="5"/><circle cx="248" cy="78" r="27" fill="#fff9ef"/><path d="M248 78 V60 M248 78 l14 8" stroke="#252525" stroke-width="5" stroke-linecap="round"/><path d="M222 44 l-12 -16 M274 44 l12 -16" stroke="#252525" stroke-width="6" stroke-linecap="round"/></g><g transform="rotate(4 252 150)"><rect x="198" y="128" width="108" height="42" rx="14" fill="#fff" stroke="#252525" stroke-width="4.5"/><text x="252" y="156" text-anchor="middle" font-size="21" font-weight="900" fill="#e85a33" font-family="PingFang SC,Microsoft YaHei,sans-serif">点名了！！</text></g><text x="34" y="52" font-size="30" font-weight="900" fill="#252525" font-family="PingFang SC,Microsoft YaHei,sans-serif">Z z</text></svg><span class="play-badge" aria-hidden="true">▶</span><span class="play-hint">点击播放 · 17秒</span></span><span class="ep">EP.01</span><span class="t">bro 赶早八</span><span class="d">闹钟叫不醒，「点名了」瞬间弹起</span><span class="st">已上线 · 17秒</span></button>
- <div class="card glass"><div class="cover" role="img" aria-label="bro 赶作业：作业本吐问号，截止前狂写封面"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#e6ddff"/><circle cx="18" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="18" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="60" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="60" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="102" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="102" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="144" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="144" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="186" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="186" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="228" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="228" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="270" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="270" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="312" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="312" cy="182" r="3" fill="#252525" opacity=".14"/><g transform="rotate(-5 84 112)"><rect x="24" y="52" width="120" height="126" rx="12" fill="#fff" stroke="#252525" stroke-width="5"/><rect x="24" y="52" width="22" height="126" fill="#ff754c"/><path d="M62 82 h58 M62 104 h58" stroke="#c7b5ff" stroke-width="7" stroke-linecap="round"/><ellipse cx="92" cy="146" rx="24" ry="17" fill="#252525"/><path d="M72 138 l12 10 l12 -10 l12 10 l12 -10" fill="none" stroke="#fff" stroke-width="4"/></g><circle cx="150" cy="58" r="22" fill="#fff" stroke="#252525" stroke-width="4.5"/><text x="150" y="67" text-anchor="middle" font-size="26" font-weight="900" fill="#e85a33">?</text><circle cx="196" cy="38" r="15" fill="#fff" stroke="#252525" stroke-width="4"/><text x="196" y="45" text-anchor="middle" font-size="18" font-weight="900" fill="#7c5cd6">?</text><path d="M238 60 q6 -20 22 -26" fill="none" stroke="#252525" stroke-width="6" stroke-linecap="round"/><circle cx="238" cy="104" r="44" fill="#fff" stroke="#252525" stroke-width="5"/><circle cx="212.48" cy="114.56" r="7.48" fill="#ffb59d"/><circle cx="263.52" cy="114.56" r="7.48" fill="#ffb59d"/><path d="M218.2 99.6 q7.92 -9.68 15.84 0 M242.4 99.6 q7.92 -9.68 15.84 0" fill="none" stroke="#252525" stroke-width="5" stroke-linecap="round"/><path d="M223.04 116.32 q14.96 14.96 29.92 0" fill="none" stroke="#252525" stroke-width="5" stroke-linecap="round"/><path d="M206 148 q-30 14 -52 4 M272 148 q26 12 40 2" fill="none" stroke="#252525" stroke-width="6" stroke-linecap="round"/><g transform="rotate(-4 248 168)"><rect x="190" y="150" width="116" height="38" rx="13" fill="#252525"/><text x="248" y="176" text-anchor="middle" font-size="20" font-weight="900" fill="#ffe36e" font-family="PingFang SC,Microsoft YaHei,sans-serif">23:59 截止</text></g></svg></div><div class="ep">EP.02</div><h3>bro 赶作业</h3><p>23:59 截止瞬间电活狂写</p><span class="st soon">制作中</span></div>
- <div class="card glass"><div class="cover" role="img" aria-label="bro 抢课：系统转圈，最后一秒放名额封面"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#c9f2e2"/><circle cx="18" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="18" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="60" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="60" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="102" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="102" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="144" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="144" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="186" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="186" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="228" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="228" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="270" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="270" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="312" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="312" cy="182" r="3" fill="#252525" opacity=".14"/><rect x="34" y="42" width="168" height="112" rx="14" fill="#fff" stroke="#252525" stroke-width="5"/><rect x="34" y="42" width="168" height="28" rx="14" fill="#7ed6c5"/><circle cx="54" cy="56" r="6" fill="#ff754c" stroke="#252525" stroke-width="3"/><circle cx="76" cy="56" r="6" fill="#ffe36e" stroke="#252525" stroke-width="3"/><circle cx="118" cy="124" r="23" fill="none" stroke="#e3d5b8" stroke-width="10"/><path d="M118 101 a23 23 0 0 1 20 13" fill="none" stroke="#ff754c" stroke-width="10" stroke-linecap="round"/><path d="M18 168 h200 l14 18 H4 Z" fill="#252525"/><text x="118" y="90" text-anchor="middle" font-size="15" font-weight="800" fill="#5c5340" font-family="PingFang SC,Microsoft YaHei,sans-serif">选课系统转圈中…</text><path d="M256 62 q6 -20 22 -26" fill="none" stroke="#252525" stroke-width="6" stroke-linecap="round"/><circle cx="256" cy="104" r="42" fill="#fff" stroke="#252525" stroke-width="5"/><circle cx="231.64" cy="114.08" r="7.140000000000001" fill="#ffb59d"/><circle cx="280.36" cy="114.08" r="7.140000000000001" fill="#ffb59d"/><circle cx="241.72" cy="98.96" r="5.5" fill="#252525"/><circle cx="270.28" cy="98.96" r="5.5" fill="#252525"/><ellipse cx="256" cy="119.12" rx="8.4" ry="10.92" fill="#fff" stroke="#252525" stroke-width="4.5"/><path d="M224 150 q-18 16 -34 14 M288 150 q18 14 24 6" fill="none" stroke="#252525" stroke-width="6" stroke-linecap="round"/><g transform="rotate(5 256 40)"><rect x="206" y="20" width="100" height="36" rx="13" fill="#fff" stroke="#252525" stroke-width="4.5"/><text x="256" y="45" text-anchor="middle" font-size="19" font-weight="900" fill="#e85a33" font-family="PingFang SC,Microsoft YaHei,sans-serif">名额 +1</text></g></svg></div><div class="ep">EP.03</div><h3>bro 抢课</h3><p>系统转圈，最后一秒放名额</p><span class="st soon">筹备中</span></div>
- <div class="card glass"><div class="cover" role="img" aria-label="bro 体测：冲向终点线封面"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#ffd9c9"/><circle cx="18" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="18" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="60" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="60" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="102" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="102" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="144" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="144" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="186" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="186" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="228" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="228" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="270" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="270" cy="182" r="3" fill="#252525" opacity=".14"/><circle cx="312" cy="18" r="3" fill="#252525" opacity=".14"/><circle cx="312" cy="182" r="3" fill="#252525" opacity=".14"/><path d="M0 168 H320" stroke="#252525" stroke-width="5"/><path d="M0 186 H320" stroke="#fff" stroke-width="6" stroke-dasharray="26 18"/><rect x="252" y="26" width="10" height="142" fill="#252525"/><rect x="262" y="26" width="16" height="16" fill="#252525" stroke="#252525" stroke-width="2"/><rect x="278" y="26" width="16" height="16" fill="#fff" stroke="#252525" stroke-width="2"/><rect x="262" y="42" width="16" height="16" fill="#252525" stroke="#252525" stroke-width="2"/><rect x="278" y="42" width="16" height="16" fill="#fff" stroke="#252525" stroke-width="2"/><rect x="262" y="58" width="16" height="16" fill="#252525" stroke="#252525" stroke-width="2"/><rect x="278" y="58" width="16" height="16" fill="#fff" stroke="#252525" stroke-width="2"/><rect x="262" y="74" width="16" height="16" fill="#252525" stroke="#252525" stroke-width="2"/><rect x="278" y="74" width="16" height="16" fill="#fff" stroke="#252525" stroke-width="2"/><path d="M252 92 q-70 26 -128 6" fill="none" stroke="#ff754c" stroke-width="7" stroke-linecap="round"/><path d="M34 76 h58 M22 104 h70 M44 132 h48" stroke="#252525" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M168 56 q6 -20 22 -26" fill="none" stroke="#252525" stroke-width="6" stroke-linecap="round"/><circle cx="168" cy="102" r="46" fill="#fff" stroke="#252525" stroke-width="5"/><circle cx="141.32" cy="113.03999999999999" r="7.82" fill="#ffb59d"/><circle cx="194.68" cy="113.03999999999999" r="7.82" fill="#ffb59d"/><path d="M147.3 97.4 q8.28 -10.12 16.56 0 M172.6 97.4 q8.28 -10.12 16.56 0" fill="none" stroke="#252525" stroke-width="5" stroke-linecap="round"/><path d="M152.36 114.88 q15.64 15.64 31.28 0" fill="none" stroke="#252525" stroke-width="5" stroke-linecap="round"/><path d="M132 140 l-34 28 M204 140 l30 24" stroke="#252525" stroke-width="7" stroke-linecap="round"/><g transform="rotate(-5 76 42)"><rect x="22" y="22" width="108" height="38" rx="13" fill="#fff" stroke="#252525" stroke-width="4.5"/><text x="76" y="48" text-anchor="middle" font-size="20" font-weight="900" fill="#e85a33" font-family="PingFang SC,Microsoft YaHei,sans-serif">1000 米</text></g></svg></div><div class="ep">EP.04</div><h3>bro 体测</h3><p>1000 米灵魂出窍冲终点</p><span class="st soon">筹备中</span></div>
+<section class="panel" id="p-posts"><div class="page-head"><h2>bro 的文章</h2><p>制作过程、提示词、建站记录，都在这儿。</p></div><div class="search"><label class="sr-only" for="q">搜文章</label><input type="search" id="q" placeholder="搜索标题、内容或日期" oninput="filterPosts(this.value)"><button type="button" class="btn" onclick="shareSite()"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9.5 13a5 5 0 0 1 1-5L14 4a4.5 4.5 0 0 1 6.4 6.4L18 13M14.5 11a5 5 0 0 1-1 5L10 20a4.5 4.5 0 0 1-6.4-6.4L6 11"/></svg>分享</button></div><div class="list" id="plist"><button type="button" class="post glass" onclick="read('a1')"><span class="meta">2026-12-16 · 制作过程</span><span class="t">bro 赶早八是怎么做出来的</span><span class="sum">闹钟叫不醒，「点名了」瞬间弹起——17 秒竖屏动画从灵感到成片的过程。</span></button><button type="button" class="post glass" onclick="read('a3')"><span class="meta">2026-12-16 · 建站</span><span class="t">0 元拿下 bulin.loc.cc 全记录</span><span class="sum">每月 16 号的免费码，0 元拿下 bulin，顺手把小站建了起来。</span></button><button type="button" class="post glass" onclick="read('a2')"><span class="meta">2026-12-15 · 提示词</span><span class="t">我的提示词库使用指南</span><span class="sum">提示词散在备忘录、聊天记录和收藏夹里，用时找不到——记录我按用途分类整理、复用时改两个词的方法。</span></button></div></section>
+<section class="panel" id="p-series"><div class="page-head"><h2>bro 系列</h2><p>点击已上线的剧集，看看 bro 今天又被什么压扁了。</p></div><div class="grid">
+ <button type="button" class="card glass ep-card" onclick="openPlayer(this)" aria-label="播放 bro 赶早八，17 秒"><span class="cover" role="img" aria-label="bro 赶早八：闹钟贴脸，被窝压扁封面"><img width="320" height="200" src="media/cover-1.svg" alt="" loading="lazy" decoding="async"><span class="play-badge" aria-hidden="true"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 4c0-1 .8-1.4 1.8-.9l12.5 7.8q1.4 1.1 0 2.2L7.8 20.9C6.8 21.4 6 21 6 20Z" fill="currentColor" stroke-width="1"/></svg></span></span><span class="ep">EP.01</span><span class="t">bro 赶早八</span><span class="d">闹钟叫不醒，「点名了」瞬间弹起</span><span class="st">已上线 · 17秒</span></button>
+ <div class="card glass"><div class="cover" role="img" aria-label="bro 赶作业：作业本吐问号，截止前狂写封面"><img width="320" height="200" src="media/cover-2.svg" alt="" loading="lazy" decoding="async"></div><div class="ep">EP.02</div><h3>bro 赶作业</h3><p>23:59，截止前一分钟疯狂补作业</p><span class="st soon">制作中</span></div>
+ <div class="card glass"><div class="cover" role="img" aria-label="bro 抢课：系统转圈，最后一秒放名额封面"><img width="320" height="200" src="media/cover-3.svg" alt="" loading="lazy" decoding="async"></div><div class="ep">EP.03</div><h3>bro 抢课</h3><p>系统转圈，最后一秒放名额</p><span class="st soon">筹备中</span></div>
+ <div class="card glass"><div class="cover" role="img" aria-label="bro 体测：冲向终点线封面"><img width="320" height="200" src="media/cover-4.svg" alt="" loading="lazy" decoding="async"></div><div class="ep">EP.04</div><h3>bro 体测</h3><p>1000 米灵魂出窍冲终点</p><span class="st soon">筹备中</span></div>
 </div></section>
-<section class="panel" id="p-about"><div class="account glass"><div class="ava" id="acc-ava">😴</div><div class="who"><b id="acc-name">还没登录</b><span id="acc-sub">登录后有自己的昵称，换手机也不丢</span></div><button type="button" class="btn" id="acc-btn" onclick="openAuth('login')">登录 / 注册</button></div><div class="about glass"><h2>关于小林</h2><p>喜欢夸张涂鸦动画，正在一条一条把 bro 系列做出来。</p><p>风格铁律：<b>夸张，但不恐怖</b>——明亮、可爱、滑稽，变形也要变出笑点。</p><p>这里会陆续放新作、提示词和制作过程。bro 今天又被什么压扁了？常来看看。</p><div class="timeline"><h3>🛤️ bro 的成长线</h3><ol class="tl"><li><span class="when">2026-12-15</span><b>bro 诞生</b><p>看完《bro在学校犯困belike》，定下铁律：夸张，但不恐怖。赶早八连做七版，v7 上线。</p></li><li><span class="when">2026-12-15</span><b>提示词库开张</b><p>117 条提示词搬上站了，点开就能搜能复制，新提示词继续往里加。</p></li><li><span class="when">2026-12-16</span><b>0 元拿下域名</b><p>bulin.loc.cc 注册成功，小站当天开张：动态、评论、登录全都有。</p></li><li><span class="when">2026-12-16</span><b>换上涂鸦奶油风</b><p>整站统一 A+B 潮流涂鸦 + 奶油可爱，变形 BRO 坐镇首页。</p></li></ol></div></div>
-<div class="about glass" style="margin-top:14px"><h3>💌 留言墙</h3><p>来都来了，留一句话给 bro。留言需登录，昵称随便填；逛站不用登录。</p>
+<section class="panel" id="p-about"><div class="account glass"><div class="ava" id="acc-ava">😴</div><div class="who"><b id="acc-name">还没登录</b><span id="acc-sub">登录后可设置昵称</span></div><button type="button" class="btn" id="acc-btn" onclick="openAuth('login')">登录 / 注册</button></div><div class="about glass"><h2>关于小林</h2><p>喜欢夸张涂鸦动画，正在一条一条把 bro 系列做出来。</p><p>风格铁律：<b>夸张，但不恐怖</b>——明亮、可爱、滑稽，变形也要变出笑点。</p><p>这里会陆续放新作、提示词和制作过程。bro 今天又被什么压扁了？常来看看。</p><div class="timeline"><h3>bro 的成长线</h3><ol class="tl"><li><span class="when">2026-12-15</span><b>bro 诞生</b><p>看完《bro在学校犯困belike》，定下铁律：夸张，但不恐怖。赶早八连做七版，v7 上线。</p></li><li><span class="when">2026-12-15</span><b>提示词库开张</b><p>117 条提示词搬上站了，点开就能搜能复制，新提示词继续往里加。</p></li><li><span class="when">2026-12-16</span><b>0 元拿下域名</b><p>bulin.loc.cc 注册成功，小站当天开张：动态、评论、登录全都有。</p></li><li><span class="when">2026-12-16</span><b>换上涂鸦奶油风</b><p>整站统一 A+B 潮流涂鸦 + 奶油可爱，变形 BRO 坐镇首页。</p></li></ol></div></div>
+<div class="about glass" id="guestbook"><h3 id="guestbook-title" tabindex="-1">留言墙</h3><p>来都来了，留一句话给 bro。留言需登录，昵称随便填；逛站不用登录。</p>
 <div class="guest-row"><label>昵称<input id="g-name" placeholder="比如：路过的 bro" maxlength="12"></label><label class="grow">想说的话<input id="g-text" placeholder="路过打个招呼吧…" maxlength="200"></label><button type="button" class="btn" onclick="postGuest()">留言</button></div>
 <div id="g-list" style="text-align:left"></div>
 <p id="visit-count" style="margin-top:12px;color:#7a6f57"></p></div>
 </section>
-<section class="panel" id="p-moments"><div class="page-head"><h2>🌈 bro 的动态</h2><p>今天又被什么压扁了？都在这儿。</p></div><div class="moment-wrap">
+<section class="panel" id="p-moments"><div class="page-head"><h2>bro 的动态</h2><p>今天又被什么压扁了？都在这儿。</p></div><div class="moment-wrap">
 <div class="composer glass"><button type="button" class="btn ghost" id="ctoggle" onclick="toggleComposer()">＋ 发动态（需登录）</button><div id="cbody"><textarea id="mtext" rows="2" maxlength="500" placeholder="分享点什么…像发朋友圈一样"></textarea>
 <div class="thumbs" id="thumbs"></div>
 <div class="row"><label class="btn ghost" for="mfile">🖼️ 图片</label><input type="file" id="mfile" accept="image/*" multiple hidden>
 <button type="button" class="btn" onclick="publish()">发布动态</button></div></div></div>
 <div class="feed" id="feed"></div></div></section>
 </main>
-<footer>😴 小林的 bro 小站 · 夸张，但不恐怖 · bro 今天也要赶早八</footer>
-<nav aria-label="主导航"><span class="pill" id="navpill"></span>
-<button type="button" class="on" data-t="home" aria-current="page" onclick="go('home')"><span class="ic">🏠</span>首页</button>
-<button type="button" data-t="posts" onclick="go('posts')"><span class="ic">📝</span>文章</button>
-<button type="button" data-t="series" onclick="go('series')"><span class="ic">🎬</span>系列</button>
-<button type="button" data-t="moments" onclick="go('moments')"><span class="ic">🌈</span>动态</button>
-<button type="button" data-t="about" onclick="go('about')"><span class="ic">🙋</span>关于</button>
-<div class="rail-extra"><button type="button" class="rail-ep" onclick="openPlayer(this)">🎬 最新一集<br><b>EP.01 · bro 赶早八</b><span>点开就能看，17 秒</span></button><p>😴 小林的 bro 小站<br>夸张，但不恐怖<br>bulin.loc.cc</p></div>
+<footer>小林的 bro 小站<span> · </span>夸张，但不恐怖</footer></footer>
+<nav aria-label="主导航"><div class="rail-brand"><span class="bro-sprite"></span><div><strong>bro 小站</strong><p>夸张，但不恐怖</p></div></div>
+<button type="button" class="on" data-t="home" aria-current="page" onclick="go('home')"><span class="ic"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 10 12 3l9 7v9q0 2-2 2h-4v-7H9v7H5q-2 0-2-2Z"/></svg></span>首页</button>
+<button type="button" data-t="posts" onclick="go('posts')"><span class="ic"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h9l5 5v11q0 2-2 2H6q-2 0-2-2V5q0-2 2-2Z"/><path d="M14 3v6h6M8 12h8m-8 4h5"/></svg></span>文章</button>
+<button type="button" data-t="series" onclick="go('series')"><span class="ic"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M2 7 1.5 4 20 1l.5 3M6 7l3-4m4 3 3-4M10 11l5 3-5 3Z"/></svg></span>系列</button>
+<button type="button" data-t="moments" onclick="go('moments')"><span class="ic"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 16c-4-11 11-17 16-8 5.5 9-5.2 15-12 12l-5 1Z"/><path d="M7 12h.1m4.7 0h.1m4.7 0h.1" stroke-width="3"/></svg></span>动态</button>
+<button type="button" data-t="about" onclick="go('about')"><span class="ic"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4.4"/><path d="M4 21c0-8.5 16-8.5 16 0"/></svg></span>关于</button>
+<div class="rail-extra"><button type="button" class="rail-ep" onclick="openPlayer(this)"><img width="320" height="200" alt="" src="media/cover-1.svg"><span><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 4c0-1 .8-1.4 1.8-.9l12.5 7.8q1.4 1.1 0 2.2L7.8 20.9C6.8 21.4 6 21 6 20Z" fill="currentColor" stroke-width="1"/></svg> EP.01 · 赶早八</span></button></div>
 </nav>
 </div>
-<div class="reader" id="reader" onclick="if(event.target===this)closeR()"><div class="sheet"><div class="bar"><b>📝 文章</b><span><button type="button" class="x" aria-label="复制文章链接" onclick="shareArticle()">🔗</button> <button type="button" class="x" aria-label="关闭" onclick="closeR()">✕</button></span></div><div class="body" id="rbody"></div></div></div>
-<div class="reader" id="player" onclick="if(event.target===this)closePlayer()"><div class="sheet player-sheet" role="dialog" aria-modal="true" aria-label="bro 赶早八 动画短片"><div class="bar"><b>EP.01 · bro 赶早八</b><button type="button" class="x" aria-label="关闭播放器" onclick="closePlayer()">✕</button></div><div class="player-body"><video id="ep-video" controls playsinline preload="metadata" src="media/ep01.mp4" onerror="playerErr()"></video><p class="player-err" id="player-err" hidden>哎呀，视频睡着了，刷新一下再点我 😴</p></div></div></div>
-<div class="reader" id="auth" onclick="if(event.target===this)closeAuth()"><div class="sheet"><div class="bar"><b>👋 bro 账号</b><button type="button" class="x" onclick="closeAuth()">✕</button></div><div class="body">
+<div class="reader" id="reader" onclick="if(event.target===this)closeR()"><div class="sheet" role="dialog" aria-modal="true" aria-label="阅读文章"><div class="bar"><b><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2ZM12 6v15"/></svg> 创作手记</b><span><button type="button" class="x" aria-label="复制文章链接" onclick="shareArticle()"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9.5 13a5 5 0 0 1 1-5L14 4a4.5 4.5 0 0 1 6.4 6.4L18 13M14.5 11a5 5 0 0 1-1 5L10 20a4.5 4.5 0 0 1-6.4-6.4L6 11"/></svg></button> <button type="button" class="x" aria-label="关闭文章" onclick="closeR()"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></span></div><div class="body prose" id="rbody" tabindex="0"></div></div></div>
+<div class="reader" id="player" onclick="if(event.target===this)closePlayer()"><div class="sheet player-sheet" role="dialog" aria-modal="true" aria-label="bro 赶早八 动画短片"><div class="bar"><b>EP.01 · bro 赶早八</b><span><button type="button" class="x" aria-label="复制本集链接" onclick="shareEpisode()"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9.5 13a5 5 0 0 1 1-5L14 4a4.5 4.5 0 0 1 6.4 6.4L18 13M14.5 11a5 5 0 0 1-1 5L10 20a4.5 4.5 0 0 1-6.4-6.4L6 11"/></svg></button> <button type="button" class="x" aria-label="关闭播放器" onclick="closePlayer()"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></span></div><div class="player-body"><video id="ep-video" aria-label="bro 赶早八，17 秒动画" controls playsinline preload="none" src="media/ep01.mp4" onerror="playerErr()"></video><p class="player-err" id="player-err" hidden>视频加载失败。<a href="media/ep01.mp4">打开视频文件</a></p></div><div class="episode-actions"><button type="button" onclick="read('a1')"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2ZM12 6v15"/></svg>制作手记</button><a href="prompts.html?kind=bro&amp;q=赶早八"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 17C9 14 5 13 5 9a7 7 0 0 1 14 0c0 4-4 5-4 8Zm1 4h4m-2-4v-6L9.8 9m2.2 2 2.2-2"/></svg>本集提示词</a></div></div></div>
+<div class="reader" id="auth" onclick="if(event.target===this)closeAuth()"><div class="sheet" role="dialog" aria-modal="true" aria-label="bro 账号"><div class="bar"><b>bro 账号</b><button type="button" class="x" aria-label="关闭登录" onclick="closeAuth()"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="body">
 <div class="auth-tabs"><button type="button" id="tab-login" onclick="authTab('login')">登录</button><button type="button" id="tab-signup" onclick="authTab('signup')">注册</button></div>
 <form class="auth-form" id="auth-form" onsubmit="return submitAuth(event)">
 <div id="row-nick"><label for="au-nick">昵称</label><input type="text" id="au-nick" maxlength="12" autocomplete="nickname" placeholder="比如：赶早八的 bro"></div>
@@ -450,332 +67,20 @@ nav .pill{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 2px rgba(3
 <button type="submit" class="btn auth-submit" id="au-submit">登录</button>
 <div class="auth-links"><button type="button" onclick="forgotPass()">忘记密码？</button><button type="button" id="au-switch" onclick="authTab(authMode==='login'?'signup':'login')">没有账号，去注册</button></div>
 </form></div></div></div>
-<div class="viewer" id="viewer"><button type="button" class="vbtn" id="vprev" aria-label="上一张" onclick="stepImg(-1)">‹</button><img id="vimg" alt="动态图片" src="data:,"><button type="button" class="vbtn" id="vnext" aria-label="下一张" onclick="stepImg(1)">›</button><div class="vcount" id="vcount"></div><button type="button" class="vclose" aria-label="关闭图片" onclick="closeViewer()">✕</button></div><div class="toast" id="toast"></div><script>
-const A={a1:{t:'bro 赶早八是怎么做出来的',m:'2026-12-16 · 制作过程',b:'<p>起点是一条抖音视频《bro在学校犯困belike》：白色小人被木板状「眼皮」压垮，下课铃一响瞬间复活。</p><h3>配方</h3><p>一个角色 + 一个拟人化道具 + 一个声音触发。纯色背景、粗黑描边、标签常驻。</p><h3>迭代七版</h3><p>代码手绘差劲、夸张变恐怖、太可爱不像原片……最后 v7：闹钟贴脸、被窝压扁，手机弹「点名了」瞬间弹起狂奔。</p><h3>学到的</h3><p>提示词结构化，负面约束写死 no horror、no monster。夸张≠恐怖。</p>'},a2:{t:'我的提示词库使用指南',m:'2026-12-15 · 提示词',b:'<p>开源库 awesome-muse-prompts 做成可搜索空间「Muse 提示词库」，117 条。</p><h3>怎么用</h3><p>先搜同类结构，再套自己的主体：身份锁定 + 场景灯光 + 镜头参数 + 分秒动作 + 禁止项。新提示词都会直接加进库里。</p>'},a3:{t:'0 元拿下 bulin.loc.cc 全记录',m:'2026-12-16 · 建站',b:'<p>Yunamo 每月 16 号免费码，本月 FREEDEC2026。GitHub 登录，选了 bulin，结算实付 0，期限一年。</p><h3>顺手建站</h3><p>腾讯云 EdgeOne 免费托管 + DNS 指过去，就是你现在看的这个小站。免费二级域名别压重要业务，个人小站绰绰有余。</p>'}};
-let curPost=null;
-const TABS=['home','posts','series','moments','about'];
-let curTab='home';
-const TAB_TITLES={home:'小林的 bro 小站',posts:'文章 · 小林的 bro 小站',series:'bro 系列 · 小林的 bro 小站',moments:'动态 · 小林的 bro 小站',about:'关于小林 · 小林的 bro 小站'};
-function go(t,push){if(!TABS.includes(t))t='home';curTab=t;if(!curPost)document.title=TAB_TITLES[t];document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));document.querySelectorAll('nav button').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});const i=TABS.indexOf(t);document.getElementById('navpill').style.transform=window.matchMedia('(min-width:1024px)').matches?('translateY('+(i*60)+'px)'):('translateX(calc('+(i*100)+'% + '+(i*4)+'px))');if(push!==false&&location.hash!=='#'+t)history.pushState(null,'','#'+t);const p=document.getElementById('p-'+t);if(p)p.scrollTop=0}
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h.startsWith('post-'))read(h.slice(5),false);else{if(document.getElementById('reader').classList.contains('on'))closeR(true);go(h,false)}});
-let rsz;window.addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>go(curTab,false),120)});
-if(location.hash.startsWith('#post-'))read(location.hash.slice(6),false);else if(location.hash)go(location.hash.slice(1),false);
-const POST_URL={a1:'post-zaoba.html',a2:'post-prompts.html',a3:'post-domain.html'};
-function read(k,push){const a=A[k];if(!a)return;if(curTab!=='posts')go('posts',false);curPost=k;document.title=a.t+' · 小林的 bro 小站';document.getElementById('rbody').innerHTML='<h2>'+a.t+'</h2><div class="meta">'+a.m+'</div>'+a.b;document.getElementById('reader').classList.add('on');if(push!==false&&location.hash!=='#post-'+k)history.pushState(null,'','#post-'+k)}
-async function shareArticle(){if(!curPost)return;const u='https://bulin.loc.cc/'+POST_URL[curPost];if(navigator.share){try{await navigator.share({title:A[curPost].t,url:u})}catch(e){}}else{await navigator.clipboard.writeText(u);toast('文章链接已复制，去分享吧')}}
-function closeR(fromHash){document.getElementById('reader').classList.remove('on');curPost=null;document.title=TAB_TITLES[curTab]||'小林的 bro 小站';if(!fromHash&&location.hash.startsWith('#post-'))history.pushState(null,'','#posts')}
-let playerFrom=null;
-function openPlayer(el){playerFrom=el||null;document.getElementById('player-err').hidden=true;document.getElementById('player').classList.add('on');const v=document.getElementById('ep-video');v.currentTime=0;const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}
-function closePlayer(){const v=document.getElementById('ep-video');v.pause();document.getElementById('player').classList.remove('on');if(playerFrom&&playerFrom.focus)playerFrom.focus()}
-function playerErr(){document.getElementById('player-err').hidden=false}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('player').classList.contains('on'))closePlayer()});
-
-const bro=document.getElementById('bro');let broClicks=[];
-bro.addEventListener('click',e=>{const now=Date.now();broClicks=broClicks.filter(t=>now-t<2500);broClicks.push(now);const egg=broClicks.length>=5;if(egg){broClicks=[];document.getElementById('bubble').textContent='bro 被你点醒啦！！🎉'}bro.classList.remove('squash');void bro.offsetWidth;bro.classList.add('squash');
-const colors=['#22d3ee','#f472b6','#a78bfa','#34d399','#facc15'];
-for(let i=0;i<(egg?90:22);i++){const c=document.createElement('div');c.className='confetti';c.style.background=colors[i%5];const r=bro.getBoundingClientRect();c.style.left=(e.clientX||r.left+r.width/2)+'px';c.style.top=(e.clientY||r.top+r.height/2)+'px';document.body.appendChild(c);
-const ang=Math.random()*Math.PI*2,dist=(egg?130:70)+Math.random()*(egg?190:110);
-c.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist+90}px) rotate(${Math.random()*540-270}deg)`,opacity:0}],{duration:750+Math.random()*350,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>c.remove();}});
-
-function toggleComposer(){const b=document.getElementById('cbody');const opening=getComputedStyle(b).display==='none';if(opening&&needLogin())return;b.style.display=opening?'block':'none';if(opening)document.getElementById('mtext').focus()}
-
-document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){e.target.style.display='none'}},true);
-
-const SB2='https://apbccntxefduchvnivsz.supabase.co',K2='sb_publishable_HhUW1sFigSVcepsQ5z41Yw_dChsAIbE',H2={apikey:K2,Authorization:'Bearer '+K2,'Content-Type':'application/json'};function esc2(t){return (t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}function vid(){let v=localStorage.getItem('visitorId');if(!v){v='v'+Math.random().toString(36).slice(2);localStorage.setItem('visitorId',v)}return v}
-async function loadGuest(){try{const r=await fetch(SB2+'/rest/v1/guestbook?select=name,text,created_at&order=created_at.desc&limit=30',{headers:H2});const d=await r.json();
- document.getElementById('g-list').innerHTML=d.length?d.map(g=>'<div style="padding:8px 0;border-top:1px dashed #e3d5b8"><b>'+esc2(g.name)+'</b> <span style="color:#7a6f57;font-size:12px">'+new Date(g.created_at).toLocaleDateString()+'</span><br>'+esc2(g.text)+'</div>').join(''):'<p>还没人留言，你来当第一个 😴</p>'}catch(e){document.getElementById('g-list').innerHTML='<p>留言墙打盹了，稍后再来</p>'}}
-async function postGuest(){if(needLogin())return;const name=document.getElementById('g-name').value.trim()||'访客';const text=document.getElementById('g-text').value.trim();if(!text){toast('写点什么吧');return}
- const r=await fetch(SB2+'/rest/v1/rpc/add_guest',{method:'POST',headers:H2,body:JSON.stringify({p_name:name,p_text:text,p_visitor:vid()})});
- const d=await r.json().catch(()=>null);if(d==='rate'){toast('留太快啦，等一会儿');return}document.getElementById('g-text').value='';toast('留言成功 🎉');loadGuest()}
-async function visitCount(){try{const r=await fetch(SB2+'/rest/v1/rpc/bump_visit',{method:'POST',headers:H2,body:JSON.stringify({p_visitor:vid()})});const n=await r.json();
- document.getElementById('visit-count').textContent='👀 已有 '+n+' 位朋友来过小站'}catch(e){}}
-loadGuest();visitCount();
-// stars
-const st=document.getElementById('stars');for(let i=0;i<70;i++){const d=document.createElement('div');d.className='star';const z=Math.random()*2.4+1;d.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${z}px;height:${z}px;animation-delay:${Math.random()*2.6}s`;st.appendChild(d)}
-// bubble lines
-const lines=['bro 上线啦！','今天也要赶早八','夸张，但不恐怖','点我有彩带哦','23:59 截止？！','被窝：回来吧你'];let li=0;
-setInterval(()=>{li=(li+1)%lines.length;document.getElementById('bubble').textContent=lines[li]},4000);
-// toast/share/search
-function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
-async function shareSite(){const u='https://bulin.loc.cc';if(navigator.share){try{await navigator.share({title:'小林的 bro 小站',url:u})}catch(e){}}else{await navigator.clipboard.writeText(u);toast('网址已复制，去分享吧')}}
-function filterPosts(q){let n=0;document.querySelectorAll('#plist .post').forEach(p=>{const hit=p.textContent.includes(q);p.style.display=hit?'':'none';if(hit)n++});
- let e=document.getElementById('noResult');if(!e){e=document.createElement('div');e.id='noResult';e.className='empty glass';document.getElementById('plist').appendChild(e)}
- e.style.display=n?'none':'block';e.innerHTML='没找到这篇，换个关键词试试 😴<br><button type="button" class="btn" style="margin-top:10px" onclick="document.getElementById(\'q\').value=\'\';filterPosts(\'\')">清空搜索</button>'}
-// moments (Supabase cloud, whole web)
-const SB='https://apbccntxefduchvnivsz.supabase.co',KEY='sb_publishable_HhUW1sFigSVcepsQ5z41Yw_dChsAIbE';
-const H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
-let picked=[],feedLimit=10,likedSet=new Set(JSON.parse(localStorage.getItem('liked')||'[]'));let visitorId=localStorage.getItem('visitorId');if(!visitorId){visitorId='v'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('visitorId',visitorId)}
-document.getElementById('mfile').addEventListener('change',async e=>{
- for(const f of [...e.target.files].slice(0,9-picked.length)){const d=await shrink(f);if(d)picked.push(d)}
- e.target.value='';showThumbs()});
-function shrink(f){return new Promise(res=>{const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{const c=document.createElement('canvas');const k=Math.min(1,900/Math.max(img.width,img.height));c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.82))};img.onerror=()=>{URL.revokeObjectURL(url);res('')};img.src=url})}
-function showThumbs(){document.getElementById('thumbs').innerHTML=picked.map(s=>`<img src="${s}">`).join('')}
-function needLogin(){try{const ss=JSON.parse(localStorage.getItem('bro_session')||'null');if(ss&&ss.user)return false}catch(e){}toast('登录后才能互动，有自己的昵称，换手机也不丢 😴');openAuth('login');return true}
-async function publish(){if(needLogin())return;if(window._publishing)return;window._publishing=true;setTimeout(()=>window._publishing=false,3000);const t=document.getElementById('mtext').value.trim();if(!t&&!picked.length){toast('写点什么或选张图吧');return}
- toast('发布中…');const token=Math.random().toString(36).slice(2)+Date.now().toString(36);const m={id:Date.now(),text:t,imgs:picked,likes:0,owner_token:token};myTokens[m.id]=token;localStorage.setItem('myTokens',JSON.stringify(myTokens));picked=[];showThumbs();document.getElementById('mtext').value='';
- const r=await fetch(SB+'/rest/v1/rpc/publish_moment',{method:'POST',headers:H,body:JSON.stringify({mid:m.id,mtext:m.text,mimgs:m.imgs,mtoken:token,mvisitor:visitorId})});
- const res=await r.json().catch(()=>null);if(res==='ok'){renderFeed();toast('动态发布啦 🎉')}else if(res==='rate')toast('发太快啦，1 分钟后再发');else toast('发布失败，再试一次')}
-async function renderFeed(){const feed=document.getElementById('feed');
- try{const r=await fetch(SB+'/rest/v1/moments?select=id,text,imgs,likes,created_at&order=id.desc&limit='+feedLimit+'',{headers:H});const out=await r.json();
- feed.innerHTML=(out.length?out.map(m=>`
- <div class="moment glass"><div class="who"><div class="ava">😴</div><div><b>小林</b><div class="time">${new Date(m.id).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</div></div></div>
- ${m.text?`<div class="txt">${m.text.replace(/</g,'&lt;')}</div>`:''}
- ${m.imgs&&m.imgs.length?`<div class="imgs ${m.imgs.length===1?'one':''}">${m.imgs.map(s=>`<img src="${s}" loading="lazy" decoding="async" alt="${esc2((m.author||'小林')+'的动态配图'+(m.text?'：'+m.text.slice(0,40):'')).replace(/"/g,'&quot;')}" onclick="openGallery(this)">`).join('')}</div>`:''}
- <div class="ops"><button type="button" class="${likedSet.has(m.id)?'liked':''}" onclick="like(${m.id},${m.likes||0})">${likedSet.has(m.id)?'❤️':'🤍'} ${m.likes||''}</button><button type="button" onclick="toggleComments(${m.id})">💬 评论</button>${myTokens[m.id]?`<button type="button" onclick="delMoment(${m.id})">🗑️ 删除</button>`:``}</div>
-<div class="comments" id="c-${m.id}"><div id="cl-${m.id}"></div><div class="crow"><input id="cn-${m.id}" maxlength="12" placeholder="昵称" value="${escAttr(accountName())}"><input id="ct-${m.id}" maxlength="200" placeholder="说点什么…"><button type="button" class="btn" onclick="addComment(${m.id})">发送</button></div></div></div>`).join('')
- :'<div class="empty glass">还没有动态，发第一条吧 🌈</div>')+(out.length>=feedLimit?'<button type="button" class="btn ghost more" onclick="loadMore()">加载更多</button>':'')}catch(e){feed.innerHTML='<div class="empty glass">bro 正在优化中，马上回来 😴<br><button type="button" class="btn" style="margin-top:10px" onclick="renderFeed()">再试一次</button></div>'}}
-async function like(id,n){if(needLogin())return;const on=likedSet.has(id);on?likedSet.delete(id):likedSet.add(id);localStorage.setItem('liked',JSON.stringify([...likedSet]));
- await fetch(SB+'/rest/v1/rpc/toggle_like',{method:'POST',headers:H,body:JSON.stringify({mid:id,mvisitor:visitorId})});renderFeed()}
-function viewImg(src){document.getElementById('vimg').src=src;document.getElementById('viewer').classList.add('on')}
-
-let gallery=[],gIdx=0;
-function openGallery(el){const box=el.closest('.imgs');gallery=[...box.querySelectorAll('img')].map(i=>({src:i.src,alt:i.alt}));gIdx=gallery.findIndex(g=>g.src===el.src);showImg();document.getElementById('viewer').classList.add('on')}
-function showImg(){const v=document.getElementById('vimg');v.src=gallery[gIdx].src;v.alt=gallery[gIdx].alt||'动态图片';document.getElementById('vcount').textContent=(gIdx+1)+' / '+gallery.length;
- document.getElementById('vprev').style.display=gallery.length>1?'':'none';document.getElementById('vnext').style.display=gallery.length>1?'':'none'}
-function stepImg(d){gIdx=(gIdx+d+gallery.length)%gallery.length;showImg()}
-function closeViewer(){document.getElementById('viewer').classList.remove('on')}
-let touchX=null;
-document.getElementById('viewer').addEventListener('touchstart',e=>{touchX=e.touches[0].clientX},{passive:true});
-document.getElementById('viewer').addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;
- if(Math.abs(dx)>45)stepImg(dx<0?1:-1);touchX=null},{passive:true});
-document.addEventListener('keydown',e=>{if(!document.getElementById('viewer').classList.contains('on'))return;
- if(e.key==='ArrowRight')stepImg(1);if(e.key==='ArrowLeft')stepImg(-1);if(e.key==='Escape')closeViewer()});
-// own-moment delete via owner token
-let myTokens=JSON.parse(localStorage.getItem('myTokens')||'{}');
-async function delMoment(id){if(!confirm('删掉这条动态？'))return;
- const r=await fetch(SB+'/rest/v1/rpc/delete_moment',{method:'POST',headers:H,body:JSON.stringify({mid:id,token:myTokens[id]||''})});
- const ok=await r.json().catch(()=>false);
- if(ok){delete myTokens[id];localStorage.setItem('myTokens',JSON.stringify(myTokens));renderFeed();toast('已删除')}else toast('删除失败')}
-// load more
-async function loadMore(){feedLimit+=10;await renderFeed()}
-renderFeed();
-async function toggleComments(id){const box=document.getElementById('c-'+id);box.classList.toggle('on');if(box.classList.contains('on'))loadComments(id)}
-async function loadComments(id){const el=document.getElementById('cl-'+id);el.innerHTML='<div class="comment">加载中…</div>';
- try{const r=await fetch(SB+'/rest/v1/comments?moment_id=eq.'+id+'&select=id,moment_id,name,text,created_at&order=id.asc&limit=50',{headers:H});const cs=await r.json();
- el.innerHTML=cs.length?cs.map(c=>'<div class="comment"><b>'+c.name.replace(/</g,'&lt;')+'</b>：'+c.text.replace(/</g,'&lt;')+'</div>').join(''):'<div class="comment">还没有评论，抢沙发</div>'}catch(e){el.innerHTML='<div class="comment">评论加载失败</div>'}}
-async function addComment(id){if(needLogin())return;if(window['_c'+id])return;window['_c'+id]=true;setTimeout(()=>window['_c'+id]=false,2000);const name=document.getElementById('cn-'+id).value.trim()||'访客';localStorage.setItem('nick',name);const text=document.getElementById('ct-'+id).value.trim();
- if(!text){toast('写点什么吧');return}
- const r=await fetch(SB+'/rest/v1/rpc/add_comment',{method:'POST',headers:H,body:JSON.stringify({cid:Date.now(),mid:id,cname:name,ctext:text,cvisitor:visitorId})});
- const res=await r.json().catch(()=>null);if(res==='ok'){document.getElementById('ct-'+id).value='';loadComments(id);toast('评论成功')}else if(res==='rate')toast('评太快啦，30 秒后再评');else toast('评论失败，再试一次')}
-
-// ---- account (Supabase Auth, email + password) ----
-let session=null;try{session=JSON.parse(localStorage.getItem('bro_session')||'null')}catch(e){}
-let authMode='login';
-function escAttr(t){return (t||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
-function accountName(){if(session&&session.user){const u=session.user;return (u.user_metadata&&u.user_metadata.nickname)||(u.email||'').split('@')[0]}return localStorage.getItem('nick')||''}
-function saveSession(d){if(d&&d.access_token){session={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at||(Math.floor(Date.now()/1000)+(d.expires_in||3600)),user:d.user};localStorage.setItem('bro_session',JSON.stringify(session))}renderAccount()}
-function clearSession(){session=null;localStorage.removeItem('bro_session');renderAccount()}
-function renderAccount(){const n=document.getElementById('acc-name'),sub=document.getElementById('acc-sub'),btn=document.getElementById('acc-btn'),ava=document.getElementById('acc-ava'),head=document.getElementById('head-acc');if(head)head.textContent=(session&&session.user)?('🎉 '+accountName()):'👋 登录';const ct=document.getElementById('ctoggle');if(ct)ct.textContent=(session&&session.user)?'＋ 发动态':'＋ 发动态（需登录）';if(!n)return;
- if(session&&session.user){n.textContent=accountName();sub.textContent=session.user.email||'';ava.textContent='🎉';btn.textContent='退出登录';btn.onclick=logout}
- else{n.textContent='还没登录';sub.textContent='登录后有自己的昵称，换手机也不丢';ava.textContent='😴';btn.textContent='登录 / 注册';btn.onclick=()=>openAuth('login')}}
-async function authFetch(path,opts){const r=await fetch(SB+path,Object.assign({headers:{apikey:KEY,'Content-Type':'application/json'}},opts||{}));const d=await r.json().catch(()=>null);return{r,d}}
-function authErr(d){const m=((d&&(d.msg||d.message||d.error_description||d.error))||'').toLowerCase();
- if(m.includes('already registered')||m.includes('already exists'))return '这个邮箱已经注册过啦，直接登录吧';
- if(m.includes('invalid login')||m.includes('invalid credentials'))return '邮箱或密码不对，再检查一下';
- if(m.includes('email not confirmed'))return '邮箱还没确认，去邮箱点一下确认链接再登录';
- if(m.includes('password'))return '密码太弱，至少 6 位，换个长一点的';
- if(m.includes('rate')||m.includes('too many'))return '操作太频繁啦，等一分钟再试';
- if(m.includes('invalid email')||m.includes('unable to validate'))return '邮箱格式好像不对';
- return '没成功，再试一次（'+((d&&(d.msg||d.message))||'网络问题')+'）'}
-function headAcc(){if(session&&session.user)go('about');else openAuth('login')}
-function openAuth(mode){document.getElementById('auth').classList.add('on');authTab(mode||'login')}
-function closeAuth(){document.getElementById('auth').classList.remove('on')}
-function authTab(mode){authMode=mode;document.getElementById('tab-login').classList.toggle('on',mode==='login');document.getElementById('tab-signup').classList.toggle('on',mode==='signup');
- document.getElementById('row-nick').style.display=mode==='signup'?'block':'none';
- document.getElementById('au-submit').textContent=mode==='signup'?'注册并登录':'登录';
- document.getElementById('au-switch').textContent=mode==='signup'?'已有账号，去登录':'没有账号，去注册';
- document.getElementById('au-pass').autocomplete=mode==='signup'?'new-password':'current-password';
- const msg=document.getElementById('au-msg');msg.textContent='';msg.className='auth-msg'}
-async function submitAuth(e){e.preventDefault();const email=document.getElementById('au-email').value.trim(),pass=document.getElementById('au-pass').value,nick=document.getElementById('au-nick').value.trim();
- const msg=document.getElementById('au-msg'),btn=document.getElementById('au-submit');msg.className='auth-msg';
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='邮箱格式好像不对';return false}
- if(pass.length<6){msg.textContent='密码至少 6 位';return false}
- btn.disabled=true;btn.textContent='bro 努力中…';
- try{
-  if(authMode==='signup'){const{r,d}=await authFetch('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:email,password:pass,data:{nickname:nick||email.split('@')[0]}})});
-   if(!r.ok){msg.textContent=authErr(d)}
-   else if(d&&d.access_token){saveSession(d);closeAuth();toast('注册成功，欢迎 '+(nick||'')+' 🎉');renderFeed()}
-   else{msg.className='auth-msg ok';msg.textContent='注册成功！去邮箱点确认链接，然后回来登录（没看到就翻翻垃圾邮件）';authTab('login')}}
-  else{const{r,d}=await authFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:email,password:pass})});
-   if(!r.ok){msg.textContent=authErr(d)}
-   else{saveSession(d);closeAuth();toast('登录成功，欢迎回来 '+accountName()+' 🎉');renderFeed()}}
- }catch(err){msg.textContent='网络连不上云端，等会儿再试'}
- btn.disabled=false;btn.textContent=authMode==='signup'?'注册并登录':'登录';return false}
-async function forgotPass(){const email=document.getElementById('au-email').value.trim();const msg=document.getElementById('au-msg');
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.className='auth-msg';msg.textContent='先在上面填你的邮箱，再点忘记密码';return}
- const{r,d}=await authFetch('/auth/v1/recover',{method:'POST',body:JSON.stringify({email:email})});
- msg.className='auth-msg '+(r.ok?'ok':'');msg.textContent=r.ok?'如果这个邮箱注册过，重置邮件已经发啦，去邮箱点链接设新密码。没收到？可能是还没注册，点右下「去注册」就行 😴':'没发成功，'+authErr(d)}
-async function logout(){if(!confirm('退出登录？'))return;
- try{await fetch(SB+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+(session?session.access_token:'')}})}catch(e){}
- clearSession();toast('已退出，bro 等你回来');renderFeed()}
-async function refreshSession(){if(!session)return;
- if(session.expires_at&&session.expires_at>Math.floor(Date.now()/1000)+60){renderAccount();return}
- try{const{r,d}=await authFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:session.refresh_token})});
-  if(r.ok&&d&&d.access_token)saveSession(d);else clearSession()}catch(e){renderAccount()}}
-// email confirm / recovery links land with #access_token=...
-(function(){const h=location.hash;if(h.includes('access_token=')){const q=new URLSearchParams(h.slice(1));
- const tok=q.get('access_token'),type=q.get('type');
- fetch(SB+'/auth/v1/user',{headers:{apikey:KEY,Authorization:'Bearer '+tok}}).then(r=>r.json()).then(u=>{
-  saveSession({access_token:tok,refresh_token:q.get('refresh_token'),expires_in:+q.get('expires_in')||3600,user:u});
-  history.replaceState(null,'','#about');go('about',false);
-  toast(type==='recovery'?'已登录，记得在账号里改密码':'邮箱确认成功，已自动登录 🎉')}).catch(()=>{})}})();
-renderAccount();refreshSession();
-
-/* 顶部滑动显隐:面板/动态流滚动驱动,passive+rAF合并 */
-(function(){
- const app=document.querySelector('.app'),head=document.querySelector('header');
- if(!app||!head)return;
- function measure(){if(!app.classList.contains('head-hide'))app.style.setProperty('--hh',head.offsetHeight+'px')}
- measure();addEventListener('resize',measure);
- const last=new WeakMap();let ticking=false,pending=null;
- document.addEventListener('scroll',e=>{
-  const t=e.target;if(!t||typeof t.scrollTop!=='number')return;
-  if(t.closest&&t.closest('.reader,.viewer,.auth'))return;
-  pending=t;
-  if(ticking)return;ticking=true;
-  requestAnimationFrame(()=>{
-   ticking=false;const el=pending;if(!el)return;
-   const y=el.scrollTop,prev=last.get(el)||0,dy=y-prev;
-   last.set(el,y);
-   if(y<40)app.classList.remove('head-hide');
-   else if(dy>6&&y>90)app.classList.add('head-hide');
-   else if(dy<-6)app.classList.remove('head-hide');
-  });
- },{passive:true,capture:true});
-})();
-
-/* 滚动进度+回到顶部:监听面板/动态流滚动(capture),passive+rAF */
-(function(){
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const bar=document.createElement('div');bar.id='bro-progress';bar.setAttribute('aria-hidden','true');
- const btn=document.createElement('button');btn.id='bro-top';btn.type='button';btn.textContent='↑';btn.setAttribute('aria-label','回到顶部');
- document.body.append(bar,btn);
- let cur=null,ticking=false,pending=null;
- document.addEventListener('scroll',e=>{
-  const t=e.target;if(!t||typeof t.scrollTop!=='number')return;
-  if(t.closest&&t.closest('.reader,.viewer,.auth'))return;
-  pending=t;if(ticking)return;ticking=true;
-  requestAnimationFrame(()=>{ticking=false;const el=pending;if(!el)return;cur=el;
-   const max=el.scrollHeight-el.clientHeight,y=el.scrollTop;
-   bar.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
-   btn.classList.toggle('show',y>350);});
- },{passive:true,capture:true});
- btn.addEventListener('click',()=>{const el=cur||document.querySelector('.panel.on');if(el)el.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
-})();
-
-/* Liquid Glass:随滚动深度轻微调整导航模糊/透明度(passive+rAF,不拦截触摸) */
-(function(){
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- let ticking=false,pending=null,cur=0,target=0,raf=0;
- const apply=()=>{const r=document.documentElement.style;
-  r.setProperty('--glass-blur',(14+cur*8).toFixed(1)+'px');
-  r.setProperty('--glass-alpha',(.80-cur*.18).toFixed(3));};
- const tick=()=>{cur+=(target-cur)*.12;apply();
-  if(Math.abs(target-cur)>.01){raf=requestAnimationFrame(tick)}else{cur=target;apply();raf=0}};
- document.addEventListener('scroll',e=>{
-  const t=e.target;if(!t||typeof t.scrollTop!=='number')return;
-  if(t.closest&&t.closest('.reader,.viewer,.auth'))return;
-  pending=t;if(ticking)return;ticking=true;
-  requestAnimationFrame(()=>{ticking=false;if(!pending)return;
-   target=Math.min(1,pending.scrollTop/300);
-   if(!raf)raf=requestAnimationFrame(tick);});
- },{passive:true,capture:true});
-})();
-
-/* AI团子:悬浮可拖/聊天面板/状态;后端 Supabase Edge Function bro-chat,零密钥 */
-(function(){
- const pet=document.createElement('button');pet.id='bro-pet';pet.type='button';pet.setAttribute('aria-label','和 bro 团子聊天');
- pet.innerHTML='<span class="zzz">Zzz</span><span class="mark">?</span><svg viewBox="0 0 120 100" width="72" height="60" aria-hidden="true">'
- +'<g class="ears"><path d="M30 34 L22 8 L48 20 Z" fill="#2b2440" stroke="#252525" stroke-width="3" stroke-linejoin="round"/><path d="M90 34 L98 8 L72 20 Z" fill="#2b2440" stroke="#252525" stroke-width="3" stroke-linejoin="round"/><path d="M32 27 L28 16 L42 22 Z" fill="#ffd6e7"/><path d="M88 27 L92 16 L78 22 Z" fill="#ffd6e7"/><path d="M14 52 Q10 86 24 92 L30 60 Z" fill="#cfc4ec"/><path d="M106 52 Q110 86 96 92 L90 60 Z" fill="#cfc4ec"/></g>'
- +'<path d="M60 26 Q60 14 66 10" fill="none" stroke="#7a6aa8" stroke-width="3" stroke-linecap="round"/>'
- +'<path d="M66 4 C62 -2 52 2 56 9 C58 13 66 17 66 17 C66 17 74 13 76 9 C80 2 70 -2 66 4Z" fill="#ffb6c9" stroke="#e58bb0" stroke-width="2" transform="translate(0,2)"/>'
- +'<path d="M14 82 Q10 44 38 32 Q60 24 82 32 Q110 44 106 82 Q104 92 92 92 L28 92 Q16 92 14 82Z" fill="#fff7ec" stroke="#252525" stroke-width="3" stroke-linejoin="round"/>'
- +'<ellipse cx="42" cy="60" rx="7" ry="10" fill="#3b2d5c"/><circle cx="44" cy="56" r="2.6" fill="#fff"/>'
- +'<path d="M70 54 L82 60 L70 66" fill="none" stroke="#252525" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
- +'<ellipse cx="60" cy="74" rx="5" ry="6" fill="#ff8fab"/>'
- +'<ellipse cx="28" cy="72" rx="9" ry="6" fill="#ffb6c9" opacity=".9"/><ellipse cx="92" cy="72" rx="9" ry="6" fill="#ffb6c9" opacity=".9"/>'
- +'<ellipse cx="42" cy="94" rx="9" ry="4" fill="#fff7ec" stroke="#252525" stroke-width="2.5"/><ellipse cx="78" cy="94" rx="9" ry="4" fill="#fff7ec" stroke="#252525" stroke-width="2.5"/></svg>';
- const panel=document.createElement('div');panel.id='bro-chat';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','bro 团子聊天');
- panel.innerHTML='<div class="bc-head"><span>😴 bro 团子</span><button type="button" aria-label="关闭聊天">✕</button></div>'
- +'<div class="bc-msgs"></div><div class="bc-row"><input type="text" maxlength="500" placeholder="和 bro 聊聊…" aria-label="输入消息"><button type="button">发送</button></div>';
- document.body.append(pet,panel);
- const msgs=panel.querySelector('.bc-msgs'),input=panel.querySelector('input'),sendBtn=panel.querySelector('.bc-row button');
- const history=[];let greeted=false,sleepTimer=0;
- const wake=()=>{pet.classList.remove('sleep');clearTimeout(sleepTimer);sleepTimer=setTimeout(()=>pet.classList.add('sleep'),90000)};
- wake();
- const add=(who,text)=>{const d=document.createElement('div');d.className='bc-m '+who;d.textContent=text;msgs.append(d);msgs.scrollTop=msgs.scrollHeight;return d};
- const toggle=open=>{panel.classList.toggle('open',open);wake();
-  if(open&&!greeted){greeted=true;add('pet','bro 来啦！今天又被什么压扁了？跟我唠唠 😴')}
-  if(open)input.focus()};
- panel.querySelector('.bc-head button').addEventListener('click',()=>toggle(false));
- pet.addEventListener('dblclick',()=>{pet.classList.toggle('cat');add('pet',pet.classList.contains('cat')?'喵！猫耳彩蛋被你发现啦 🐱':'耳朵收起来啦，还是团子 bro')});
- /* 拖动(区分点击) */
- let drag=null,moved=false;
- pet.addEventListener('pointerdown',e=>{e.preventDefault();drag={x:e.clientX,y:e.clientY,r:pet.getBoundingClientRect()};moved=false;wake()});
- addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(Math.abs(dx)+Math.abs(dy)>5)moved=true;if(!moved)return;
-  pet.classList.add('dragging');
-  pet.style.left=Math.max(4,Math.min(innerWidth-68,drag.r.left+dx))+'px';
-  pet.style.top=Math.max(4,Math.min(innerHeight-68,drag.r.top+dy))+'px';
-  pet.style.right='auto';pet.style.bottom='auto'},{passive:false});
- addEventListener('pointerup',()=>{if(!drag)return;pet.classList.remove('dragging');
-  if(!moved)toggle(!panel.classList.contains('open'));drag=null});
- addEventListener('pointercancel',()=>{drag=null;pet.classList.remove('dragging')});
- const ERR={login_required:'先登录一下 bro 才跟你聊，点顶栏「登录」就行 👋',
-  rate_limited:'说太快啦，bro 喘口气，一分钟后再来 😮‍💨',daily_limit:'今天聊满啦，bro 要睡了，明天见 🌙',
-  ai_not_configured:'bro 的大脑还没接上，等小林填好 AI 接口就能聊啦 🔌',
-  ai_busy:'bro 脑子忙不过来了，等一下再试 🌀',ai_timeout:'bro 想太久睡着了，再发一次试试 😴'};
- async function send(){const text=input.value.trim();if(!text||sendBtn.disabled)return;wake();
-  if(!(typeof session!=='undefined'&&session&&session.user)){
-    add('me',text);input.value='';add('pet',ERR.login_required);if(typeof openAuth==='function')openAuth('login');return}
-  add('me',text);input.value='';history.push({role:'user',content:text});
-  sendBtn.disabled=true;pet.classList.add('think');
-  const bubble=add('pet','bro 思考中…');let reply='';
-  const fail=code=>{bubble.textContent=ERR[code]||'bro 出错啦，等下再试 🥲';
-    pet.classList.add('err');setTimeout(()=>pet.classList.remove('err'),450)};
-  try{const r=await fetch(SB+'/functions/v1/bro-chat',{method:'POST',
-    headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},
-    body:JSON.stringify({messages:history.slice(-12),stream:true})});
-   const ct=r.headers.get('content-type')||'';
-   if(r.ok&&ct.includes('text/event-stream')&&r.body&&r.body.getReader){
-     bubble.textContent='';const reader=r.body.getReader(),dec=new TextDecoder();let buf='';
-     for(;;){const{done,value}=await reader.read();if(done)break;
-       buf+=dec.decode(value,{stream:true});const lines=buf.split('\n');buf=lines.pop();
-       for(const line of lines){const m=line.trim();if(!m.startsWith('data:'))continue;
-         const data=m.slice(5).trim();if(data==='[DONE]')continue;
-         try{const d=JSON.parse(data);const delta=d.choices&&d.choices[0]&&d.choices[0].delta&&d.choices[0].delta.content;
-           if(delta){reply+=delta;bubble.textContent=reply;msgs.scrollTop=msgs.scrollHeight}}catch(e){}}}
-     if(!reply)fail('ai_empty');
-   }else{const d=await r.json().catch(()=>({}));
-     if(r.ok&&d.reply){reply=d.reply;bubble.textContent=reply}else fail(d.error)}
-   if(reply){history.push({role:'assistant',content:reply});
-     pet.classList.add('happy');setTimeout(()=>pet.classList.remove('happy'),600)}
-  }catch(e){fail('ai_error')}
-  pet.classList.remove('think');sendBtn.disabled=false;msgs.scrollTop=msgs.scrollHeight;input.focus()}
- sendBtn.addEventListener('click',send);
- input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-})();
-</script>
-<script>
-(function(){var eye=document.getElementById('au-eye'),pass=document.getElementById('au-pass');
- if(eye&&pass)eye.addEventListener('click',function(){pass.type=pass.type==='password'?'text':'password';eye.textContent=pass.type==='password'?'👁️':'🙈';pass.focus()});
- function inject(){var out=[].slice.call(document.querySelectorAll('button')).filter(function(b){return b.textContent.trim()==='退出登录'})[0];
-  if(!out||document.getElementById('au-chgpw'))return;
-  var wrap=document.createElement('div');wrap.id='au-chgpw';wrap.style.cssText='margin-top:10px;display:flex;gap:8px;flex-wrap:wrap';
-  wrap.innerHTML='<input id="au-newpass" type="password" placeholder="新密码（至少 6 位）" autocomplete="new-password" style="flex:1;min-width:160px;padding:10px 12px;border-radius:12px;border:2px solid #ead9ae;font:inherit">'
-   +'<button type="button" id="au-chgpw-btn" style="padding:10px 16px;border-radius:12px;border:0;background:#ffb020;font:inherit;font-weight:700;cursor:pointer">修改密码</button>'
-   +'<span id="au-chgpw-msg" style="width:100%;font-size:14px"></span>';
-  out.parentNode.insertBefore(wrap,out);
-  document.getElementById('au-chgpw-btn').addEventListener('click',async function(){
-   var np=document.getElementById('au-newpass').value,msg=document.getElementById('au-chgpw-msg');
-   if(!np||np.length<6){msg.textContent='新密码至少 6 位呀 bro 🥲';return}
-   if(!(typeof session!=='undefined'&&session&&session.access_token)){msg.textContent='先登录再改密码 👋';return}
-   msg.textContent='改着呢…';
-   try{var r=await fetch(SB+'/auth/v1/user',{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({password:np})});
-    msg.textContent=r.ok?'✅ 密码改好啦，下次用新密码登录':'没改成，再试一次 🥲';
-    if(r.ok)document.getElementById('au-newpass').value='';
-   }catch(e){msg.textContent='网络开小差了，再试一次 🥲'}})}
- new MutationObserver(inject).observe(document.body,{childList:true,subtree:true});inject();
-})();
-</script>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="动态图片"><button type="button" class="vbtn" id="vprev" aria-label="上一张" onclick="stepImg(-1)">‹</button><img id="vimg" alt="动态图片" src="data:,"><button type="button" class="vbtn" id="vnext" aria-label="下一张" onclick="stepImg(1)">›</button><div class="vcount" id="vcount"></div><button type="button" class="vclose" aria-label="关闭图片" onclick="closeViewer()">✕</button></div><div class="toast" role="status" id="toast"></div>
+<template id="story-a1" data-title="bro 赶早八是怎么做出来的" data-path="post-zaoba.html"><div class="meta">2026-12-16 · 制作过程</div><h2 class="article-title">bro 赶早八是怎么做出来的</h2>
+<p>起点是一条抖音视频《bro在学校犯困belike》：一个白色小人被木板状的「眼皮」一点点压垮，下课铃一响瞬间复活狂欢。18 秒，无台词，全靠形变和卡点。</p>
+<h3>拆出来的配方</h3><p>一个简单角色 + 一个拟人化道具 + 一个声音触发。纯色背景、大量留白、粗黑描边，标题和角色标签全程常驻，观众一秒看懂。</p>
+<h3>迭代了七版</h3><p>第一版代码手绘，很差劲。第二版夸张过头变恐怖。第三版太可爱太精致，和原片差太远。后面才慢慢摸准：粗糙极简涂鸦、挣扎递进、标签讲清故事。v7 完整版 17 秒：闹钟贴脸、被窝压扁关机，手机弹「点名了」瞬间弹起狂奔。</p>
+<h3>学到的</h3><p>提示词要结构化：主体 + 分段动作节拍 + 风格锁 + 负面约束。夸张≠恐怖，负面约束里写死 no horror、no monster、no sharp teeth。</p><div class="related"><a class="btn" href="#ep-01" onclick="openPlayer(this);return false"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 4c0-1 .8-1.4 1.8-.9l12.5 7.8q1.4 1.1 0 2.2L7.8 20.9C6.8 21.4 6 21 6 20Z" fill="currentColor" stroke-width="1"/></svg>播放《赶早八》</a><a class="btn ghost" href="prompts.html?kind=bro&amp;q=赶早八">本集提示词</a></div></template>
+<template id="story-a2" data-title="我的提示词库使用指南" data-path="post-prompts.html"><div class="meta">2026-12-15 · 提示词</div><h2 class="article-title">我的提示词库使用指南</h2><p>最初我把 awesome-muse-prompts 里的 106 条精选提示词和 11 条 bro 夸张动画提示词放在了一起。后来有了新点子，也会陆续加进来。部分提示词还提供英文版。</p>
+<h3>先找相近的镜头</h3><p>想做竖屏动画，先选「bro 动画」和「9:16」。试着搜「早八」，对比闹钟响起和听见点名时的动作。想找真人镜头，可以换成「视频」，搜「自拍」或「街头」。</p>
+<h3>把动作换成自己的</h3><p>打开全文，先看主体、场景灯光和镜头，再改每一拍的动作。比如把闹钟换成作业本，把「点名了」换成「还有一分钟」。最后再核对画幅和不想出现的元素。</p>
+<h3>下次接着用</h3><p>点书签可以收藏到当前浏览器。想在其他设备打开同一条，用详情里的「复制链接」。</p><div class="related"><a class="btn yellow" href="prompts.html"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 17C9 14 5 13 5 9a7 7 0 0 1 14 0c0 4-4 5-4 8Zm1 4h4m-2-4v-6L9.8 9m2.2 2 2.2-2"/></svg>打开提示词库</a><a class="btn ghost" href="prompts.html?kind=bro">bro 动画</a></div></template>
+<template id="story-a3" data-title="0 元拿下 bulin.loc.cc 全记录" data-path="post-domain.html"><div class="meta">2026-12-16 · 建站</div><h2 class="article-title">0 元拿下 bulin.loc.cc 全记录</h2>
+<p>在 X 上刷到：Yunamo 每月 16 号发免费码，可以 0 元注册一个二级域名。今天正好 16 号，本月码 FREEDEC2026。</p>
+<h3>过程</h3><p>用 GitHub 登录 Yunamo，查名字：xiaolin、bro、muse 都被注册了，最后选了 bulin。结算填优惠码，原价 100 NL 全抵，实付 0，期限一年。</p>
+<h3>顺手建了站</h3><p>域名到手立刻建站：把域名指向静态站点，就能通过 bulin.loc.cc 访问了。之后又升级成了博客版，能发文章了。</p>
+<p>这是个免费二级域名，适合我的个人小站。</p><div class="related"><a class="btn yellow" href="#series" onclick="go('series');return false"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M2 7 1.5 4 20 1l.5 3M6 7l3-4m4 3 3-4M10 11l5 3-5 3Z"/></svg>逛逛动画系列</a></div></template>
+<script src="ai/site.js"></script>
 </body></html>
