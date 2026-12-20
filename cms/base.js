@@ -107,4 +107,18 @@ window.BulinBase=[
    "duration": "15 秒"
   }
  }
+,
+ {
+  "kind": "episode",
+  "id": 6,
+  "data": {
+   "t": "一念神魔·巨蟹座",
+   "no": 6,
+   "summary": "月光女神沉入深海，血月下巨蟹女王定格",
+   "stage": "已上线",
+   "cover": "media/cover-cancer.jpg",
+   "src": "media/cancer.mp4",
+   "duration": "15 秒"
+  }
+ }
 ];
