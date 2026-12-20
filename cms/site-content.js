@@ -114,7 +114,7 @@ window.BulinContent=(()=>{
       document.title=curTab==='home'?title:tabs[curTab]+' · '+title;
     }
     if(rows.some(r=>r.kind==='article'))articles(rows.filter(r=>r.kind==='article'));
-    if(rows.some(r=>r.kind==='episode'))series(rows.filter(r=>r.kind==='episode'));
+    series(rows.filter(r=>r.kind==='episode'));
     if(/^#(ep-\d+|post-a\d+)$/.test(location.hash)&&!layer)route();
   }
   document.addEventListener('DOMContentLoaded',init);
