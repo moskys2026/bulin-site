@@ -4,7 +4,7 @@ window.BulinContent=(()=>{
   const $=s=>document.querySelector(s), node=(tag,cls,value)=>{
     const el=document.createElement(tag);el.className=cls;if(value!=null)el.textContent=value;return el;
   };
-  const paths=['','post-zaoba.html','post-prompts.html','post-domain.html'];
+  const paths=['','post-zaoba.html','post-prompts.html','post-domain.html','post-dongzhi.html'];
   const epNo=n=>String(n).padStart(2,'0');
   function article(el,d,single=false){
     const title=node(single?'h1':'h2','article-title',d.t);
