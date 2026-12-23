@@ -55,7 +55,7 @@ window.BulinContent=(()=>{
     $('#player .bar b').textContent=hdr;$('#player .sheet').setAttribute('aria-label',hdr);
     $('#player-err a').href=path;
     $('#player .episode-actions button').hidden=d.no!==1||!$('#story-a1');
-    $('#player .episode-actions a').href='prompts.html?kind=bro&q='+encodeURIComponent(d.t.replace(/^bro\s*/i,''));
+    $('#player .episode-actions a').href='prompts.html?q='+encodeURIComponent(d.t.replace(/^bro\s*/i,''));
     return {hash:'#ep-'+epNo(d.no),hdr};
   }
   function series(rows){
