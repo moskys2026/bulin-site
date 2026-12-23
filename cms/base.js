@@ -120,5 +120,18 @@ window.BulinBase=[
    "src": "media/cancer.mp4",
    "duration": "15 秒"
   }
+ } ,
+ {
+  "kind": "episode",
+  "id": 7,
+  "data": {
+   "t": "林小葵半身手势舞",
+   "no": 7,
+   "summary": "角色卡里的人走出来了。林小葵第一次跳舞，指镜头、托下巴、卡点收尾，15 秒一镜到底。提示词也放站上了，想复刻的自己拿。",
+   "stage": "已上线",
+   "cover": "media/cover-xiaokui.jpg",
+   "src": "media/xiaokui-dance.mp4",
+   "duration": "15 秒"
+  }
  }
 ];
