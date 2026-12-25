@@ -1,0 +1,262 @@
+'use strict';
+// No community requests until the corresponding panel is opened.
+let loadedGuest=false,loadedFeed=false,feedRun=0,guestRun=0,picked=[],preparing=false;
+const likes=readLocal('liked',[]);
+const likedSet=new Set(Array.isArray(likes)?likes:[]);
+const myTokens=readLocal('myTokens',{});
+const randomId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+const visitorId=(()=>{
+  try{
+    let v=localStorage.getItem('visitorId');
+    if(!v){v='v'+randomId();localStorage.setItem('visitorId',v)}
+    return v;
+  }catch{return 'v'+randomId()}
+})();
+const dom=(tag,cls,value)=>{
+  const el=document.createElement(tag);el.className=cls||'';
+  if(value!=null)el.textContent=value;
+  return el;
+};
+const actionButton=(text,icon)=>{
+  const b=dom('button','',text);b.type='button';
+  if(icon)b.prepend(byId(icon+'-icon').content.cloneNode(true));
+  return b;
+};
+function failure(target,message,retry){
+  const root=dom('div','empty glass'),b=actionButton('重新加载');b.className='btn ghost';b.onclick=retry;
+  root.append(dom('p','',message),b);target.replaceChildren(root);
+}
+async function api(path,body){
+  if(isDemo)return window.previewCommunity(path,body);
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),body?30000:13000);
+  try{
+    const response=await fetch(SB+'/rest/v1/'+path,{
+      method:body?'POST':'GET',headers:H,signal:ctrl.signal,
+      body:body?JSON.stringify(body):undefined,cache:'no-store'
+    });
+    if(!response.ok)throw Error('request');
+    // A successful RPC with a void result may reply with an empty body.
+    if(body){
+      const raw=await response.text();
+      return raw.trim()?JSON.parse(raw):null;
+    }
+    const data=await response.json();
+    if(!Array.isArray(data))throw Error('data');
+    return data;
+  }finally{clearTimeout(timer)}
+}
+function loadPanelData(t){
+  if(t==='about'&&!loadedGuest)loadGuest();
+  if(t==='moments'&&!loadedFeed)renderFeed();
+}
+function needLogin(){
+  if(session?.user)return false;
+  openAuth('login');toast('登录后就能互动啦');return true;
+}
+function sendOnEnter(el,fn){
+  el.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();fn()}
+  });
+}
+function timeText(date,full=false){
+  return new Date(date).toLocaleString('zh-CN',full?{year:'numeric',month:'numeric',day:'numeric'}:{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+function remember(name){try{localStorage.setItem('nick',name)}catch{}}
+async function loadGuest(){
+  loadedGuest=true;
+  const box=byId('g-list'),ticket=++guestRun;
+  if(!box.children.length)box.replaceChildren(dom('p','loading','正在加载留言…'));
+  try{
+    const rows=await api('guestbook?select=name,text,created_at&order=created_at.desc&limit=30');
+    if(ticket!==guestRun)return;
+    box.replaceChildren(...rows.map(g=>{
+      const item=dom('div','g-entry');
+      item.append(dom('b','',g.name||'访客'),dom('time','',timeText(g.created_at,true)),dom('div','',g.text));
+      return item;
+    }));
+    if(!rows.length)box.append(dom('p','','还没有留言，来打声招呼吧。'));
+  }catch{if(ticket===guestRun)failure(box,'加载留言失败，请检查网络。',loadGuest)}
+}
+async function postGuest(){
+  const button=byId('send-guest'),input=byId('g-text');
+  if(button.disabled||needLogin())return;
+  const name=byId('g-name').value.trim()||'访客',value=input.value.trim();
+  if(!value){toast('写点什么吧');input.focus();return}
+  button.disabled=true;
+  try{
+    const result=await api('rpc/add_guest',{p_name:name,p_text:value,p_visitor:visitorId});
+    if(result==='rate'){toast('留言太快啦，等一会儿再试');return}
+    if(result===false||typeof result==='string'&&!['ok','success'].includes(result)){toast('没有发出留言，请稍后再试');return}
+    if(input.value.trim()===value)input.value='';
+    remember(name);toast('留言成功');loadGuest();
+  }catch{toast('请先刷新核对留言，输入内容已保留')}finally{button.disabled=false}
+}
+sendOnEnter(byId('g-text'),postGuest);
+document.addEventListener('DOMContentLoaded',async()=>{
+  if(isDemo||location.hostname!=='bulin.loc.cc')return;
+  try{
+    const n=await api('rpc/bump_visit',{p_visitor:visitorId});
+    if(!Number.isFinite(n))return;
+    writeLocal('bro.lastVisits',{n,at:Date.now()});
+    byId('visit-count').textContent='已有 '+n+' 位朋友来过小站';
+  }catch{}
+});
+function toggleComposer(){
+  const b=byId('cbody'),opening=getComputedStyle(b).display==='none';
+  if(opening&&needLogin())return;
+  b.style.display=opening?'block':'none';
+  byId('ctoggle').setAttribute('aria-expanded',String(opening));
+  if(opening)byId('mtext').focus();
+}
+byId('mfile').addEventListener('change',async e=>{
+  if(preparing||window._publishing)return;
+  const files=[...e.target.files];e.target.value='';
+  if(files.length>9-picked.length)toast('一条动态最多 9 张图片');
+  preparing=true;byId('send-moment').disabled=true;
+  try{
+    for(const file of files.slice(0,9-picked.length)){
+      const src=await shrink(file);
+      if(src)picked.push(src);else toast('有一张图片读取失败。');
+    }
+  }finally{preparing=false;showThumbs();byId('send-moment').disabled=false}
+});
+function shrink(f){return new Promise(res=>{const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{const c=document.createElement('canvas');const k=Math.min(1,900/Math.max(img.width,img.height));c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.82))};img.onerror=()=>{URL.revokeObjectURL(url);res('')};img.src=url})}
+function showThumbs(){
+ const box=byId('thumbs');box.replaceChildren();
+ picked.forEach((src,i)=>{
+  const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','移除第 '+(i+1)+' 张图片');
+  button.onclick=()=>{if(!window._publishing){picked.splice(i,1);showThumbs()}};
+  const img=new Image();img.src=src;img.alt='';button.append(img);box.append(button);
+ });
+}
+async function publish(){
+  if(window._publishing||preparing||needLogin())return;
+  const field=byId('mtext'),button=byId('send-moment');
+  const mid=Date.now(),mtext=field.value.trim(),mimgs=picked.slice(),mtoken=randomId();
+  if(!mtext&&!mimgs.length){toast('写点什么或选张图片吧');return}
+  window._publishing=button.disabled=true;button.textContent='发布中…';
+  try{
+    myTokens[mid]=mtoken;writeLocal('myTokens',myTokens);
+    const reply=await api('rpc/publish_moment',{mid,mtext,mimgs,mtoken,mvisitor:visitorId});
+    if(reply!=='ok'){delete myTokens[mid];writeLocal('myTokens',myTokens);toast(reply==='rate'?'发太快啦，1 分钟后再发':'发布失败，请稍后再试');return}
+    picked=[];showThumbs();if(field.value.trim()===mtext)field.value='';
+    toast('动态发布成功');renderFeed();
+  }catch{toast('请先刷新核对发布结果，输入内容已保留')}
+  finally{window._publishing=button.disabled=false;button.textContent='发布动态'}
+}
+function safeImage(value){
+  if(typeof value!=='string')return '';
+  if(/^data:image\/(?:jpeg|webp|png|gif);base64,/i.test(value))return value;
+  return BulinCloud.media(value);
+}
+function moment(m){
+  const id=Number(m.id),card=dom('article','moment glass'),head=dom('div','who'),who=dom('div');
+  const author=myTokens[id]?'我的动态':'小站动态';
+  who.append(dom('b','',author),dom('time','time',timeText(m.created_at||id)));
+  head.append(dom('div','ava'),who);card.append(head);
+  if(m.text)card.append(dom('div','txt',m.text));
+  const photos=Array.isArray(m.imgs)?m.imgs.map(safeImage).filter(Boolean):[];
+  if(photos.length){
+    const images=dom('div','imgs'+(photos.length===1?' one':''));
+    photos.forEach((src,i)=>{
+      const img=new Image();img.src=src;img.alt='动态图片 '+(i+1);img.loading='lazy';img.decoding='async';
+      img.tabIndex=0;img.setAttribute('role','button');
+      img.onclick=()=>openGallery(img);img.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();img.click()}};
+      images.append(img);
+    });
+    card.append(images);
+  }
+  const ops=dom('div','ops'),like=actionButton('','heart'),count=dom('span'),reply=actionButton('评论','comment');
+  let total=Math.max(0,Number(m.likes)||0);
+  function refresh(){
+    const on=likedSet.has(id);like.classList.toggle('liked',on);like.setAttribute('aria-pressed',String(on));
+    count.textContent=total||'点赞';
+  }
+  like.setAttribute('aria-label','点赞');like.append(count);refresh();
+  like.onclick=async()=>{
+    if(like.disabled||needLogin())return;
+    like.disabled=true;
+    try{
+      const result=await api('rpc/toggle_like',{mid:id,mvisitor:visitorId});
+      if(result==='rate'){toast('操作太频繁，请稍后再试');return}
+      const on=likedSet.has(id);
+      on?likedSet.delete(id):likedSet.add(id);
+      total=Number.isInteger(result)?Math.max(0,result):Math.max(0,total+(on?-1:1));
+      writeLocal('liked',[...likedSet]);refresh();
+    }catch{toast('点赞没成功，请稍后重试')}finally{like.disabled=false}
+  };
+  ops.append(like,reply);
+  if(myTokens[id]){
+    const remove=actionButton('删除','delete');ops.append(remove);
+    remove.onclick=async()=>{
+      if(remove.disabled||!confirm('删除这条动态？'))return;
+      remove.disabled=true;
+      try{
+        if(await api('rpc/delete_moment',{mid:id,token:myTokens[id]})!==true)throw Error();
+        delete myTokens[id];writeLocal('myTokens',myTokens);card.remove();toast('已删除');
+        if(!byId('feed').querySelector('.moment'))renderFeed();
+      }catch{toast('删除未确认，请刷新后查看')}finally{remove.disabled=false}
+    };
+  }
+  const section=dom('div','comments'),list=dom('div'),row=dom('div','crow');
+  const name=dom('input'),text=dom('input'),send=actionButton('发送');send.className='btn';
+  name.placeholder='昵称';name.maxLength=12;name.value=accountName().slice(0,12);name.setAttribute('aria-label','评论昵称');
+  text.placeholder='说点什么…';text.maxLength=200;text.setAttribute('aria-label','评论内容');
+  row.append(name,text,send);section.append(list,row);card.append(ops,section);
+  section.id='c-'+id;reply.setAttribute('aria-controls',section.id);reply.setAttribute('aria-expanded','false');
+  let seq=0;
+  async function load(){
+    const run=++seq;
+    list.replaceChildren(dom('p','comment','正在加载评论…'));
+    try{
+      const out=await api('comments?moment_id=eq.'+id+'&select=id,moment_id,name,text,created_at&order=id.desc&limit=50');
+      if(seq!==run)return;
+      list.replaceChildren(...out.reverse().map(c=>{
+        const p=dom('div','comment');p.append(dom('b','',c.name||'访客'),'　',String(c.text||''));return p;
+      }));
+      if(!out.length)list.append(dom('p','comment','还没有评论，来说说你的想法。'));
+    }catch{if(seq===run)failure(list,'评论加载失败',load)}
+  }
+  reply.onclick=()=>{
+    const open=section.classList.toggle('on');
+    reply.setAttribute('aria-expanded',String(open));if(open)load();
+  };
+  send.onclick=async()=>{
+    if(send.disabled||needLogin())return;
+    const cname=name.value.trim()||'访客',ctext=text.value.trim();
+    if(!ctext){toast('写点什么吧');text.focus();return}
+    send.disabled=true;
+    try{
+      const result=await api('rpc/add_comment',{cid:Date.now(),mid:id,cname,ctext,cvisitor:visitorId});
+      if(result==='ok'){
+        remember(cname);if(text.value.trim()===ctext)text.value='';load();toast('评论已发送');
+      }else toast(result==='rate'?'评太快啦，30 秒后再试':'评论未发出，请稍后再试');
+    }catch{toast('请先刷新核对评论，输入内容已保留')}finally{send.disabled=false}
+  };
+  sendOnEnter(text,()=>send.click());return card;
+}
+async function renderFeed(after=null){
+  if(curTab!=='moments'){loadedFeed=false;return}
+  const root=byId('feed'),run=++feedRun;
+  loadedFeed=true;
+  const more=root.querySelector('.more');
+  if(more)more.disabled=true;
+  if(!root.childElementCount)root.replaceChildren(dom('p','loading','正在加载动态…'));
+  try{
+    const rows=await api('moments?select=id,text,imgs,likes,created_at&order=id.desc&limit=11'+(after?'&id=lt.'+after:''));
+    if(feedRun!==run)return;
+    const batch=rows.slice(0,10).filter(r=>Number.isSafeInteger(Number(r.id)));
+    const cards=batch.map(moment);
+    if(!after)root.replaceChildren();
+    more?.remove();root.append(...cards);
+    if(!root.children.length)root.append(dom('div','empty glass','还没有动态，来发第一条吧。'));
+    if(rows.length>10&&batch.length){
+      const b=actionButton('加载更多');b.className='btn ghost more';
+      b.onclick=()=>renderFeed(Number(batch.at(-1).id));root.append(b);
+    }
+  }catch{
+    if(run!==feedRun)return;
+    if(after&&more){more.disabled=false;toast('动态加载失败，可以再试一次')}
+    else failure(root,'动态暂时没加载出来。',()=>renderFeed());
+  }
+}

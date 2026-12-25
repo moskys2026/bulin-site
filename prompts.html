@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>提示词库 · 小林的 bro 小站</title>
 <meta name="description" content="小林的图片、视频和 bro 夸张动画提示词，支持搜索、收藏和复制。">
 <link rel="canonical" href="https://bulin.loc.cc/prompts.html">
 <meta property="og:title" content="提示词库 · 小林的 bro 小站"><meta property="og:description" content="搜索图片和视频提示词，按画幅筛选、收藏和复制。"><meta property="og:type" content="website"><meta property="og:url" content="https://bulin.loc.cc/prompts.html">
-<meta name="theme-color" content="#fff9ef">
+<meta name="theme-color" content="#fffbf2">
 <meta property="og:image" content="https://bulin.loc.cc/og.png">
-<link rel="stylesheet" href="ai/base.css"><link rel="stylesheet" href="prompts/catalog.css">
-<script src="cms/env.js"></script><script src="cms/cloud.js"></script><script defer src="prompts/catalog.js"></script><script defer src="prompts/extras.js?v=5"></script><script defer src="prompts/library.js?v=5"></script>
-</head><body>
+<link rel="stylesheet" href="ai/base.css?v=4261225"><link rel="stylesheet" href="prompts/catalog.css?v=4261225">
+<script src="cms/env.js?v=4261225"></script><script src="cms/cloud.js?v=4261225"></script><script defer src="prompts/catalog.js?v=4261225"></script><script defer src="prompts/extras.js?v=4261225"></script><script defer src="prompts/library.js?v=4261225"></script>
+<link rel="icon" href="ai/bro.svg"></head><body>
 <main class="wrap">
-<header><a class="wordmark" href="index.html" aria-label="小林的 bro 小站首页"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 4Q9 12 2 13q7 1 8 9 1-8 8-9-7-1-8-9Z" fill="#ffcf5c"/><path d="M19 2v6m-3-3h6"/></svg>bulin.loc.cc</a><a class="guide" href="post-prompts.html"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2ZM12 6v15"/></svg>使用指南</a><a class="button-link" href="index.html">回首页</a></header>
-<div class="intro"><div><h1>提示词库</h1><p id="stats">111 条视频 · 9 条图片 · 含 13 条 bro 动画</p></div><span class="bro-sprite" aria-hidden="true"></span></div>
+<header><a class="wordmark" href="index.html" aria-label="小林的 bro 小站首页"><img src="ai/bro.svg" width="48" height="45" alt=""><span>bro 小站</span></a><a class="guide" href="post-prompts.html"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2ZM12 6v15"/></svg>使用指南</a><a class="button-link" href="index.html">回首页</a></header>
+<div class="intro"><div><h1>提示词库</h1><p id="stats">111 条视频 · 9 条图片 · 含 13 条 bro 动画</p></div><img class="intro-img" src="media/flight-540.webp" alt="" width="160" height="106"></div>
 <div class="tools">
- <div class="find"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><input id="q" type="search" placeholder="搜早八、星空、自拍…" aria-label="搜提示词" maxlength="100" autocomplete="off"><kbd>/</kbd></div>
+ <div class="find"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><input id="q" type="search" placeholder="搜提示词…" aria-label="搜提示词" maxlength="100" autocomplete="off"><kbd>/</kbd></div>
  <select id="ratio" aria-label="画幅"><option value="">全部画幅</option><option>9:16</option><option>16:9</option><option>1:1</option><option>4:3</option><option>3:4</option></select>
  <div class="tabs" role="group" aria-label="提示词分类"><button data-kind="">全部</button><button data-kind="bro">bro 动画</button><button data-kind="video">视频</button><button data-kind="image">图片</button><button data-kind="saved"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></svg>收藏</button></div>
 </div>
-<div class="summary"><span id="count" role="status"></span><button id="share"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9.5 13a5 5 0 0 1 1-5L14 4a4.5 4.5 0 0 1 6.4 6.4L18 13M14.5 11a5 5 0 0 1-1 5L10 20a4.5 4.5 0 0 1-6.4-6.4L6 11"/></svg>复制当前链接</button><small hidden id="note">仅保存在本机浏览器</small></div>
-<div class="grid" id="items"></div>
+<div class="summary"><span id="count" role="status"></span><button id="retry" hidden>重试</button><button id="clearFilters" hidden>清除筛选</button><button id="share"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9.5 13a5 5 0 0 1 1-5L14 4a4.5 4.5 0 0 1 6.4 6.4L18 13M14.5 11a5 5 0 0 1-1 5L10 20a4.5 4.5 0 0 1-6.4-6.4L6 11"/></svg>复制当前链接</button><small hidden id="note">仅保存在本机浏览器</small></div>
+<p id="source-note" hidden role="status"></p><div class="grid" id="items"></div>
 <div class="empty glass" hidden id="empty"><p></p><button class="btn yellow" id="restart">查看全部</button></div>
 <nav aria-label="提示词翻页" hidden id="pager"><button id="prev" class="button-link">上一页</button><span></span><button id="next" class="button-link">下一页</button></nav>
 <footer>小林的 bro 小站 · 夸张，但不恐怖</footer>

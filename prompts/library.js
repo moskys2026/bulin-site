@@ -5,6 +5,7 @@
   const parts=new Map(),index=new Map(),savedKey='bro.library.favorites',pageSize=12;
   const dialog=$('details'),input=$('q'),ratio=$('ratio'),kinds=[...document.querySelectorAll('[data-kind]')];
   let saved=new Set(),kind='',page=1,selected=0,lang='zh',serial=0,typing,toastTimer,openedFrom;
+  let awaitingCatalog=true,waitingFor=0,requestedPage=0,intent=0;
   try{saved=new Set(JSON.parse(localStorage.getItem(savedKey)||'[]'))}catch{}
   function toast(message){
     const el=$('toast');(dialog.open?dialog:document.body).append(el);
@@ -49,7 +50,7 @@
     if(page>1)params.set('page',page);
     return location.pathname+(params.size?'?'+params:'');
   }
-  function updateURL(){if(!dialog.open)history.replaceState(null,'',encodeFilters())}
+  function updateURL(){if(!dialog.open&&!waitingFor&&location.protocol!=='file:')history.replaceState(null,'',encodeFilters())}
   function mark(button,d){
     const savedHere=saved.has("id:"+d.id);
     button.setAttribute('aria-pressed',String(savedHere));
@@ -75,6 +76,7 @@
   }
   function card(d){
     const el=$('card').content.firstElementChild.cloneNode(true),q=s=>el.querySelector(s);
+    el.dataset.id=d.id;
     const type=q('.type');type.textContent=isBro(d)?'bro 动画':d.k==='image'?'图片':'视频';
     type.classList.add(isBro(d)?'bro':d.k);
     q('.size').textContent=d.r;
@@ -94,39 +96,60 @@
     }
     return el;
   }
+  function paint(rows,busy=false,incomplete=false){
+    const last=Math.max(1,Math.ceil(rows.length/pageSize));
+    const p=Math.min(page,last);
+    if(!busy)page=p;
+    const first=(p-1)*pageSize;
+    $('items').replaceChildren(...rows.slice(first,first+pageSize).map(card));
+    $('items').setAttribute('aria-busy',String(busy));
+    $('count').textContent=busy?'正在搜索全文…':incomplete?'已找到 '+rows.length+' 条，部分内容加载失败':'共 '+rows.length+' 条';
+    $('retry').hidden=!incomplete;
+    $('empty').hidden=!!rows.length||busy||!!waitingFor;
+    $('empty').querySelector('p').textContent=kind==='saved'&&!saved.size?'还没有收藏，点卡片右上角的书签就能保存。':'没有匹配的提示词，试试其他关键词或画幅。';
+    $('pager').hidden=last===1||busy;$('prev').disabled=p<=1;$('next').disabled=p>=last;
+    $('pager').querySelector('span').textContent=p+' / '+last;
+    if(!busy)updateURL();
+  }
   async function render(){
     const ticket=++serial;
     kinds.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.kind===kind)));
     $('share').hidden=kind==='saved';$('note').hidden=kind!=='saved';
-    let results=list.filter(match);
     const query=normalize(input.value.trim()),terms=query.split(/\s+/).filter(Boolean);
-    let incomplete=false;
-    if(terms.length){
-      $('count').textContent='正在搜索全文…';
-      const fetched=await Promise.allSettled([...new Set(results.map(d=>d.g))].map(load));
-      if(ticket!==serial)return;
-      incomplete=fetched.some(r=>r.status==='rejected');
-      results=results.filter(d=>{
-        if(!index.has(d.id)&&full[d.id]){
-          const r=full[d.id];
-          index.set(d.id,normalize([d.t,r.e,d.tags.join(' '),r.zh,r.en].join(' ')));
-        }
-        const content=index.get(d.id)||normalize([d.t,d.intro,...d.tags].join(' '));
-        return terms.every(t=>/^\d+:\d+$/.test(t)?d.r===t:content.includes(t));
-      });
+    $('clearFilters').hidden=!query&&!kind&&!ratio.value;
+    const ratios=terms.filter(t=>/^\d+:\d+$/.test(t));
+    const words=terms.filter(t=>!ratios.includes(t));
+    const rows=list.filter(d=>match(d)&&ratios.every(t=>t===d.r));
+    if(!words.length){paint(rows);return}
+    const contains=text=>words.every(t=>text.includes(t));
+    const title=[],intro=[],rest=[];
+    for(const d of rows){
+      if(contains(normalize(d.t)))title.push(d);
+      else if(contains(normalize([d.t,...d.tags,d.intro].join(' '))))intro.push(d);
+      else rest.push(d);
     }
-    const last=Math.max(1,Math.ceil(results.length/pageSize));page=Math.min(page,last);
-    $('items').replaceChildren(...results.slice((page-1)*pageSize,page*pageSize).map(card));
-    $('count').textContent=incomplete?'部分内容未加载，点此重试':'共 '+results.length+' 条';
-    $('count').onclick=incomplete?()=>render():null;
-    $('empty').hidden=!!results.length;
-    $('empty').querySelector('p').textContent=kind==='saved'&&!saved.size?'还没有收藏，点卡片右上角的书签就能保存。':'没有匹配的提示词，试试其他关键词或画幅。';
-    $('pager').hidden=last===1;$('prev').disabled=page<=1;$('next').disabled=page>=last;
-    $('pager').querySelector('span').textContent=page+' / '+last;
-    updateURL();
+    // A title or tag match already satisfies the query. Fetch only the unresolved groups.
+    const groups=[...new Set(rest.filter(d=>!full[d.id]).map(d=>d.g))];
+    let incomplete=false;
+    if(groups.length){
+      paint([...title,...intro],true);
+      async function worker(){
+        while(ticket===serial&&groups.length){
+          try{await load(groups.shift())}catch{incomplete=true}
+        }
+      }
+      await Promise.all(Array.from({length:Math.min(groups.length,4)},worker));
+      if(ticket!==serial)return;
+    }
+    const other=rest.filter(d=>{
+      const r=full[d.id];if(!r)return false;
+      if(!index.has(d.id))index.set(d.id,normalize([d.t,r.e,...d.tags,r.zh,r.en].join(' ')));
+      return contains(index.get(d.id));
+    });
+    paint([...title,...intro,...other],false,incomplete);
   }
   function jump(n=1){
-    clearTimeout(typing);page=n;
+    clearTimeout(typing);waitingFor=0;requestedPage=0;page=n;
     if(document.querySelector('.tools').getBoundingClientRect().top<2)window.scrollTo(0,document.querySelector('.intro').offsetTop+document.querySelector('.intro').offsetHeight);
     render();
   }
@@ -139,18 +162,19 @@
     $('copy').disabled=false;
   }
   async function open(d,btn=null){
-    selected=d.id;openedFrom=btn;
-    if(btn)history.pushState({prompt:d.id},'',encodeFilters()+'#prompt-'+d.id);
+    waitingFor=0;selected=d.id;openedFrom=btn;
+    const openId=++intent;
+    if(btn&&location.protocol!=='file:')history.pushState({prompt:d.id},'',encodeFilters()+'#prompt-'+d.id);
     $('fulltitle').textContent=d.t;mark($('bookmark'),d);
     $('copy').disabled=true;$('en').hidden=!d.en;$('length').textContent='';
     $('text').textContent='正在加载全文…';$('zh').disabled=$('en').disabled=true;
     if(!dialog.open)dialog.showModal();
     $('close').focus({preventScroll:true});
     try{
-      await load(d.g);if(selected!==d.id)return;
+      await load(d.g);if(selected!==d.id||openId!==intent)return;
       $('zh').disabled=$('en').disabled=false;showLanguage('zh');
     }catch{
-      if(selected!==d.id)return;
+      if(selected!==d.id||openId!==intent)return;
       $('text').textContent='全文加载失败，请检查网络后重试。';
       const retry=document.createElement('button');retry.className='btn';retry.textContent='重试';
       retry.onclick=()=>open(d);$('text').append(retry);
@@ -158,6 +182,7 @@
   }
   function dismiss(){
     if(history.state?.prompt===selected)history.back();
+    else if(location.protocol==='file:'){dialog.close();selected=0;render()}
     else{history.replaceState(null,'',encodeFilters());restore()}
   }
   function restore(){
@@ -165,7 +190,7 @@
     input.value=(params.get('q')||'').slice(0,100);
     ratio.value=params.get('ratio')||'';if(!ratio.value)ratio.value='';
     kind=kinds.find(el=>el.dataset.kind===params.get('kind'))?.dataset.kind||'';
-    page=Math.max(1,parseInt(params.get('page'),10)||1);
+    page=Math.max(1,parseInt(params.get('page'),10)||1);if(awaitingCatalog)requestedPage=page;
     const id=Number(location.hash.match(/^#prompt-(\d+)$/)?.[1]);
     if(dialog.open){
       dialog.close();selected=0;
@@ -173,21 +198,25 @@
       openedFrom=null;
       if(kind!=='saved'&&!id){
         document.querySelectorAll('#items .save').forEach((b,i)=>{
-          const name=b.closest('article').querySelector('.title').textContent;
-          const d=list.find(item=>item.t===name);if(d)mark(b,d);
+          const id=Number(b.closest('article').dataset.id);
+          const d=list.find(item=>item.id===id);if(d)mark(b,d);
         });
         return;
       }
     }
     const chosen=list.find(d=>d.id===id);
-    if(chosen)open(chosen);else if(id)toast('暂时找不到这条提示词。');
+    waitingFor=0;
+    if(chosen)open(chosen);
+    else if(id&&awaitingCatalog)waitingFor=id;
+    else if(id)toast('暂时找不到这条提示词。');
     render();
   }
   kinds.forEach(b=>b.onclick=()=>{kind=b.dataset.kind;jump()});
   ratio.onchange=()=>jump();
-  input.oninput=e=>{clearTimeout(typing);if(!e.isComposing)typing=setTimeout(()=>jump(),160)};
+  input.oninput=e=>{serial++;clearTimeout(typing);if(!e.isComposing)typing=setTimeout(()=>jump(),160)};
   input.oncompositionend=()=>{clearTimeout(typing);typing=setTimeout(()=>jump(),160)};
-  $('restart').onclick=()=>{kind='';ratio.value='';input.value='';jump()};
+  $('retry').onclick=()=>render();
+  $('clearFilters').onclick=$('restart').onclick=()=>{kind='';ratio.value='';input.value='';jump()};
   $('prev').onclick=()=>jump(page-1);$('next').onclick=()=>jump(page+1);
   $('copy').onclick=()=>copy(full[selected][lang]);
   $('en').onclick=()=>showLanguage('en');$('zh').onclick=()=>showLanguage('zh');
@@ -201,27 +230,54 @@
     if(e.key==='/'&&!dialog.open&&e.target!==input&&!e.isComposing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();input.focus();input.select()}
   });
   addEventListener('popstate',restore);
-  async function start(){
-    $('count').textContent='正在读取词库…';
-    const [extras,changes]=await Promise.allSettled([BroExtras.read(),BulinCloud.feed('prompt')]);
-    if(extras.status==='fulfilled')list=BroExtras.integrate(extras.value,full);
-    else if(location.protocol!=='file:')toast('本地增补词库暂时无法加载。');
+  function stats(){
     for(const d of list)if(saved.delete(d.t))saved.add('id:'+d.id);
-    if(changes.status==='fulfilled'){
-      const ids=new Set(changes.value.map(r=>r.id));
-      const fresh=changes.value.filter(r=>r.state==='live').map(r=>{
-        delete full[r.id];
-        const d=r.data;
-        return {id:r.id,g:'c'+Math.floor(r.id/12),t:d.t,k:d.k,tags:d.tags,r:d.r,en:!!d.en,intro:d.intro||d.zh?.slice(0,88)};
-      });
-      list=fresh.concat(list.filter(d=>!ids.has(d.id)));
-    }else if(location.protocol!=='file:')toast('暂时无法读取云端更新，正在显示本地词库。');
     $('stats').textContent=list.filter(d=>d.k==='video').length+' 条视频 · '+list.filter(d=>d.k==='image').length+' 条图片 · 含 '+list.filter(isBro).length+' 条 bro 动画';
     const current=new Set([...ratio.options].map(el=>el.value));
     for(const d of list)if(!current.has(d.r)){ratio.add(new Option(d.r,d.r));current.add(d.r)}
+  }
+  async function start(){
+    // Keep the static library interactive even while optional CMS overrides arrive.
+    const cloud=Promise.allSettled([BulinCloud.feed('prompt')]);
+    const original=new URLSearchParams(location.search);
+    const desired=original.get('ratio');
+    if(desired&&/^[1-9]\d{0,3}:[1-9]\d{0,3}$/.test(desired)&&![...ratio.options].some(o=>o.value===desired))ratio.add(new Option(desired,desired));
     const preInput=input.value;
-    restore();
+    stats();restore();
     if(preInput&&preInput!==input.value){input.value=preInput;jump()}
+    let degraded=false;
+    try{
+      const extras=await BroExtras.read();
+      if(extras.length){
+        list=BroExtras.integrate(extras,full);stats();
+        if(requestedPage)page=requestedPage;
+        if(waitingFor&&list.some(d=>d.id===waitingFor))open(list.find(d=>d.id===waitingFor));
+        render();
+      }
+    }catch{degraded=true}
+    const [updates]=await cloud;awaitingCatalog=false;
+    if(updates.status==='fulfilled'&&updates.value.length){
+      const changes=updates.value;
+      list=BroExtras.merge(list,changes,full);
+      for(const d of changes)index.delete(d.id);
+      stats();
+      if(requestedPage)page=requestedPage;
+      if(selected&&changes.some(row=>row.id===selected)){
+        const item=list.find(d=>d.id===selected);
+        if(item)open(item);
+        else{dialog.close();selected=0;toast('这条提示词已下架。')}
+      }
+      if(!waitingFor)render();
+    }else if(updates.status==='rejected')degraded=true;
+    if(waitingFor){
+      const target=list.find(d=>d.id===waitingFor);waitingFor=0;
+      if(target)open(target);else toast('暂时找不到这条提示词。');
+      render();
+    }
+    if(degraded&&location.protocol!=='file:'){
+      $('source-note').hidden=false;
+      $('source-note').textContent='部分更新未加载，当前显示可用内容。';
+    }
   }
   start();
 })();

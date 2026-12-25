@@ -196,3 +196,7 @@ body:has(dialog[open]){overflow:hidden}
  .banner .button{font-size:.85rem}
  .toolbar .cluster{flex-wrap:wrap}
 }
+#fields textarea{line-height:1.7}
+#editor .modal-top h2,.paper-title h2{overflow-wrap:anywhere}
+@media(max-width:740px){#fields input,#fields textarea,#signin input{font-size:1rem}.modal-bottom{max-height:44dvh;overflow:auto}#actions{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){#dock,.modal-top,.button{transition:none}}

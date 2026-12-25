@@ -53,7 +53,7 @@
     face.setAttribute('aria-label',cat?'摸摸紫喵':'摸摸团子');
     modeBtn.hidden=!unlocked;
     modeBtn.textContent=cat?'换团子':'换紫喵';
-    $('.bw-tail span').textContent=owner==='guest'?'站内指引免费 · AI 对话需登录':'AI 回复仅供参考';
+    $('.bw-tail span').textContent=window.BulinConfig.demo?'预览站仅提供站内指引':owner==='guest'?'站内指引免费 · AI 对话需登录':'AI 回复仅供参考';
     input.placeholder=cat?'喵，想聊什么？':'想聊点什么？';
   }
   function swap(next){
@@ -118,6 +118,7 @@
       const answer={role:'assistant',content:result.text,links:result.links,query:result.query};
       present(answer);records.push(question,answer);save();announce('success',950);return;
     }
+    if(window.BulinConfig.demo){message('bot','预览站可以帮你找动画、文章和提示词。自由对话请前往正式小站。');return}
     if(owner==='guest'){loginPrompt(message('bot',''),text);return}
     stream(question);
   }
@@ -189,12 +190,12 @@
   function place(x,y){
     const nav=document.querySelector('nav').getBoundingClientRect();
     const desktop=matchMedia('(min-width:1024px)').matches;
-    const low=desktop?nav.right+5:4;
+    const low=4;
     const high=(desktop||document.body.classList.contains('dock-away')?innerHeight:nav.top)-pet.offsetHeight-5;
     x=Math.max(low,Math.min(x,innerWidth-pet.offsetWidth-4));
     y=Math.max(4,Math.min(y,high));
     const top=document.querySelector('#bro-top.show')?.getBoundingClientRect();
-    if(top&&x+pet.offsetWidth>top.left-4&&y<top.bottom+4&&y+pet.offsetHeight>top.top-4)x=top.left-pet.offsetWidth-6;
+    if(top&&x+pet.offsetWidth>top.left-4&&y<top.bottom+4&&y+pet.offsetHeight>top.top-4)x=Math.max(4,top.left-pet.offsetWidth-6);
     Object.assign(pet.style,{left:x+'px',top:y+'px',right:'auto',bottom:'auto'});
   }
   function layout(){

@@ -39,7 +39,7 @@ window.BroChat = (() => {
     if (/^(全部系列|系列|动画系列|有哪些动画|还有哪几集|bro 系列|第二集|赶作业|抢课|体测)$/i.test(q))
       return {text:window.BulinContent?.episodes?.slice(0,5).map(d=>'《'+d.t+'》'+d.stage).join('，')||'来看看 bro 的系列动画。',links:['series','play']};
     if (/^(文章|看文章|最新文章|制作过程|制作手记|幕后故事|创作手记|怎么做的|早八是怎么做的)$/.test(q))
-      return {text:'从七版「赶早八」到免费建站，小林把过程写下来了。',links:['making','domain','manual']};
+      return {text:'想读最近的手记，还是看看《赶早八》的制作过程？',links:['posts','making','domain']};
     if (/^(动态|看动态|留言|留言墙|关于|关于小林|小林是谁)$/.test(q))
       return {text:'小林喜欢夸张又可爱的涂鸦动画。看动态不用登录，想留言可以去「关于」。',links:['moments','about']};
     return null;
@@ -83,6 +83,7 @@ window.BroChat = (() => {
     return reply;
   }
   async function ask({messages,character,conversationId,signal,onText}) {
+    if(window.BulinConfig?.demo)throw Error('ai_not_configured');
     const userId=session?.user?.id;
     if(!userId)throw Error('login_required');
     if(session.expires_at && session.expires_at < Date.now()/1000+45)await refreshSession();
