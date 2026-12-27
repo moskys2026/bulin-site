@@ -113,3 +113,9 @@ body.has-layer :is(#bro-top,#bro-progress,#bro-widget){display:none}
 #p-home .hero :is(h1,p),.card .t,.card .d,.post .t,.post .sum,.rail-ep span{overflow-wrap:anywhere}
 #player .bar b{overflow-wrap:anywhere;min-width:0}
 #p-about #manage-link{align-self:flex-start}
+
+/* 动态图片下载开关 */
+.allow-download{display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+.imgs img.no-download,#vimg.no-download{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.no-download-note{font-size:12px;opacity:.65;margin-top:6px}
+.vdownload{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:#222;padding:8px 16px;border-radius:999px;text-decoration:none;font-size:14px}

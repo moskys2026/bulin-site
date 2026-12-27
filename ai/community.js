@@ -137,9 +137,10 @@ async function publish(){
   window._publishing=button.disabled=true;button.textContent='发布中…';
   try{
     myTokens[mid]=mtoken;writeLocal('myTokens',myTokens);
-    const reply=await api('rpc/publish_moment',{mid,mtext,mimgs,mtoken,mvisitor:visitorId});
+    const mallow=!!byId('mallow-download')?.checked;
+    const reply=await api('rpc/publish_moment',{mid,mtext,mimgs,mtoken,mvisitor:visitorId,mallow});
     if(reply!=='ok'){delete myTokens[mid];writeLocal('myTokens',myTokens);toast(reply==='rate'?'发太快啦，1 分钟后再发':'发布失败，请稍后再试');return}
-    picked=[];showThumbs();if(field.value.trim()===mtext)field.value='';
+    picked=[];showThumbs();const allowBox=byId('mallow-download');if(allowBox)allowBox.checked=false;if(field.value.trim()===mtext)field.value='';
     toast('动态发布成功');renderFeed();
   }catch{toast('请先刷新核对发布结果，输入内容已保留')}
   finally{window._publishing=button.disabled=false;button.textContent='发布动态'}
@@ -155,17 +156,20 @@ function moment(m){
   who.append(dom('b','',author),dom('time','time',timeText(m.created_at||id)));
   head.append(dom('div','ava'),who);card.append(head);
   if(m.text)card.append(dom('div','txt',m.text));
+  const allowDownload=m.allow_download===true;
   const photos=Array.isArray(m.imgs)?m.imgs.map(safeImage).filter(Boolean):[];
   if(photos.length){
     const images=dom('div','imgs'+(photos.length===1?' one':''));
     photos.forEach((src,i)=>{
       const img=new Image();img.src=src;img.alt='动态图片 '+(i+1);img.loading='lazy';img.decoding='async';
-      img.tabIndex=0;img.setAttribute('role','button');
+      img.tabIndex=0;img.setAttribute('role','button');img.dataset.allowDownload=allowDownload?'1':'0';
+      if(!allowDownload){img.draggable=false;img.classList.add('no-download');img.addEventListener('contextmenu',e=>e.preventDefault());img.addEventListener('dragstart',e=>e.preventDefault())}
       img.onclick=()=>openGallery(img);img.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();img.click()}};
       images.append(img);
     });
     card.append(images);
   }
+  if(photos.length&&!allowDownload)card.append(dom('div','no-download-note','🔒 作者未开放下载'));
   const ops=dom('div','ops'),like=actionButton('','heart'),count=dom('span'),reply=actionButton('评论','comment');
   let total=Math.max(0,Number(m.likes)||0);
   function refresh(){
@@ -187,6 +191,14 @@ function moment(m){
   };
   ops.append(like,reply);
   if(myTokens[id]){
+    const dlToggle=actionButton(allowDownload?'允许下载：开':'允许下载：关');dlToggle.setAttribute('aria-pressed',String(allowDownload));ops.append(dlToggle);
+    dlToggle.onclick=async()=>{
+      if(dlToggle.disabled)return;dlToggle.disabled=true;
+      try{
+        if(await api('rpc/set_moment_download',{mid:id,token:myTokens[id],allow:!allowDownload})!==true)throw Error();
+        toast(!allowDownload?'已允许下载':'已禁止下载');renderFeed();
+      }catch{toast('设置未确认，请刷新后查看')}finally{dlToggle.disabled=false}
+    };
     const remove=actionButton('删除','delete');ops.append(remove);
     remove.onclick=async()=>{
       if(remove.disabled||!confirm('删除这条动态？'))return;
@@ -243,7 +255,7 @@ async function renderFeed(after=null){
   if(more)more.disabled=true;
   if(!root.childElementCount)root.replaceChildren(dom('p','loading','正在加载动态…'));
   try{
-    const rows=await api('moments?select=id,text,imgs,likes,created_at&order=id.desc&limit=11'+(after?'&id=lt.'+after:''));
+    const rows=await api('moments?select=id,text,imgs,likes,created_at,allow_download&order=id.desc&limit=11'+(after?'&id=lt.'+after:''));
     if(feedRun!==run)return;
     const batch=rows.slice(0,10).filter(r=>Number.isSafeInteger(Number(r.id)));
     const cards=batch.map(moment);
