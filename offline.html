@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#fffbf2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>离线啦 · bro 小站</title>
+<link rel="icon" href="/ai/bro.svg">
+<style>
+  body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#fffbf2;color:#30231e;
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-align:center;
+    padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));box-sizing:border-box}
+  img{width:128px;height:auto}
+  h1{font-size:1.5rem;margin:16px 0 8px}
+  p{margin:0 0 20px;color:#6b5546}
+  button{font:inherit;font-weight:700;padding:12px 28px;border:2px solid #30231e;border-radius:999px;
+    background:#ff8827;color:#fff;box-shadow:2px 3px #30231e;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  button:active{transform:translate(1px,2px);box-shadow:1px 1px #30231e}
+</style>
+</head>
+<body>
+<main>
+  <img src="/icons/icon-192.png" alt="bro">
+  <h1>bro 暂时离线啦</h1>
+  <p>网络没连上，等信号回来再点下面重试。</p>
+  <button type="button" onclick="location.reload()">重新连接</button>
+</main>
+</body>
+</html>
