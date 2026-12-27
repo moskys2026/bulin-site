@@ -1,7 +1,7 @@
 /* bulin PWA service worker — conservative cache.
    HTML: network-first (never serve a stale deploy when online).
    Static assets: stale-while-revalidate. API/admin/video: never cached. */
-const VERSION = 'bulin-pwa-20261227-1';
+const VERSION = 'bulin-pwa-20261227-2';
 const STATIC_CACHE = VERSION + '-static';
 const PAGE_CACHE = VERSION + '-pages';
 const PRECACHE = [
@@ -34,6 +34,8 @@ function isBypass(url, request) {
   if (url.origin !== self.location.origin) return true; // Supabase etc.
   if (url.pathname.startsWith('/admin/')) return true;
   if (url.pathname.startsWith('/supabase/')) return true;
+  if (url.pathname === '/app-version.json') return true; // update check must be fresh
+  if (url.pathname.startsWith('/downloads/')) return true; // APK never cached
   if (/\.(mp4|webm|mov|m4a|mp3)$/i.test(url.pathname)) return true; // no video precache/cache
   return false;
 }

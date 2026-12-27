@@ -1,0 +1,10 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "downloadUrl": "https://bulin.loc.cc/app.html",
+  "apkUrl": "https://bulin.loc.cc/downloads/bulin-1.0.0.apk",
+  "sha256": "594a65042339ad11af60a1d37845bbcd44ecde7cd644c06d6ae563910d9f62a6",
+  "sizeBytes": 4157994,
+  "minAndroid": "6.0",
+  "notes": "bro 小站 App 第一版：全屏打开小站，全站防截屏录屏。"
+}
