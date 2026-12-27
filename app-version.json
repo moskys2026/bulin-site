@@ -1,10 +1,10 @@
 {
-  "versionCode": 8,
-  "versionName": "1.1.5",
+  "versionCode": 9,
+  "versionName": "1.1.6",
   "downloadUrl": "https://bulin.loc.cc/app.html",
-  "apkUrl": "https://bulin.loc.cc/downloads/bulin-1.1.5.apk",
-  "sha256": "d995d88c35e7bd8439caa99c1bf51a273422e2da6f98caf5553dcba825033ab1",
-  "sizeBytes": 10904561,
+  "apkUrl": "https://bulin.loc.cc/downloads/bulin-1.1.6.apk",
+  "sha256": "568ecc53f8c27db482fad726025934d9428cd084207bf7dd0f5aefdf22200ccc",
+  "sizeBytes": 10920945,
   "minAndroid": "6.0",
-  "notes": "新增注册和忘记密码入口，动态看图恢复原图画质，请覆盖安装更新。"
+  "notes": "登录界面焕新并挪到最后一页，作者能下载自己发的动态，请覆盖安装更新。"
 }
