@@ -1,10 +1,10 @@
 {
-  "versionCode": 5,
-  "versionName": "1.1.2",
+  "versionCode": 6,
+  "versionName": "1.1.3",
   "downloadUrl": "https://bulin.loc.cc/app.html",
-  "apkUrl": "https://bulin.loc.cc/downloads/bulin-1.1.2.apk",
-  "sha256": "26987eac4aea8f2a5701febb4ec1070033a30c76481089ef5eff83c8257bf75e",
-  "sizeBytes": 10839025,
+  "apkUrl": "https://bulin.loc.cc/downloads/bulin-1.1.3.apk",
+  "sha256": "94614662f5cc089ab99665f8a720ad5d9d710bea1e4edb9e00b35789fff47eab",
+  "sizeBytes": 10871793,
   "minAndroid": "6.0",
-  "notes": "提示词页接通站内120条真数据，可搜索、筛选、复制，请覆盖安装更新。"
+  "notes": "动态页接通真数据，可看动态、预览图和评论，请覆盖安装更新。"
 }
