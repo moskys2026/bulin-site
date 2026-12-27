@@ -1,10 +1,10 @@
 {
-  "versionCode": 4,
-  "versionName": "1.1.1",
+  "versionCode": 5,
+  "versionName": "1.1.2",
   "downloadUrl": "https://bulin.loc.cc/app.html",
-  "apkUrl": "https://bulin.loc.cc/downloads/bulin-1.1.1.apk",
-  "sha256": "02e39ffbdd29fc5f22375e5277d53ebdd972f910911932c7b028c91943f75536",
-  "sizeBytes": 10822641,
+  "apkUrl": "https://bulin.loc.cc/downloads/bulin-1.1.2.apk",
+  "sha256": "26987eac4aea8f2a5701febb4ec1070033a30c76481089ef5eff83c8257bf75e",
+  "sizeBytes": 10839025,
   "minAndroid": "6.0",
-  "notes": "新增邮箱密码登录与会话持久，底栏四页，全站防截屏，请覆盖安装更新。"
+  "notes": "提示词页接通站内120条真数据，可搜索、筛选、复制，请覆盖安装更新。"
 }
