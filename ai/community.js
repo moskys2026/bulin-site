@@ -115,30 +115,49 @@ byId('mfile').addEventListener('change',async e=>{
   preparing=true;byId('send-moment').disabled=true;
   try{
     for(const file of files.slice(0,9-picked.length)){
-      const src=await shrink(file);
-      if(src)picked.push(src);else toast('有一张图片读取失败。');
+      const item=await makeVersions(file);
+      if(item)picked.push(item);else toast('有一张图片读取失败。');
     }
   }finally{preparing=false;showThumbs();byId('send-moment').disabled=false}
 });
-function shrink(f){return new Promise(res=>{const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{const c=document.createElement('canvas');const k=Math.min(1,900/Math.max(img.width,img.height));c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.82))};img.onerror=()=>{URL.revokeObjectURL(url);res('')};img.src=url})}
+function makeVersions(f){return new Promise(res=>{const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{const draw=(max,q,cb)=>{const cv=document.createElement('canvas');const k=Math.min(1,max/Math.max(img.width,img.height));cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cb(cv)};draw(720,.75,pc=>{const preview=pc.toDataURL('image/jpeg',.75);draw(1600,.85,oc=>oc.toBlob(b=>{URL.revokeObjectURL(url);res(b?{preview,original:b}:null)},'image/jpeg',.85))})};img.onerror=()=>{URL.revokeObjectURL(url);res(null)};img.src=url})}
+async function mediaCall(payload,auth){
+  const headers={apikey:KEY,'Content-Type':'application/json'};
+  if(auth&&session?.access_token)headers.Authorization='Bearer '+session.access_token;
+  const r=await fetch(SB+'/functions/v1/moment-media',{method:'POST',headers,body:JSON.stringify(payload)});
+  const d=await r.json().catch(()=>null);
+  if(!r.ok)throw Error(d?.error||'media');
+  return d;
+}
+window.bulinMediaCall=mediaCall;
 function showThumbs(){
  const box=byId('thumbs');box.replaceChildren();
- picked.forEach((src,i)=>{
+ picked.forEach((item,i)=>{
   const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','移除第 '+(i+1)+' 张图片');
   button.onclick=()=>{if(!window._publishing){picked.splice(i,1);showThumbs()}};
-  const img=new Image();img.src=src;img.alt='';button.append(img);box.append(button);
+  const img=new Image();img.src=item.preview;img.alt='';button.append(img);box.append(button);
  });
 }
 async function publish(){
   if(window._publishing||preparing||needLogin())return;
   const field=byId('mtext'),button=byId('send-moment');
-  const mid=Date.now(),mtext=field.value.trim(),mimgs=picked.slice(),mtoken=randomId();
-  if(!mtext&&!mimgs.length){toast('写点什么或选张图片吧');return}
+  const mid=Date.now(),mtext=field.value.trim(),items=picked.slice(),mtoken=randomId();
+  if(!mtext&&!items.length){toast('写点什么或选张图片吧');return}
   window._publishing=button.disabled=true;button.textContent='发布中…';
   try{
     myTokens[mid]=mtoken;writeLocal('myTokens',myTokens);
     const mallow=!!byId('mallow-download')?.checked;
-    const reply=await api('rpc/publish_moment',{mid,mtext,mimgs,mtoken,mvisitor:visitorId,mallow});
+    let mpaths=[];
+    if(items.length){
+      const signed=await mediaCall({action:'sign-upload',count:items.length},true);
+      for(let i=0;i<items.length;i++){
+        const up=signed.uploads[i];
+        const r=await fetch(SB+'/storage/v1/object/upload/sign/moment-originals/'+up.path+'?token='+encodeURIComponent(up.token),{method:'PUT',headers:{apikey:KEY,'Content-Type':'image/jpeg','x-upsert':'false'},body:items[i].original});
+        if(!r.ok)throw Error('upload');
+        mpaths.push(up.path);
+      }
+    }
+    const reply=await api('rpc/publish_moment_v2',{mid,mtext,mpreviews:items.map(x=>x.preview),mpaths,mtoken,mvisitor:visitorId,mallow});
     if(reply!=='ok'){delete myTokens[mid];writeLocal('myTokens',myTokens);toast(reply==='rate'?'发太快啦，1 分钟后再发':'发布失败，请稍后再试');return}
     picked=[];showThumbs();const allowBox=byId('mallow-download');if(allowBox)allowBox.checked=false;if(field.value.trim()===mtext)field.value='';
     toast('动态发布成功');renderFeed();
@@ -162,7 +181,7 @@ function moment(m){
     const images=dom('div','imgs'+(photos.length===1?' one':''));
     photos.forEach((src,i)=>{
       const img=new Image();img.src=src;img.alt='动态图片 '+(i+1);img.loading='lazy';img.decoding='async';
-      img.tabIndex=0;img.setAttribute('role','button');img.dataset.allowDownload=allowDownload?'1':'0';
+      img.tabIndex=0;img.setAttribute('role','button');img.dataset.allowDownload=allowDownload?'1':'0';img.dataset.momentId=id;img.dataset.idx=i;
       if(!allowDownload){img.draggable=false;img.classList.add('no-download');img.addEventListener('contextmenu',e=>e.preventDefault());img.addEventListener('dragstart',e=>e.preventDefault())}
       img.onclick=()=>openGallery(img);img.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();img.click()}};
       images.append(img);
@@ -204,7 +223,7 @@ function moment(m){
       if(remove.disabled||!confirm('删除这条动态？'))return;
       remove.disabled=true;
       try{
-        if(await api('rpc/delete_moment',{mid:id,token:myTokens[id]})!==true)throw Error();
+        await mediaCall({action:'delete-moment',moment_id:id,token:myTokens[id]});
         delete myTokens[id];writeLocal('myTokens',myTokens);card.remove();toast('已删除');
         if(!byId('feed').querySelector('.moment'))renderFeed();
       }catch{toast('删除未确认，请刷新后查看')}finally{remove.disabled=false}

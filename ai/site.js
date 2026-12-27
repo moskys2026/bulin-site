@@ -209,12 +209,12 @@ document.addEventListener('error',e=>{
   if(img.closest('.imgs'))img.alt='这张图片暂时无法显示';
 },true);
 let gallery=[],gIdx=0;
-function openGallery(el){const box=el.closest('.imgs');gallery=[...box.querySelectorAll('img')].map(i=>({src:i.src,alt:i.alt,allow:i.dataset.allowDownload==='1'}));gIdx=[...box.querySelectorAll('img')].indexOf(el);showImg();openOverlay(location.hash||'#moments','viewer',el)}
+function openGallery(el){const box=el.closest('.imgs');gallery=[...box.querySelectorAll('img')].map(i=>({src:i.src,alt:i.alt,allow:i.dataset.allowDownload==='1',mid:i.dataset.momentId,idx:i.dataset.idx}));gIdx=[...box.querySelectorAll('img')].indexOf(el);showImg();openOverlay(location.hash||'#moments','viewer',el)}
 function showImg(){const v=document.getElementById('vimg');v.src=gallery[gIdx].src;v.alt=gallery[gIdx].alt||'动态图片';document.getElementById('vcount').textContent=(gIdx+1)+' / '+gallery.length;
  document.getElementById('vprev').style.display=gallery.length>1?'':'none';document.getElementById('vnext').style.display=gallery.length>1?'':'none';
  const dl=document.getElementById('vdownload'),allow=!!gallery[gIdx].allow;
  v.classList.toggle('no-download',!allow);v.draggable=allow;
- if(dl){dl.hidden=!allow;if(allow)dl.href=gallery[gIdx].src;else dl.removeAttribute('href')}}
+ if(dl){dl.hidden=!allow;dl.removeAttribute('href');dl.onclick=allow?async e=>{e.preventDefault();try{const d=await window.bulinMediaCall({action:'download',moment_id:Number(gallery[gIdx].mid),idx:Number(gallery[gIdx].idx)});location.href=d.url}catch{toast('原图下载未开放或已失效')}}:null}}
 function stepImg(d){gIdx=(gIdx+d+gallery.length)%gallery.length;showImg()}
 document.getElementById('vimg').addEventListener('contextmenu',e=>{if(!gallery[gIdx]?.allow)e.preventDefault()});
 document.getElementById('vimg').addEventListener('dragstart',e=>{if(!gallery[gIdx]?.allow)e.preventDefault()});
