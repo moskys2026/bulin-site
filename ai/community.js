@@ -26,12 +26,13 @@ function failure(target,message,retry){
   const root=dom('div','empty glass'),b=actionButton('重新加载');b.className='btn ghost';b.onclick=retry;
   root.append(dom('p','',message),b);target.replaceChildren(root);
 }
-async function api(path,body){
+async function api(path,body,auth){
   if(isDemo)return window.previewCommunity(path,body);
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),body?30000:13000);
+  const headers=auth&&session?.access_token?{...H,Authorization:'Bearer '+session.access_token}:H;
   try{
     const response=await fetch(SB+'/rest/v1/'+path,{
-      method:body?'POST':'GET',headers:H,signal:ctrl.signal,
+      method:body?'POST':'GET',headers,signal:ctrl.signal,
       body:body?JSON.stringify(body):undefined,cache:'no-store'
     });
     if(!response.ok)throw Error('request');
@@ -130,6 +131,16 @@ async function mediaCall(payload,auth){
   return d;
 }
 window.bulinMediaCall=mediaCall;
+// 谁发谁管理：登录后拉权限清单（我的动态 id + 是否管理员），失败当普通用户。
+let momentPerms={mine:new Set(),isAdmin:false};
+async function loadMomentPerms(){
+  momentPerms={mine:new Set(),isAdmin:false};
+  if(!session?.access_token)return;
+  try{
+    const d=await api('rpc/moment_permissions',{},true);
+    momentPerms={mine:new Set((d?.mine_ids||[]).map(Number)),isAdmin:d?.is_admin===true};
+  }catch{}
+}
 function showThumbs(){
  const box=byId('thumbs');box.replaceChildren();
  picked.forEach((item,i)=>{
@@ -157,7 +168,7 @@ async function publish(){
         mpaths.push(up.path);
       }
     }
-    const reply=await api('rpc/publish_moment_v2',{mid,mtext,mpreviews:items.map(x=>x.preview),mpaths,mtoken,mvisitor:visitorId,mallow});
+    const reply=await api('rpc/publish_moment_v2',{mid,mtext,mpreviews:items.map(x=>x.preview),mpaths,mtoken,mvisitor:visitorId,mallow},true);
     if(reply!=='ok'){delete myTokens[mid];writeLocal('myTokens',myTokens);toast(reply==='rate'?'发太快啦，1 分钟后再发':'发布失败，请稍后再试');return}
     picked=[];showThumbs();const allowBox=byId('mallow-download');if(allowBox)allowBox.checked=false;if(field.value.trim()===mtext)field.value='';
     toast('动态发布成功');renderFeed();
@@ -171,24 +182,27 @@ function safeImage(value){
 }
 function moment(m){
   const id=Number(m.id),card=dom('article','moment glass'),head=dom('div','who'),who=dom('div');
-  const author=myTokens[id]?'我的动态':'小站动态';
+  const mine=!!myTokens[id]||momentPerms.mine.has(id);
+  const canManage=mine||momentPerms.isAdmin;
+  const author=mine?'我的动态':'小站动态';
   who.append(dom('b','',author),dom('time','time',timeText(m.created_at||id)));
   head.append(dom('div','ava'),who);card.append(head);
   if(m.text)card.append(dom('div','txt',m.text));
   const allowDownload=m.allow_download===true;
+  const canDownload=allowDownload||canManage;
   const photos=Array.isArray(m.imgs)?m.imgs.map(safeImage).filter(Boolean):[];
   if(photos.length){
     const images=dom('div','imgs'+(photos.length===1?' one':''));
     photos.forEach((src,i)=>{
       const img=new Image();img.src=src;img.alt='动态图片 '+(i+1);img.loading='lazy';img.decoding='async';
-      img.tabIndex=0;img.setAttribute('role','button');img.dataset.allowDownload=allowDownload?'1':'0';img.dataset.momentId=id;img.dataset.idx=i;
-      if(!allowDownload){img.draggable=false;img.classList.add('no-download');img.addEventListener('contextmenu',e=>e.preventDefault());img.addEventListener('dragstart',e=>e.preventDefault())}
+      img.tabIndex=0;img.setAttribute('role','button');img.dataset.allowDownload=canDownload?'1':'0';img.dataset.momentId=id;img.dataset.idx=i;
+      if(!canDownload){img.draggable=false;img.classList.add('no-download');img.addEventListener('contextmenu',e=>e.preventDefault());img.addEventListener('dragstart',e=>e.preventDefault())}
       img.onclick=()=>openGallery(img);img.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();img.click()}};
       images.append(img);
     });
     card.append(images);
   }
-  if(photos.length&&!allowDownload)card.append(dom('div','no-download-note','🔒 作者未开放下载'));
+  if(photos.length&&!allowDownload)card.append(dom('div','no-download-note',canManage?'🔒 未开放给别人下载，你可下载自己的':'🔒 作者未开放下载'));
   const ops=dom('div','ops'),like=actionButton('','heart'),count=dom('span'),reply=actionButton('评论','comment');
   let total=Math.max(0,Number(m.likes)||0);
   function refresh(){
@@ -209,12 +223,15 @@ function moment(m){
     }catch{toast('点赞没成功，请稍后重试')}finally{like.disabled=false}
   };
   ops.append(like,reply);
-  if(myTokens[id]){
+  if(canManage){
     const dlToggle=actionButton(allowDownload?'允许下载：开':'允许下载：关');dlToggle.setAttribute('aria-pressed',String(allowDownload));ops.append(dlToggle);
     dlToggle.onclick=async()=>{
       if(dlToggle.disabled)return;dlToggle.disabled=true;
       try{
-        if(await api('rpc/set_moment_download',{mid:id,token:myTokens[id],allow:!allowDownload})!==true)throw Error();
+        let ok=false;
+        try{ok=await api('rpc/set_moment_download_v2',{mid:id,allow:!allowDownload},true)===true}catch{}
+        if(!ok&&myTokens[id])ok=await api('rpc/set_moment_download',{mid:id,token:myTokens[id],allow:!allowDownload})===true;
+        if(!ok)throw Error();
         toast(!allowDownload?'已允许下载':'已禁止下载');renderFeed();
       }catch{toast('设置未确认，请刷新后查看')}finally{dlToggle.disabled=false}
     };
@@ -223,7 +240,7 @@ function moment(m){
       if(remove.disabled||!confirm('删除这条动态？'))return;
       remove.disabled=true;
       try{
-        await mediaCall({action:'delete-moment',moment_id:id,token:myTokens[id]});
+        await mediaCall({action:'delete-moment',moment_id:id,token:myTokens[id]||''},true);
         delete myTokens[id];writeLocal('myTokens',myTokens);card.remove();toast('已删除');
         if(!byId('feed').querySelector('.moment'))renderFeed();
       }catch{toast('删除未确认，请刷新后查看')}finally{remove.disabled=false}
@@ -274,6 +291,7 @@ async function renderFeed(after=null){
   if(more)more.disabled=true;
   if(!root.childElementCount)root.replaceChildren(dom('p','loading','正在加载动态…'));
   try{
+    if(!after)await loadMomentPerms();
     const rows=await api('moments?select=id,text,imgs,likes,created_at,allow_download&order=id.desc&limit=11'+(after?'&id=lt.'+after:''));
     if(feedRun!==run)return;
     const batch=rows.slice(0,10).filter(r=>Number.isSafeInteger(Number(r.id)));

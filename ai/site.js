@@ -220,7 +220,7 @@ if(cur.mid!=null&&window.bulinMediaCall){const key=cur.mid+'-'+cur.idx,cached=hd
  document.getElementById('vprev').style.display=gallery.length>1?'':'none';document.getElementById('vnext').style.display=gallery.length>1?'':'none';
  const dl=document.getElementById('vdownload'),allow=!!gallery[gIdx].allow;
  v.classList.toggle('no-download',!allow);v.draggable=allow;
- if(dl){dl.hidden=!allow;dl.removeAttribute('href');dl.onclick=allow?async e=>{e.preventDefault();try{const d=await window.bulinMediaCall({action:'download',moment_id:Number(gallery[gIdx].mid),idx:Number(gallery[gIdx].idx)});location.href=d.url}catch{toast('原图下载未开放或已失效')}}:null}}
+ if(dl){dl.hidden=!allow;dl.removeAttribute('href');dl.onclick=allow?async e=>{e.preventDefault();try{const d=await window.bulinMediaCall({action:'download',moment_id:Number(gallery[gIdx].mid),idx:Number(gallery[gIdx].idx)},true);location.href=d.url}catch{toast('原图下载未开放或已失效')}}:null}}
 function stepImg(d){gIdx=(gIdx+d+gallery.length)%gallery.length;showImg()}
 document.getElementById('vimg').addEventListener('contextmenu',e=>{if(!gallery[gIdx]?.allow)e.preventDefault()});
 document.getElementById('vimg').addEventListener('dragstart',e=>{if(!gallery[gIdx]?.allow)e.preventDefault()});
