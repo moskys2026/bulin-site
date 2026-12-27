@@ -41,19 +41,18 @@
   .back{display:inline-block;margin-bottom:16px;color:#30231e;font-weight:700;text-decoration:none}
   .note{color:#6b5546;font-size:.92rem;line-height:1.8}
 </style>
-
-<link rel="stylesheet" href="/ai/mobile.css?v=20261227m1" media="(max-width: 1023px)">
-<script defer src="/ai/mobile.js?v=20261227m1"></script>
 </head>
-<body class="download-page">
+<body>
 <main>
   <a class="back" href="/">← 回小站首页</a>
   <section class="card head">
-    <img src="/icons/icon-192.png" width="112" height="112" alt="bro 小站图标">
+    <img src="/icons/icon-512.png" alt="bro 小站图标">
     <h1>bro 小站 App</h1>
     <p class="sub">全屏打开小站，没有地址栏；全站防截屏、录屏。</p>
     <a class="dl" href="/downloads/bulin-1.0.1.apk" download>下载安卓版 v1.0.1</a>
     <p class="meta">约 4.0 MB · 安卓 6.0 及以上 · 只从 bulin.loc.cc 下载官方包</p>
+    <p style="margin:16px 0 0"><button id="checkUpdate" type="button" style="font:inherit;font-weight:700;padding:10px 22px;border:2px solid #30231e;border-radius:999px;background:#fff;box-shadow:2px 3px #30231e;cursor:pointer">检查新版本</button></p>
+    <p class="meta" id="checkResult" role="status"></p>
   </section>
 
   <section class="card">
@@ -79,7 +78,7 @@
 
   <section class="card qr">
     <h2>电脑上扫码下载</h2>
-    <img src="/icons/app-qr.png" width="180" height="180" loading="lazy" decoding="async" alt="扫码打开下载页">
+    <img src="/icons/app-qr.png" alt="扫码打开下载页">
     <p class="note">手机扫码打开本页，再点下载。</p>
   </section>
 
@@ -94,5 +93,22 @@
     </ul>
   </section>
 </main>
+<script>
+document.getElementById('checkUpdate').addEventListener('click', async function () {
+  var out = document.getElementById('checkResult');
+  out.textContent = '正在检查…';
+  try {
+    var r = await fetch('/app-version.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    var v = await r.json();
+    out.innerHTML = '最新版 v' + v.versionName + '（versionCode ' + v.versionCode + '）'
+      + (v.notes ? '：' + v.notes : '')
+      + ' <a href="' + v.apkUrl + '" download>下载这一版</a>'
+      + '<br>已装版本在手机「设置 → 应用 → bro 小站」里看，低于最新版就覆盖安装。';
+  } catch (e) {
+    out.textContent = '检查失败，网络恢复后再点一次。';
+  }
+});
+</script>
 </body>
 </html>
