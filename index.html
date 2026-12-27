@@ -6,15 +6,15 @@
 <link rel="icon" href="ai/bro.svg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","headline":"小林的 bro 小站","description":"看 bro 的校园动画，读小林的创作手记，收藏图片和视频提示词。","url":"https://bulin.loc.cc/","inLanguage":"zh-CN","author":{"@type":"Person","name":"小林"}}</script><link rel="stylesheet" href="ai/base.css?v=4261225">
 <link rel="stylesheet" href="ai/reader.css?v=4261225">
-<link rel="stylesheet" href="ai/site.css?v=4261225">
+<link rel="stylesheet" href="ai/site.css?v=20261227dl">
 <link rel="stylesheet" href="ai/widget.css?v=4261225">
 <link rel="stylesheet" href="ai/layout.css?v=4261225">
 <script defer src="cms/env.js?v=4261225"></script>
 <script defer src="cms/cloud.js?v=4261225"></script>
 <script defer src="cms/base.js?v=4261225"></script>
 <script defer src="cms/site-content.js?v=4261225"></script>
-<script defer src="ai/site.js?v=4261225"></script>
-<script defer src="ai/community.js?v=4261225"></script>
+<script defer src="ai/site.js?v=20261227dl"></script>
+<script defer src="ai/community.js?v=20261227dl"></script>
 <script defer src="prompts/extras.js?v=4261225"></script>
 <script defer src="ai/discover.js?v=4261225"></script>
 <script defer src="ai/config.js?v=4261225"></script>
@@ -141,6 +141,7 @@
 <div class="composer glass"><button type="button" class="btn ghost" aria-controls="cbody" aria-expanded="false" id="ctoggle" onclick="toggleComposer()">＋ 发动态（需登录）</button><div id="cbody"><textarea aria-label="动态内容" id="mtext" rows="2" maxlength="500" placeholder="分享一点今天的新鲜事…"></textarea>
 <div class="thumbs" id="thumbs"></div>
 <div class="row"><label class="btn ghost" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" for="mfile"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m3 19 6-6 3 3 4-5 5 6"/></svg>选图片</label><input type="file" id="mfile" accept="image/*" multiple hidden>
+<label class="allow-download"><input type="checkbox" id="mallow-download"> 允许下载图片</label>
 <button type="button" class="btn" id="send-moment" onclick="publish()">发布动态</button></div></div></div>
 <div class="feed" id="feed" aria-label="动态列表" aria-live="polite"></div></div></section>
 </main>
@@ -177,7 +178,7 @@
 <button type="submit" class="btn auth-submit" id="au-submit">登录</button>
 <div class="auth-links"><button type="button" onclick="forgotPass()">忘记密码？</button><button type="button" id="au-switch" onclick="authTab(authMode==='login'?'signup':'login')">没有账号，去注册</button></div>
 </form></div></div></div>
-<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="动态图片"><button type="button" class="vbtn" id="vprev" aria-label="上一张" onclick="stepImg(-1)">‹</button><img id="vimg" alt="动态图片"><button type="button" class="vbtn" id="vnext" aria-label="下一张" onclick="stepImg(1)">›</button><div class="vcount" id="vcount"></div><button type="button" class="vclose" aria-label="关闭图片" onclick="closeViewer()">✕</button></div><div class="toast" role="status" id="toast"></div>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="动态图片"><button type="button" class="vbtn" id="vprev" aria-label="上一张" onclick="stepImg(-1)">‹</button><img id="vimg" alt="动态图片"><button type="button" class="vbtn" id="vnext" aria-label="下一张" onclick="stepImg(1)">›</button><div class="vcount" id="vcount"></div><a class="vdownload" id="vdownload" download="bulin-moment.jpg" hidden>下载原图</a><button type="button" class="vclose" aria-label="关闭图片" onclick="closeViewer()">✕</button></div><div class="toast" role="status" id="toast"></div>
 <template id="story-a1" data-title="bro 赶早八是怎么做出来的" data-path="post-zaoba.html"><div class="meta">2026-12-16 · 制作过程</div><h2 class="article-title">bro 赶早八是怎么做出来的</h2>
 <p>起点是一条抖音视频《bro在学校犯困belike》：一个白色小人被木板状的「眼皮」一点点压垮，下课铃一响瞬间复活狂欢。18 秒，无台词，全靠形变和卡点。</p>
 <h3>拆出来的配方</h3><p>一个简单角色 + 一个拟人化道具 + 一个声音触发。纯色背景、大量留白、粗黑描边，标题和角色标签全程常驻，观众一秒看懂。</p>
