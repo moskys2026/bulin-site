@@ -210,7 +210,13 @@ document.addEventListener('error',e=>{
 },true);
 let gallery=[],gIdx=0;
 function openGallery(el){const box=el.closest('.imgs');gallery=[...box.querySelectorAll('img')].map(i=>({src:i.src,alt:i.alt,allow:i.dataset.allowDownload==='1',mid:i.dataset.momentId,idx:i.dataset.idx}));gIdx=[...box.querySelectorAll('img')].indexOf(el);showImg();openOverlay(location.hash||'#moments','viewer',el)}
-function showImg(){const v=document.getElementById('vimg');v.src=gallery[gIdx].src;v.alt=gallery[gIdx].alt||'动态图片';document.getElementById('vcount').textContent=(gIdx+1)+' / '+gallery.length;
+const hdCache=new Map();
+function showImg(){const v=document.getElementById('vimg');const cur=gallery[gIdx];v.src=cur.src;v.alt=cur.alt||'动态图片';document.getElementById('vcount').textContent=(gIdx+1)+' / '+gallery.length;
+// 高清查看：预览垫底，view 签名链接回来换 1600px 原图画质；下载仍只看 allow 开关。
+// 边界：高清发到浏览器就能被懂行的人存下，只拦下载按钮/右键/拖拽，防君子不防专家。
+if(cur.mid!=null&&window.bulinMediaCall){const key=cur.mid+'-'+cur.idx,cached=hdCache.get(key);
+ if(cached&&cached.exp>Date.now()){v.src=cached.url}
+ else{window.bulinMediaCall({action:'view',moment_id:Number(cur.mid),idx:Number(cur.idx)}).then(d=>{if(d?.url){hdCache.set(key,{url:d.url,exp:Date.now()+80000});if(gallery[gIdx]===cur)v.src=d.url}}).catch(()=>{})}}
  document.getElementById('vprev').style.display=gallery.length>1?'':'none';document.getElementById('vnext').style.display=gallery.length>1?'':'none';
  const dl=document.getElementById('vdownload'),allow=!!gallery[gIdx].allow;
  v.classList.toggle('no-download',!allow);v.draggable=allow;
