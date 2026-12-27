@@ -13,3 +13,12 @@ a,button,[role="button"],input,select,textarea,label{touch-action:manipulation}
 #pwa-install:active{transform:translate(1px,2px);box-shadow:1px 1px #30231e}
 #pwa-install .x{opacity:.85;font-weight:400;padding:0 2px}
 @media (min-width:900px){#pwa-install{bottom:calc(24px + env(safe-area-inset-bottom))}}
+#ios-guide{position:fixed;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));
+  bottom:calc(92px + env(safe-area-inset-bottom));z-index:96;display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border:2px solid #30231e;border-radius:20px;background:#fff;color:#30231e;
+  box-shadow:2px 3px #30231e;font:inherit}
+#ios-guide img{width:44px;height:44px;border-radius:12px}
+#ios-guide .ios-guide-text{display:flex;flex-direction:column;gap:2px;flex:1;line-height:1.45}
+#ios-guide .ios-guide-text span{color:#6b5546;font-size:.9rem}
+#ios-guide .ios-guide-x{border:0;background:none;font:inherit;font-size:1rem;padding:6px;cursor:pointer;color:#6b5546}
+@media (min-width:900px){#ios-guide{left:auto;max-width:420px;bottom:calc(24px + env(safe-area-inset-bottom))}}
