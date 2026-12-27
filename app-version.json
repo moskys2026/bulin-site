@@ -1,10 +1,10 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
+  "versionCode": 3,
+  "versionName": "1.1.0",
   "downloadUrl": "https://bulin.loc.cc/app.html",
-  "apkUrl": "https://bulin.loc.cc/downloads/bulin-1.0.1.apk",
-  "sha256": "2afcbd75c84882115a83d8786ce17b37fc3235d5640fd52fb8c771c641f37a0a",
-  "sizeBytes": 4237309,
+  "apkUrl": "https://bulin.loc.cc/downloads/bulin-1.1.0.apk",
+  "sha256": "0275b1b583f586ab972029509eaff7a03825c464805e5d5e1b075360eb5b2991",
+  "sizeBytes": 10806257,
   "minAndroid": "6.0",
-  "notes": "修复 v1.0.0 部分手机闪退，请覆盖安装更新。"
+  "notes": "原生版骨架：首页/系列/动态/提示词底栏四页，全站防截屏，功能后续慢慢添加，请覆盖安装更新。"
 }
