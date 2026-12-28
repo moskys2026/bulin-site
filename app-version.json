@@ -1,10 +1,1 @@
-{
-  "versionCode": 9,
-  "versionName": "1.1.6",
-  "downloadUrl": "https://bulin.loc.cc/app.html",
-  "apkUrl": "https://bulin.loc.cc/downloads/bulin-1.1.6.apk",
-  "sha256": "568ecc53f8c27db482fad726025934d9428cd084207bf7dd0f5aefdf22200ccc",
-  "sizeBytes": 10920945,
-  "minAndroid": "6.0",
-  "notes": "登录界面焕新并挪到最后一页，作者能下载自己发的动态，请覆盖安装更新。"
-}
+{"versionCode":10,"versionName":"1.1.7","downloadUrl":"https://bulin.loc.cc/app.html","apkUrl":"https://bulin.loc.cc/downloads/bulin-1.1.7.apk","sha256":"01592fb461d9cbaac1f22f3bb0f0fc2387bbe869d62c21e0f77f6f16c206b696","sizeBytes":10953713,"minAndroid":"6.0","notes":"新增发动态，首页合并系列，团子居中，请覆盖安装更新。"}
