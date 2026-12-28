@@ -233,7 +233,7 @@ document.getElementById('viewer').addEventListener('touchend',e=>{if(touchX===nu
 let session=isDemo?null:BulinCloud.getSession();
 let authMode='login';
 function accountName(){
-  if(session?.user)return session.user.user_metadata?.nickname||session.user.email?.split('@')[0]||'访客';
+  if(session?.user)return 'bro';
   try{return localStorage.getItem('nick')||''}catch{return ''}
 }
 function saveSession(d){
@@ -295,7 +295,7 @@ async function submitAuth(e){e.preventDefault();const email=document.getElementB
  if(pass.length<6){msg.textContent='密码至少 6 位';return false}
  btn.disabled=true;btn.textContent='bro 努力中…';
  try{
-  if(authMode==='signup'){const{r,d}=await authFetch('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:email,password:pass,data:{nickname:nick||email.split('@')[0]}})});
+  if(authMode==='signup'){const{r,d}=await authFetch('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:email,password:pass,data:{nickname:'bro',bro_avatar:(localStorage.getItem('bro_avatar')==='girl'?'girl':'boy')}})});
    if(!r.ok){msg.textContent=authErr(d)}
    else if(d&&d.access_token){saveSession(d);closeAuth();toast('注册成功，欢迎 '+(nick||'')+' 🎉');renderFeed()}
    else{authTab('login');msg.className='auth-msg ok';msg.textContent='注册成功！去邮箱点确认链接，然后回来登录（没看到就翻翻垃圾邮件）'}}
@@ -420,3 +420,28 @@ document.addEventListener('DOMContentLoaded',()=>{
   compact.addEventListener('change',()=>{resetDock();measure()});
   measure();resetDock();
 })();
+
+// bro 头像选择（网站）：登录后 PUT /auth/v1/user 改 metadata，触发器同步旧帖
+function broFace(){return session?.user?.user_metadata?.bro_avatar==='girl'?'girl':(localStorage.getItem('bro_avatar')==='girl'?'girl':'boy')}
+async function setBroFace(face){
+  try{localStorage.setItem('bro_avatar',face)}catch{}
+  if(!session?.access_token){toast('已选好，注册时会带上');renderBroPicker();return}
+  const r=await fetch(SB+'/auth/v1/user',{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({data:{nickname:'bro',bro_avatar:face}})});
+  if(!r.ok){toast('头像没同步成功，稍后再试');return}
+  const u=await r.json().catch(()=>null);if(u&&session.user)session.user.user_metadata={...(session.user.user_metadata||{}),nickname:'bro',bro_avatar:face};
+  writeLocal('bro_session',session);toast('头像已换好');renderBroPicker();if(typeof renderFeed==='function')renderFeed();
+}
+function renderBroPicker(){
+  let box=document.getElementById('bro-picker');
+  if(!box){const host=document.getElementById('acc-sub')?.parentElement;if(!host)return;
+    box=document.createElement('div');box.id='bro-picker';box.style.cssText='display:flex;gap:12px;margin-top:10px';
+    host.append(box);}
+  box.replaceChildren(...['boy','girl'].map(f=>{
+    const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',f==='boy'?'橙帽男生头像':'紫帽女生头像');
+    b.style.cssText='border:3px solid '+(broFace()===f?'#ff754c':'transparent')+';border-radius:50%;padding:0;background:none;cursor:pointer';
+    const img=document.createElement('img');img.src='/icons/bro-'+f+'.webp';img.alt='';img.width=56;img.height=56;img.style.borderRadius='50%';
+    b.append(img);b.onclick=()=>setBroFace(f);return b;
+  }));
+}
+window.addEventListener('bro:account',()=>setTimeout(renderBroPicker,0));
+(()=>{const s=document.createElement('style');s.textContent='.ava{object-fit:cover}.cava{width:22px;height:22px;border-radius:50%;vertical-align:-5px;margin-right:6px;object-fit:cover}';document.head.append(s)})();

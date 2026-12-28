@@ -184,9 +184,9 @@ function moment(m){
   const id=Number(m.id),card=dom('article','moment glass'),head=dom('div','who'),who=dom('div');
   const mine=!!myTokens[id]||momentPerms.mine.has(id);
   const canManage=mine||momentPerms.isAdmin;
-  const author=mine?'我的动态':'小站动态';
+  const author='bro'+(mine?'（我）':'');
   who.append(dom('b','',author),dom('time','time',timeText(m.created_at||id)));
-  head.append(dom('div','ava'),who);card.append(head);
+  const ava=dom('img','ava');ava.src='/icons/bro-'+(m.bro_avatar==='girl'?'girl':'boy')+'.webp';ava.alt='';ava.loading='lazy';head.append(ava,who);card.append(head);
   if(m.text)card.append(dom('div','txt',m.text));
   const allowDownload=m.allow_download===true;
   const canDownload=allowDownload||canManage;
@@ -248,7 +248,7 @@ function moment(m){
   }
   const section=dom('div','comments'),list=dom('div'),row=dom('div','crow');
   const name=dom('input'),text=dom('input'),send=actionButton('发送');send.className='btn';
-  name.placeholder='昵称';name.maxLength=12;name.value=accountName().slice(0,12);name.setAttribute('aria-label','评论昵称');
+  name.value='bro';name.hidden=true;
   text.placeholder='说点什么…';text.maxLength=200;text.setAttribute('aria-label','评论内容');
   row.append(name,text,send);section.append(list,row);card.append(ops,section);
   section.id='c-'+id;reply.setAttribute('aria-controls',section.id);reply.setAttribute('aria-expanded','false');
@@ -257,10 +257,10 @@ function moment(m){
     const run=++seq;
     list.replaceChildren(dom('p','comment','正在加载评论…'));
     try{
-      const out=await api('comments?moment_id=eq.'+id+'&select=id,moment_id,name,text,created_at&order=id.desc&limit=50');
+      let out;try{out=await api('comments?moment_id=eq.'+id+'&select=id,moment_id,name,text,created_at,bro_avatar&order=id.desc&limit=50')}catch{out=await api('comments?moment_id=eq.'+id+'&select=id,moment_id,name,text,created_at&order=id.desc&limit=50')}
       if(seq!==run)return;
       list.replaceChildren(...out.reverse().map(c=>{
-        const p=dom('div','comment');p.append(dom('b','',c.name||'访客'),'　',String(c.text||''));return p;
+        const p=dom('div','comment');const ca=dom('img','cava');ca.src='/icons/bro-'+(c.bro_avatar==='girl'?'girl':'boy')+'.webp';ca.alt='';p.append(ca,dom('b','','bro'),'　',String(c.text||''));return p;
       }));
       if(!out.length)list.append(dom('p','comment','还没有评论，来说说你的想法。'));
     }catch{if(seq===run)failure(list,'评论加载失败',load)}
@@ -271,7 +271,7 @@ function moment(m){
   };
   send.onclick=async()=>{
     if(send.disabled||needLogin())return;
-    const cname=name.value.trim()||'访客',ctext=text.value.trim();
+    const cname='bro',ctext=text.value.trim();
     if(!ctext){toast('写点什么吧');text.focus();return}
     send.disabled=true;
     try{
@@ -292,7 +292,7 @@ async function renderFeed(after=null){
   if(!root.childElementCount)root.replaceChildren(dom('p','loading','正在加载动态…'));
   try{
     if(!after)await loadMomentPerms();
-    const rows=await api('moments?select=id,text,imgs,likes,created_at,allow_download&order=id.desc&limit=11'+(after?'&id=lt.'+after:''));
+    let rows;try{rows=await api('moments?select=id,text,imgs,likes,created_at,allow_download,bro_avatar&order=id.desc&limit=11'+(after?'&id=lt.'+after:''))}catch{rows=await api('moments?select=id,text,imgs,likes,created_at,allow_download&order=id.desc&limit=11'+(after?'&id=lt.'+after:''))}
     if(feedRun!==run)return;
     const batch=rows.slice(0,10).filter(r=>Number.isSafeInteger(Number(r.id)));
     const cards=batch.map(moment);
