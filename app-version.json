@@ -1,10 +1,10 @@
 {
-  "versionCode": 12,
-  "versionName": "1.1.9",
+  "versionCode": 13,
+  "versionName": "1.1.10",
   "downloadUrl": "https://bulin.loc.cc/app.html",
-  "apkUrl": "https://bulin.loc.cc/downloads/bulin-1.1.9.apk",
-  "sha256": "f16711d82c8461f11b0f99f8681efc12cb812261b4d4904f128559e161d9dc1b",
+  "apkUrl": "https://bulin.loc.cc/downloads/bulin-1.1.10.apk",
+  "sha256": "79586e29596400528e0df750373ba79ddce2537447c13657721b9146205a7db8",
   "sizeBytes": 11052131,
   "minAndroid": "6.0",
-  "notes": "bro头像跨账号同步，网站与App统一bro，请覆盖安装更新。"
+  "notes": "首页视频封面与原画质播放，请覆盖安装更新。"
 }
